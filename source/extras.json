@@ -1,0 +1,150 @@
+{
+  "classicRounds": [
+    {
+      "title": "Flags of the World",
+      "questions": [
+        {
+          "question": "Which island nation flies this flag?",
+          "images": [
+            {
+              "asset": "rays",
+              "alt": "Blue, yellow, red, white and green rays spreading from the lower left"
+            }
+          ],
+          "answer": "Seychelles"
+        },
+        {
+          "question": "Which flag has its red disc slightly off centre?",
+          "images": [
+            {
+              "asset": "green",
+              "alt": "Red disc on a green background"
+            },
+            {
+              "asset": "white",
+              "alt": "Red disc on a white background"
+            }
+          ],
+          "correctImage": "A",
+          "answer": "A · Bangladesh",
+          "note": "The disc sits slightly to the left. Japan’s disc is centred."
+        },
+        {
+          "question": "Which country has a maple leaf on its flag?",
+          "answer": "Canada"
+        },
+        {
+          "question": "Which country has the world’s only non-rectangular national flag?",
+          "options": [
+            "Bhutan",
+            "Nepal",
+            "Switzerland",
+            "Sri Lanka"
+          ],
+          "correctOption": "B",
+          "note": "Nepal’s flag is made up of two stacked pennants."
+        }
+      ]
+    },
+    {
+      "title": "Father Ted",
+      "questions": [
+        {
+          "question": "On which island do Ted, Dougal and Jack live?",
+          "answer": "Craggy Island"
+        },
+        {
+          "question": "What is Mrs Doyle always trying to get people to drink?",
+          "answer": "Tea"
+        },
+        {
+          "question": "Which song do Ted and Dougal enter in Eurosong?",
+          "answer": "My Lovely Horse"
+        }
+      ]
+    },
+    {
+      "title": "Sport & Fashion",
+      "questions": [
+        {
+          "question": "Which fashion brand uses a crocodile as its logo?",
+          "answer": "Lacoste"
+        },
+        {
+          "question": "What colour jersey does the overall leader of the Tour de France wear?",
+          "answer": "Yellow"
+        },
+        {
+          "question": "Which Irish county plays Gaelic games in the famous green and red of the west?",
+          "answer": "Mayo"
+        }
+      ]
+    },
+    {
+      "title": "General Knowledge",
+      "questions": [
+        {
+          "question": "In what year did Titanic leave Queenstown, now Cobh?",
+          "answer": "1912"
+        },
+        {
+          "question": "Who is older, Beyoncé or Britney Spears?",
+          "answer": "Beyoncé",
+          "note": "4 September 1981, just under three months before Britney."
+        },
+        {
+          "question": "In The Twelve Days of Christmas, how many gifts arrive on Christmas Day alone?",
+          "answer": "One",
+          "note": "A partridge in a pear tree."
+        }
+      ]
+    }
+  ],
+  "testRounds": [
+    {
+      "title": "Christmas Crackers",
+      "questions": [
+        {
+          "question": "In Home Alone, which city is the family flying to when Kevin is left behind?",
+          "options": [
+            "London",
+            "Rome",
+            "Paris",
+            "New York"
+          ],
+          "correctOption": "C"
+        },
+        {
+          "question": "Which Christmas song features a one-horse open sleigh?",
+          "answer": "Jingle Bells"
+        },
+        {
+          "question": "How many white plus signs are on this present?",
+          "answer": "Two",
+          "images": [
+            {
+              "asset": "parcel",
+              "alt": "A wrapped present with a gold bow"
+            }
+          ]
+        },
+        {
+          "question": "Which tree has more red baubles?",
+          "images": [
+            {
+              "asset": "treeA",
+              "alt": "Decorated Christmas tree on the left"
+            },
+            {
+              "asset": "treeB",
+              "alt": "Decorated Christmas tree on the right"
+            }
+          ],
+          "correctImage": "B",
+          "answer": "B · Eight baubles",
+          "note": "Tree A has seven."
+        }
+      ]
+    }
+  ]
+}

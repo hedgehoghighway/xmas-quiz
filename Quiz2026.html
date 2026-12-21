@@ -62,7 +62,7 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 .lineup small{color:#ffda8b;font-weight:400}
 .instructions{max-width:38em;font-size:1.24em}
 @media(max-width:700px){.lineup{grid-template-columns:1fr;gap:.25em}.lineup li{padding:.4em;min-height:0}}
-</style>
+ .playerFields{display:grid;flex:1;min-width:0;gap:.3em}.playerFields input{width:100%}.playerFields input+input,.players{display:block;font-size:.82em;font-weight:400;color:#c6ddd9;margin-top:.2em}</style>
 <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="night" cy=".59" r=".72"><stop stop-color="#17736b"/><stop offset=".58" stop-color="#074249"/><stop offset="1" stop-color="#021a26"/></radialGradient>
 <path id="spark" d="M0 -16 Q1 -1 11 0 Q1 1 0 16 Q-1 1 -11 0 Q-1 -1 0 -16" fill="#ffdf97"/></defs>
@@ -79,149 +79,7 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 </form></dialog>
 <div hidden id="warning" role="alert">Browser storage unavailable. Progress may be lost on refresh.</div><main></main><footer><button id="back" onclick="previous()">← Back</button><div id="status"></div><div class="keys"><kbd>Space</kbd> Continue　<kbd>S</kbd> Scores　<kbd>F</kbd> Full screen</div><button onclick="resetBox.showModal()">Restart</button></footer>
 <dialog id="resetBox"><p>Return to the welcome screen? You can resume this quiz or start another.</p><nav><button onclick="resetBox.close()">Cancel</button><button class="primary" onclick="restart()">Restart</button></nav></dialog>
-<script type="application/json" id="quiz-data">
-{
-  "teams": ["The Mince Spies", "Sleigh My Name", "The Noel-it-alls", "Quiz Kringle"],
-  "images": {
-    "rays": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSIjMDAzZjg3IiBkPSJNMCAwSDYwMFYzMDBIMHoiLz48cGF0aCBmaWxsPSIjZmNkODU2IiBkPSJNMCAzMDBMMjAwIDBINjAwVjMwMFoiLz48cGF0aCBmaWxsPSIjZDYyODI4IiBkPSJNMCAzMDBMNDAwIDBINjAwVjMwMFoiLz48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMzAwTDYwMCAxMDBWMzAwWiIvPjxwYXRoIGZpbGw9IiMwMDdhM2QiIGQ9Ik0wIDMwMEw2MDAgMjAwVjMwMFoiLz48L3N2Zz4=",
-    "green": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSIjMDA2YTRlIiBkPSJNMCAwSDUwMFYzMDBIMHoiLz48Y2lyY2xlIGZpbGw9IiNmNDJhNDEiIGN4PSIyMjUiIGN5PSIxNTAiIHI9IjEwMCIvPjwvc3ZnPg==",
-    "white": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NTAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMEg0NTBWMzAwSDB6Ii8+PGNpcmNsZSBmaWxsPSIjYmMwMDJkIiBjeD0iMjI1IiBjeT0iMTUwIiByPSI5MCIvPjwvc3ZnPg=="
-},
-  "rounds": [
-  {
-    "title": "2026 in Review",
-    "questions": [
-      {
-        "question": "Which three countries hosted the 2026 men’s FIFA World Cup?",
-        "answer": "Canada, Mexico and the United States"
-      },
-      {
-        "question": "Which country hosted the 2026 Winter Olympics?",
-        "options": [
-          "France",
-          "Italy",
-          "Switzerland",
-          "Norway"
-        ],
-        "correctOption": "B"
-      }
-    ]
-  },
-  {
-    "title": "Sport & Fashion",
-    "questions": [
-      {
-        "question": "Which fashion brand uses a crocodile as its logo?",
-        "answer": "Lacoste"
-      },
-      {
-        "question": "What colour jersey does the overall leader of the Tour de France wear?",
-        "answer": "Yellow"
-      },
-      {
-        "question": "Which Irish county plays Gaelic games in the famous green and red of the west?",
-        "answer": "Mayo"
-      }
-    ]
-  },
-  {
-    "title": "Specialist Subject: Mastermind with rebounds",
-    "instructions": "One specialist per team. Missed questions go to another team for a rebound. Keep a tally of both.",
-    "maxPoints": 20,
-    "questions": []
-  },
-  {
-    "title": "Father Ted",
-    "questions": [
-      {
-        "question": "On which island do Ted, Dougal and Jack live?",
-        "answer": "Craggy Island"
-      },
-      {
-        "question": "What is Mrs Doyle always trying to get people to drink?",
-        "answer": "Tea"
-      },
-      {
-        "question": "Which song do Ted and Dougal enter in Eurosong?",
-        "answer": "My Lovely Horse"
-      }
-    ]
-  },
-  {
-    "title": "History",
-    "questions": [
-      {
-        "question": "In what year did Titanic leave Queenstown, now Cobh?",
-        "answer": "1912"
-      },
-      {
-        "question": "In which year did the Berlin Wall fall?",
-        "answer": "1989"
-      }
-    ]
-  },
-  {
-    "title": "Taller or Smaller / Younger or Older",
-    "questions": [
-      {
-        "question": "Who is older, Beyoncé or Britney Spears?",
-        "answer": "Beyoncé",
-        "note": "4 September 1981, just under three months before Britney."
-      },
-      {
-        "question": "Which is taller, the Eiffel Tower or the Statue of Liberty?",
-        "answer": "The Eiffel Tower"
-      }
-    ]
-  },
-  {
-    "title": "2026 in Pictures",
-    "instructions": "Look at each edited photo and write down the missing person or object. Swap sheets for the original photo reveals.",
-    "maxPoints": 10,
-    "questions": []
-  },
-  {
-    "title": "General Knowledge",
-    "questions": [
-      {
-        "question": "In The Twelve Days of Christmas, how many gifts arrive on Christmas Day alone?",
-        "answer": "One",
-        "note": "A partridge in a pear tree."
-      },
-      {
-        "question": "Which island nation flies this flag?",
-        "images": [
-          {
-            "asset": "rays",
-            "alt": "Blue, yellow, red, white and green rays spreading from the lower left"
-          }
-        ],
-        "answer": "Seychelles"
-      },
-      {
-        "question": "Which country has the world’s only non-rectangular national flag?",
-        "options": [
-          "Bhutan",
-          "Nepal",
-          "Switzerland",
-          "Sri Lanka"
-        ],
-        "correctOption": "B",
-        "note": "Nepal’s flag is made up of two stacked pennants."
-      }
-    ]
-  },
-  {
-    "title": "Tie-breaker",
-    "tieBreak": true,
-    "maxPoints": 1,
-    "instructions": "Only the teams tied for first play. Ask a numerical question and award one point to the closest team. Repeat if needed.",
-    "questions": []
-  }
-],
-  "classicRounds": [{"title":"Flags of the World","questions":[{"question":"Which island nation flies this flag?","images":[{"asset":"rays","alt":"Blue, yellow, red, white and green rays spreading from the lower left"}],"answer":"Seychelles"},{"question":"Which flag has its red disc slightly off centre?","images":[{"asset":"green","alt":"Red disc on a green background"},{"asset":"white","alt":"Red disc on a white background"}],"correctImage":"A","answer":"A · Bangladesh","note":"The disc sits slightly to the left. Japan’s disc is centred."},{"question":"Which country has a maple leaf on its flag?","answer":"Canada"},{"question":"Which country has the world’s only non-rectangular national flag?","options":["Bhutan","Nepal","Switzerland","Sri Lanka"],"correctOption":"B","note":"Nepal’s flag is made up of two stacked pennants."}]},{"title":"Father Ted","questions":[{"question":"On which island do Ted, Dougal and Jack live?","answer":"Craggy Island"},{"question":"What is Mrs Doyle always trying to get people to drink?","answer":"Tea"},{"question":"Which song do Ted and Dougal enter in Eurosong?","answer":"My Lovely Horse"}]},{"title":"Sport & Fashion","questions":[{"question":"Which fashion brand uses a crocodile as its logo?","answer":"Lacoste"},{"question":"What colour jersey does the overall leader of the Tour de France wear?","answer":"Yellow"},{"question":"Which Irish county plays Gaelic games in the famous green and red of the west?","answer":"Mayo"}]},{"title":"General Knowledge","questions":[{"question":"In what year did Titanic leave Queenstown, now Cobh?","answer":"1912"},{"question":"Who is older, Beyoncé or Britney Spears?","answer":"Beyoncé","note":"4 September 1981, just under three months before Britney."},{"question":"In The Twelve Days of Christmas, how many gifts arrive on Christmas Day alone?","answer":"One","note":"A partridge in a pear tree."}]}]
-}
-</script>
+<script type="application/json" id="quiz-data">{"classicRounds":[{"title":"Flags of the World","questions":[{"question":"Which island nation flies this flag?","images":[{"asset":"rays","alt":"Blue, yellow, red, white and green rays spreading from the lower left"}],"answer":"Seychelles"},{"question":"Which flag has its red disc slightly off centre?","images":[{"asset":"green","alt":"Red disc on a green background"},{"asset":"white","alt":"Red disc on a white background"}],"correctImage":"A","answer":"A · Bangladesh","note":"The disc sits slightly to the left. Japan’s disc is centred."},{"question":"Which country has a maple leaf on its flag?","answer":"Canada"},{"question":"Which country has the world’s only non-rectangular national flag?","options":["Bhutan","Nepal","Switzerland","Sri Lanka"],"correctOption":"B","note":"Nepal’s flag is made up of two stacked pennants."}]},{"title":"Father Ted","questions":[{"question":"On which island do Ted, Dougal and Jack live?","answer":"Craggy Island"},{"question":"What is Mrs Doyle always trying to get people to drink?","answer":"Tea"},{"question":"Which song do Ted and Dougal enter in Eurosong?","answer":"My Lovely Horse"}]},{"title":"Sport & Fashion","questions":[{"question":"Which fashion brand uses a crocodile as its logo?","answer":"Lacoste"},{"question":"What colour jersey does the overall leader of the Tour de France wear?","answer":"Yellow"},{"question":"Which Irish county plays Gaelic games in the famous green and red of the west?","answer":"Mayo"}]},{"title":"General Knowledge","questions":[{"question":"In what year did Titanic leave Queenstown, now Cobh?","answer":"1912"},{"question":"Who is older, Beyoncé or Britney Spears?","answer":"Beyoncé","note":"4 September 1981, just under three months before Britney."},{"question":"In The Twelve Days of Christmas, how many gifts arrive on Christmas Day alone?","answer":"One","note":"A partridge in a pear tree."}]}],"testRounds":[{"title":"Christmas Crackers","questions":[{"question":"In Home Alone, which city is the family flying to when Kevin is left behind?","options":["London","Rome","Paris","New York"],"correctOption":"C"},{"question":"Which Christmas song features a one-horse open sleigh?","answer":"Jingle Bells"},{"question":"How many white plus signs are on this present?","answer":"Two","images":[{"asset":"parcel","alt":"A wrapped present with a gold bow"}]},{"question":"Which tree has more red baubles?","images":[{"asset":"treeA","alt":"Decorated Christmas tree on the left"},{"asset":"treeB","alt":"Decorated Christmas tree on the right"}],"correctImage":"B","answer":"B · Eight baubles","note":"Tree A has seven."}]}],"teams":["The Mince Spies","Sleigh My Name","The Noel-it-alls","Quiz Kringle"],"images":{"rays":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSIjMDAzZjg3IiBkPSJNMCAwSDYwMFYzMDBIMHoiLz48cGF0aCBmaWxsPSIjZmNkODU2IiBkPSJNMCAzMDBMMjAwIDBINjAwVjMwMFoiLz48cGF0aCBmaWxsPSIjZDYyODI4IiBkPSJNMCAzMDBMNDAwIDBINjAwVjMwMFoiLz48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMzAwTDYwMCAxMDBWMzAwWiIvPjxwYXRoIGZpbGw9IiMwMDdhM2QiIGQ9Ik0wIDMwMEw2MDAgMjAwVjMwMFoiLz48L3N2Zz4=","green":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSIjMDA2YTRlIiBkPSJNMCAwSDUwMFYzMDBIMHoiLz48Y2lyY2xlIGZpbGw9IiNmNDJhNDEiIGN4PSIyMjUiIGN5PSIxNTAiIHI9IjEwMCIvPjwvc3ZnPg==","white":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NTAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMEg0NTBWMzAwSDB6Ii8+PGNpcmNsZSBmaWxsPSIjYmMwMDJkIiBjeD0iMjI1IiBjeT0iMTUwIiByPSI5MCIvPjwvc3ZnPg==","parcel":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22340%22%20viewBox%3D%220%200%20480%20340%22%3E%3Crect%20width%3D%22480%22%20height%3D%22340%22%20rx%3D%2226%22%20fill%3D%22%23fff1d2%22%2F%3E%3Cellipse%20cx%3D%22240%22%20cy%3D%22295%22%20rx%3D%22145%22%20ry%3D%2212%22%20fill%3D%22%23ead2ad%22%2F%3E%3Crect%20x%3D%22121%22%20y%3D%22130%22%20width%3D%22238%22%20height%3D%22164%22%20rx%3D%228%22%20fill%3D%22%23b3263c%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%22110%22%20width%3D%22260%22%20height%3D%2255%22%20rx%3D%226%22%20fill%3D%22%23e44848%22%2F%3E%3Cpath%20d%3D%22M240%20110C70%2090%20170%20-35%20240%20110C310%20-35%20410%2090%20240%20110%22%20fill%3D%22none%22%20stroke%3D%22%23dd972f%22%20stroke-width%3D%2219%22%2F%3E%3Cpath%20d%3D%22M240%20110V294%22%20stroke%3D%22%23ffcd5c%22%20stroke-width%3D%2243%22%2F%3E%3Cpath%20d%3D%22M140%20200h58m-29-29v58m115%2030h58m-29-29v58%22%20stroke%3D%22%23fff4df%22%20stroke-width%3D%225%22%2F%3E%3C%2Fsvg%3E","treeA":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22340%22%20viewBox%3D%220%200%20480%20340%22%3E%3Crect%20width%3D%22480%22%20height%3D%22340%22%20rx%3D%2226%22%20fill%3D%22%23fff1d2%22%2F%3E%3Cellipse%20cx%3D%22240%22%20cy%3D%22309%22%20rx%3D%22138%22%20ry%3D%2210%22%20fill%3D%22%23ead2ad%22%2F%3E%3Cpath%20stroke%3D%22%23794837%22%20stroke-width%3D%2234%22%20d%3D%22M240%20250v59%22%2F%3E%3Cpath%20fill%3D%22%23095248%22%20d%3D%22M240%2080L98%20278H382Z%22%2F%3E%3Cpath%20fill%3D%22%23107565%22%20d%3D%22M240%2056L125%20211H355Z%22%2F%3E%3Cpath%20fill%3D%22%23219277%22%20d%3D%22M240%2035L151%20151H329Z%22%2F%3E%3Cpath%20fill%3D%22%23efa92a%22%20d%3D%22M240%2010l10%2021%2024%203-17%2017%204%2024-21-12-21%2012%204-24-17-17%2024-3Z%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22102%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22216%22%20cy%3D%2298%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%22129%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22266%22%20cy%3D%22125%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22191%22%20cy%3D%22173%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22187%22%20cy%3D%22169%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22251%22%20cy%3D%22186%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22247%22%20cy%3D%22182%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22159%22%20cy%3D%22248%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%22244%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22224%22%20cy%3D%22231%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22227%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22302%22%20cy%3D%22252%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22298%22%20cy%3D%22248%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E","treeB":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22340%22%20viewBox%3D%220%200%20480%20340%22%3E%3Crect%20width%3D%22480%22%20height%3D%22340%22%20rx%3D%2226%22%20fill%3D%22%23fff1d2%22%2F%3E%3Cellipse%20cx%3D%22240%22%20cy%3D%22309%22%20rx%3D%22138%22%20ry%3D%2210%22%20fill%3D%22%23ead2ad%22%2F%3E%3Cpath%20stroke%3D%22%23794837%22%20stroke-width%3D%2234%22%20d%3D%22M240%20250v59%22%2F%3E%3Cpath%20fill%3D%22%23095248%22%20d%3D%22M240%2080L98%20278H382Z%22%2F%3E%3Cpath%20fill%3D%22%23107565%22%20d%3D%22M240%2056L125%20211H355Z%22%2F%3E%3Cpath%20fill%3D%22%23219277%22%20d%3D%22M240%2035L151%20151H329Z%22%2F%3E%3Cpath%20fill%3D%22%23efa92a%22%20d%3D%22M240%2010l10%2021%2024%203-17%2017%204%2024-21-12-21%2012%204-24-17-17%2024-3Z%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%2299%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22251%22%20cy%3D%2295%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22209%22%20cy%3D%22130%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%22126%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22182%22%20cy%3D%22189%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22185%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22246%22%20cy%3D%22163%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22242%22%20cy%3D%22159%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22301%22%20cy%3D%22189%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22297%22%20cy%3D%22185%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22175%22%20cy%3D%22248%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22171%22%20cy%3D%22244%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22259%22%20cy%3D%22239%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22235%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%22326%22%20cy%3D%22256%22%20r%3D%2213%22%20fill%3D%22%23e43d49%22%20stroke%3D%22%23fff0bc%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22322%22%20cy%3D%22252%22%20r%3D%223%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"},"rounds":[{"title":"2026 in Review","questions":[{"question":"Which three countries hosted the 2026 men’s FIFA World Cup?","answer":"Canada, Mexico and the United States"},{"question":"Which country hosted the 2026 Winter Olympics?","options":["France","Italy","Switzerland","Norway"],"correctOption":"B"}]},{"title":"Sport & Fashion","questions":[{"question":"Which fashion brand uses a crocodile as its logo?","answer":"Lacoste"},{"question":"What colour jersey does the overall leader of the Tour de France wear?","answer":"Yellow"},{"question":"Which Irish county plays Gaelic games in the famous green and red of the west?","answer":"Mayo"}]},{"title":"Specialist Subject: Mastermind with rebounds","instructions":"One specialist per team. Missed questions go to another team for a rebound. Keep a tally of both.","maxPoints":20,"questions":[]},{"title":"Father Ted","questions":[{"question":"On which island do Ted, Dougal and Jack live?","answer":"Craggy Island"},{"question":"What is Mrs Doyle always trying to get people to drink?","answer":"Tea"},{"question":"Which song do Ted and Dougal enter in Eurosong?","answer":"My Lovely Horse"}]},{"title":"History","questions":[{"question":"In what year did Titanic leave Queenstown, now Cobh?","answer":"1912"},{"question":"In which year did the Berlin Wall fall?","answer":"1989"}]},{"title":"Taller or Smaller / Younger or Older","questions":[{"question":"Who is older, Beyoncé or Britney Spears?","answer":"Beyoncé","note":"4 September 1981, just under three months before Britney."},{"question":"Which is taller, the Eiffel Tower or the Statue of Liberty?","answer":"The Eiffel Tower"}]},{"title":"2026 in Pictures","instructions":"Look at each edited photo and write down the missing person or object. Swap sheets for the original photo reveals.","maxPoints":10,"questions":[]},{"title":"General Knowledge","questions":[{"question":"In The Twelve Days of Christmas, how many gifts arrive on Christmas Day alone?","answer":"One","note":"A partridge in a pear tree."},{"question":"Which island nation flies this flag?","images":[{"asset":"rays","alt":"Blue, yellow, red, white and green rays spreading from the lower left"}],"answer":"Seychelles"},{"question":"Which country has the world’s only non-rectangular national flag?","options":["Bhutan","Nepal","Switzerland","Sri Lanka"],"correctOption":"B","note":"Nepal’s flag is made up of two stacked pennants."}]},{"title":"Tie-breaker","tieBreak":true,"maxPoints":1,"instructions":"Only the teams tied for first play. Ask a numerical question and award one point to the closest team. Repeat if needed.","questions":[]}]}</script>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
 $('#brand').insertAdjacentHTML('afterbegin',icon('M12 1v22M2 6l20 12M2 18L22 6M9 4l3 3 3-3M9 20l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1'))
@@ -259,24 +117,9 @@ snow(0)
 const config=JSON.parse($('#quiz-data').textContent)
 // The optional rehearsal uses its own save history.
 const rehearsal=location.hash==='#test'
-if(rehearsal){
-  const illustration=body=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340"><rect width="480" height="340" rx="26" fill="#fff1d2"/>'+body+'</svg>')
-  config.images.parcel=illustration('<ellipse cx="240" cy="295" rx="145" ry="12" fill="#ead2ad"/><rect x="121" y="130" width="238" height="164" rx="8" fill="#b3263c"/><rect x="110" y="110" width="260" height="55" rx="6" fill="#e44848"/><path d="M240 110C70 90 170 -35 240 110C310 -35 410 90 240 110" fill="none" stroke="#dd972f" stroke-width="19"/><path d="M240 110V294" stroke="#ffcd5c" stroke-width="43"/><path d="M140 200h58m-29-29v58m115 30h58m-29-29v58" stroke="#fff4df" stroke-width="5"/>')
-  function tree(points){
-    const ornaments=points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="13" fill="#e43d49" stroke="#fff0bc" stroke-width="2"/><circle cx="'+(x-4)+'" cy="'+(y-4)+'" r="3" fill="white"/>').join('')
-    return illustration('<ellipse cx="240" cy="309" rx="138" ry="10" fill="#ead2ad"/><path stroke="#794837" stroke-width="34" d="M240 250v59"/><path fill="#095248" d="M240 80L98 278H382Z"/><path fill="#107565" d="M240 56L125 211H355Z"/><path fill="#219277" d="M240 35L151 151H329Z"/><path fill="#efa92a" d="M240 10l10 21 24 3-17 17 4 24-21-12-21 12 4-24-17-17 24-3Z"/>'+ornaments)
-  }
-  config.images.treeA=tree([[220,102],[270,129],[191,173],[251,186],[159,248],[224,231],[302,252]])
-  config.images.treeB=tree([[255,99],[209,130],[182,189],[246,163],[301,189],[175,248],[259,239],[326,256]])
-  config.rounds=[{title:'Christmas Crackers',questions:[
-    {question:'In Home Alone, which city is the family flying to when Kevin is left behind?',options:['London','Rome','Paris','New York'],correctOption:'C'},
-    {question:'Which Christmas song features a one-horse open sleigh?',answer:'Jingle Bells'},
-    {question:'How many white plus signs are on this present?',answer:'Two',images:[{asset:'parcel',alt:'A wrapped present with a gold bow'}]},
-    {question:'Which tree has more red baubles?',images:[{asset:'treeA',alt:'Decorated Christmas tree on the left'},{asset:'treeB',alt:'Decorated Christmas tree on the right'}],correctImage:'B',answer:'B · Eight baubles',note:'Tree A has seven.'}
-  ]}]
-}
+if(rehearsal)config.rounds=config.testRounds
 const classic=location.hash==='#classic'
-const rounds=classic?config.classicRounds:config.rounds
+const rounds=classic?config.classicRounds:location.hash==='#prototype'&&config.prototypeRounds?config.prototypeRounds:config.rounds
 const lineup=!classic&&!rehearsal
 const inRoom=()=>round().questions.length===0
 const needsTieBreak=()=>rounds.at(-1).tieBreak&&teams.filter(t=>total(t)===Math.max(...teams.map(total))).length>1
@@ -290,7 +133,7 @@ rounds.forEach((round,index)=>round.questions.forEach((q,j)=>{
     throw new Error(message)
   }
 }))
-const teams=config.teams.map(name=>({name,points:rounds.map(()=>0)}))
+const teams=config.teams.map(team=>({...(typeof team==='string'?{name:team}:team),points:rounds.map(()=>0)}))
 const total=t=>t.points.reduce((sum,n)=>sum+n,0)
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let r=0,i=0,mode='welcome',overlay=false,elapsed=0,started=null,frame,enabled=false,ac
@@ -424,11 +267,12 @@ function updateRoster(){
     button.setAttribute('aria-label','Remove team '+(j+1))
   })
 }
-function addTeamRow(name){
+function addTeamRow(name,players=''){
   const row=document.createElement('div')
   row.className='team row'
-  row.innerHTML='<b></b><input required maxlength="32" placeholder="Team name"><button type="button">−</button>'
+  row.innerHTML='<b></b><div class="playerFields"><input required maxlength="32" placeholder="Team name"><input maxlength="150" placeholder="Players" aria-label="Players"></div><button type="button">−</button>'
   const input=row.querySelector('input')
+  row.querySelector('input+input').value=players
   input.value=name
   const remove=row.querySelector('button')
   remove.hidden=mode!=='welcome'
@@ -440,7 +284,7 @@ function addTeamRow(name){
 function setupTeams(){
   pause()
   roster.replaceChildren()
-  teams.forEach(t=>addTeamRow(t.name))
+  teams.forEach(t=>addTeamRow(t.name,t.players))
   updateRoster()
   $('#addTeam').style.display=mode==='welcome'?'':'none'
   $('#teamHint').textContent=mode==='welcome'?'Add at least two teams. Give each a unique name.':'Rename teams here. Scores stay with each team.'
@@ -450,9 +294,12 @@ roster.oninput=updateRoster
 $('#addTeam').onclick=()=>{const input=addTeamRow('');updateRoster();input.focus()}
 $('#teamForm').onsubmit=e=>{
   e.preventDefault()
-  const names=Array.from(roster.querySelectorAll('input'),input=>input.value.trim())
-  if(mode==='welcome')teams.splice(0,teams.length,...names.map(name=>({name,points:rounds.map(()=>0)})))
-  else teams.forEach((t,j)=>t.name=names[j])
+  const entries=Array.from(roster.children,row=>({
+    name:row.querySelector('input').value.trim(),
+    players:row.querySelector('input+input').value.trim()
+  }))
+  if(mode==='welcome')teams.splice(0,teams.length,...entries.map(t=>({...t,points:rounds.map(()=>0)})))
+  else teams.forEach((t,j)=>Object.assign(t,entries[j]))
   closeSetup()
 }
 function closeSetup(){setup.close();render()}
@@ -524,7 +371,7 @@ function scoreboard(){
   ranked.forEach((t,j)=>{
     const row=document.createElement('div')
     row.className='team row'
-    const name='<span>'+escapeText(t.name)+'</span>'
+    const name='<span>'+escapeText(t.name)+(t.players?'<small class="players">'+escapeText(t.players)+'</small>':'')+'</span>'
     if(marking){
       row.innerHTML=name+'<input type="number" min="0" max="'+maxPoints()+'" required value="'+t.points[r]+'"> / '+maxPoints()
       const input=row.querySelector('input')

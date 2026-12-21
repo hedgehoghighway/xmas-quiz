@@ -6,46 +6,36 @@ Space activates the primary action. An unlimited stopwatch starts automatically 
 
 The five most recently used games are saved in local browser storage for this round configuration. Use the same file path, browser and profile in a normal window. Avoid playing in multiple tabs. Clearing browser data, moving the file or changing the rounds can make saves unavailable. A warning appears if storage fails. Valid scores save as you type. The timer resumes from saved elapsed time, excluding time away. Team setup becomes part of a save when you start the quiz.
 
-## Configure a quiz
+## Edit the quiz
 
-Edit the JSON inside the script with id="quiz-data" near the top of Quiz2026.html in a text editor. Save as UTF-8. Keep at least two team names, one round and one question per on-screen round. The rounds array sets play order. Each round requires a title and questions. Optional maxPoints overrides the default of one point per question. Text and picture questions need question and answer strings. All four formats accept an optional note during review.
+1. Edit the UTF-8 files under `source` with a text editor. Use double quotes and no trailing commas.
+2. Double-click `Build.html` in Edge or Chrome. Choose the entire `source` folder, including its questions subfolder. No files are sent online.
+3. Click **Download quiz** and open the new HTML file. Replace the old Quiz2026.html if you want to keep its path. Only the generated HTML needs to travel to the work laptop.
 
-Example round
+Changes to JSON take effect after rebuilding. If Node is installed, `node build.js` validates the files and rebuilds Quiz2026.html in place. Commit the edited source and rebuilt quiz together. Do not edit the generated HTML. In-room answers are also included in the file, so keep it with the quizmaster.
+
+| File | What to edit |
+| --- | --- |
+| [teams.json](source/teams.json) | At least two team names, or objects like `{"name":"Team A","players":"Alex, Sam"}` |
+| [rounds.json](source/rounds.json) | Order, titles, instructions, point limits and paths to the question lists |
+| [questions](source/questions/) | One JSON array per round, in play order |
+| [images.json](source/images.json) | Image keys and embedded image data URLs |
+| [extras.json](source/extras.json) | Alternative editions such as #classic and #test |
+| [quiz.html](source/quiz.html) | Layout, styles and game logic only |
+
+For a new round, add an entry like `{"title":"Christmas music","file":"questions/music.json"}` in rounds.json and create the matching file with a list like this.
 
 ```json
-{
-  "title": "Christmas music",
-  "maxPoints": 2,
-  "questions": [
-    {"question":"Which duo released Last Christmas, and in what year?", "answer":"Wham! in 1984", "note":"One point for each part."}
-  ]
-}
+[
+  {"question":"Which duo released Last Christmas?", "answer":"Wham!", "note":"Released in 1984."},
+  {"question":"Which colour is in the middle of the Irish flag?", "options":["Green","White","Orange"], "correctOption":"B"}
+]
 ```
 
-## Picture questions
+Use two to four options with an uppercase answer letter. For picture questions, add an images array with one or two entries like `{"asset":"green","alt":"Red disc on a green background"}`. Use a matching images.json key. An optional correctImage of A or B highlights one picture on review. See the classic round in extras.json for examples.
 
-Add one or two entries to a question's images array. Each entry has an asset key and descriptive alt text. The top-level images object maps each key to an embedded image data URL (for example a base64 JPEG). This keeps the quiz offline. For paired images, optional correctImage ("A" or "B") highlights the corresponding letter only during answer review. Omit it for open-ended comparisons. See the classic Flags of the World round for both formats.
+Each screen question is worth one point by default. Override the round total with maxPoints. With inRoom set to true, a round shows instructions then goes to manual scoring. Its question list is for the host and may be empty. Use a positive maxPoints. A final in-room round with tieBreak true and maxPoints 1 runs only for teams tied for first.
 
-## Multiple choice
-
-Use two, three or four options instead of an answer string. Set correctOption to the corresponding uppercase letter. Teams write down their choice. The screen highlights the correct option when reviewing answers. Scores are entered at the end of the round.
-
-~~~json
-{
-  "question": "Which colour is in the middle of the Irish flag?",
-  "options": ["Green", "White", "Orange"],
-  "correctOption": "B"
-}
-~~~
-Open Quiz2026.html with #test appended to the file URL for the four-question Christmas Crackers rehearsal. Its saves are separate from regular games.
-
-
-## Nine-round show
-
-Start quiz opens the lineup. Space starts the first question. Later rounds have title screens. An empty questions array, an instructions string and a positive maxPoints value create an in-room round. Run the activity yourself and choose Enter scores when ready. The sample caps are 20 for Mastermind including rebounds and 10 for Pictures. Provide your own specialist questions and photos.
-
-The last round can use tieBreak set to true with an empty questions array and maxPoints of 1. It runs only for a first-place tie. Award one point to exactly one tied team. Going back from the tie-breaker introduction clears its point to recheck the tie.
-
-Append #classic to the file URL to access the previous four-round quiz and its saves. The nine-round game and #test rehearsal have separate histories.
+Start quiz opens the lineup. Append #test to the file URL for the rehearsal or #classic for the four-round sample. These have separate saves.
 
 The opening sample questions use [FIFA’s host announcement](https://inside.fifa.com/tournaments/mens/worldcup/canadamexicousa2026/media-releases/canada-mexico-and-usa-selected-as-hosts-of-the-2026-fifa-world-cuptm) and [TASS coverage of Milano Cortina](https://tass.gov.uk/ten-tass-supported-athletes-selected-for-milano-cortina2026-winter-olympics/).

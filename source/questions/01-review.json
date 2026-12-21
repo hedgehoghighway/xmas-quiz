@@ -1,0 +1,16 @@
+[
+  {
+    "question": "Which three countries hosted the 2026 men’s FIFA World Cup?",
+    "answer": "Canada, Mexico and the United States"
+  },
+  {
+    "question": "Which country hosted the 2026 Winter Olympics?",
+    "options": [
+      "France",
+      "Italy",
+      "Switzerland",
+      "Norway"
+    ],
+    "correctOption": "B"
+  }
+]
