@@ -1,6 +1,6 @@
 # The Christmas Quiz 2026
 
-Open Quiz2026.html in Edge or Chrome offline. Use Scores before starting to rename teams. Press F for full screen or S for scores.
+Open Quiz2026.html in Edge or Chrome offline. Choose Teams before starting to add, remove or rename teams. Save teams applies changes for this session. During play you can rename teams without changing scores. Cancel or Escape discards edits. Press F for full screen or S for scores.
 
 Space activates the primary action. An unlimited stopwatch starts automatically for each question. Space advances. Use ← Back or Left Arrow to revisit the previous screen. Revisiting a question resets its clock. Scores pauses timing until closed. After Pens down, advance through the answers individually, enter whole points for each team and show standings. Edit scores corrects the current round before proceeding. Refreshing clears the game.
 

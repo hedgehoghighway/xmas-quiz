@@ -15,13 +15,28 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 @keyframes enter{from{opacity:0;transform:translateY(22px) scale(.98)}}@keyframes glow{to{filter:drop-shadow(0 0 10px gold)}}
 @media(max-width:700px){footer .keys{display:none}header{font-size:.85em}h1{font-size:13vw}h2{font-size:8vw}.panel{padding:.8em}#brand{letter-spacing:.05em}.team{gap:.3em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-height:800px){body{font-size:min(1.45vw,2.1vh)}header,footer{padding-block:1em}main{padding-block:.4em}}@media(max-width:700px){body{font-size:14px}}.prompt{font:1.75em Georgia,serif;text-wrap:balance}.team input[type=number]{flex:0 0 5em;width:5em;background:#ffffff16;border-radius:.4em;text-align:center}.team small{color:#abd5cc}.team span{overflow-wrap:anywhere}</style>
+@media(max-height:800px){body{font-size:min(1.45vw,2.1vh)}header,footer{padding-block:1em}main{padding-block:.4em}}@media(max-width:700px){body{font-size:14px}}.prompt{font:1.75em Georgia,serif;text-wrap:balance}.team input[type=number]{flex:0 0 5em;width:5em;background:#ffffff16;border-radius:.4em;text-align:center}.team small{color:#abd5cc}.team span{overflow-wrap:anywhere}
+#setup{width:min(94vw,34em);padding:1.6em}
+#setup h2{font-size:2.4em}
+#roster{max-height:47vh;overflow:auto;margin-bottom:1.3em}
+#roster input{background:#ffffff10;border-radius:.4em;padding:.6em}
+#roster button:disabled{opacity:.3;cursor:default}
+@media(max-width:540px){header button{padding:.6em}#teamsMenu svg,#scores svg{display:none}header .row{gap:.3em}}
+</style>
 <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="night" cy=".59" r=".72"><stop stop-color="#17736b"/><stop offset=".58" stop-color="#074249"/><stop offset="1" stop-color="#021a26"/></radialGradient>
 <path id="spark" d="M0 -16 Q1 -1 11 0 Q1 1 0 16 Q-1 1 -11 0 Q-1 -1 0 -16" fill="#ffdf97"/></defs>
 <rect width="1600" height="900" fill="url(#night)"/><g id="scene"/></svg>
 <canvas></canvas>
-<header><button id="brand" onclick="if(mode!==&quot;welcome&quot;)resetBox.showModal();else home()">Quiz 2026</button><div class="row"><button onclick="board()" id="scores">Scores</button><button id="audio" onclick="sound()" aria-label="Toggle sound"></button><button id="full" onclick="fullscreen()" title="Full screen (F11)" aria-label="Full screen"></button></div></header>
+<header><button id="brand" onclick="if(mode!==&quot;welcome&quot;)resetBox.showModal();else home()">Quiz 2026</button><div class="row"><button id="teamsMenu" onclick="setupTeams()">Teams</button><button onclick="board()" id="scores">Scores</button><button id="audio" onclick="sound()" aria-label="Toggle sound"></button><button id="full" onclick="fullscreen()" title="Full screen (F11)" aria-label="Full screen"></button></div></header>
+<dialog id="setup" aria-labelledby="teamTitle">
+<form id="teamForm">
+<div class="label">Quiz 2026</div><h2 id="teamTitle">Team setup</h2>
+<p id="teamHint"></p><div id="roster"></div>
+<nav><button type="button" id="addTeam">+ Add team</button>
+<button type="button" onclick="closeSetup()">Cancel</button>
+<button class="primary">Save teams</button></nav>
+</form></dialog>
 <main></main><footer><button id="back" onclick="previous()">← Back</button><div id="status"></div><div class="keys"><kbd>Space</kbd> Continue　<kbd>S</kbd> Scores　<kbd>F</kbd> Full screen</div><button onclick="resetBox.showModal()">Restart</button></footer>
 <dialog id="resetBox"><p>Clear scores and restart the quiz?</p><nav><button onclick="resetBox.close()">Cancel</button><button class="primary" onclick="restart()">Restart</button></nav></dialog>
 <script type="application/json" id="quiz-data">
@@ -140,6 +155,55 @@ function restart(){
   r=i=0
   home()
 }
+const setup=$('#setup'), roster=$('#roster')
+$('#teamsMenu').insertAdjacentHTML('afterbegin',icon('M15 20v-2a6 6 0 0 0-12 0v2M9 4a3 3 0 1 0 .01 0M16 5a3 3 0 0 1 0 6M17 13q5 1 5 7'))
+function updateRoster(){
+  const names=new Set()
+  Array.from(roster.children).forEach((row,j)=>{
+    const input=row.querySelector('input')
+    const name=input.value.trim().toLowerCase()
+    input.setCustomValidity(!name?'Enter a team name.':names.has(name)?'Choose a different team name.':'')
+    names.add(name)
+    row.firstChild.textContent=j+1
+    input.setAttribute('aria-label','Team '+(j+1))
+    const button=row.querySelector('button')
+    button.disabled=roster.children.length<=2
+    button.setAttribute('aria-label','Remove team '+(j+1))
+  })
+}
+function addTeamRow(name){
+  const row=document.createElement('div')
+  row.className='team row'
+  row.innerHTML='<b></b><input required maxlength="32" placeholder="Team name"><button type="button">−</button>'
+  const input=row.querySelector('input')
+  input.value=name
+  const remove=row.querySelector('button')
+  remove.hidden=mode!=='welcome'
+  if(remove.hidden)remove.style.display='none'
+  remove.onclick=()=>{row.remove();updateRoster()}
+  roster.append(row)
+  return input
+}
+function setupTeams(){
+  pause()
+  roster.replaceChildren()
+  teams.forEach(t=>addTeamRow(t.name))
+  updateRoster()
+  $('#addTeam').style.display=mode==='welcome'?'':'none'
+  $('#teamHint').textContent=mode==='welcome'?'Add at least two teams. Give each a unique name.':'Rename teams here. Scores stay with each team.'
+  setup.showModal()
+}
+roster.oninput=updateRoster
+$('#addTeam').onclick=()=>{const input=addTeamRow('');updateRoster();input.focus()}
+$('#teamForm').onsubmit=e=>{
+  e.preventDefault()
+  const names=Array.from(roster.querySelectorAll('input'),input=>input.value.trim())
+  if(mode==='welcome')teams.splice(0,teams.length,...names.map(name=>({name,points:rounds.map(()=>0)})))
+  else teams.forEach((t,j)=>t.name=names[j])
+  closeSetup()
+}
+function closeSetup(){setup.close();render()}
+setup.oncancel=e=>{e.preventDefault();closeSetup()}
 function board(){pause();overlay=!overlay;render()}
 function showQuestion(index){
   pause()
@@ -189,10 +253,9 @@ const back=(title,action)=>'<button onclick="'+action+'">'+title+'</button>'
 function scoreboard(){
   const marking=!overlay&&mode==='mark'
   const final=mode==='standings'&&r===rounds.length-1
-  const editing=overlay&&mode==='welcome'
-  const ranked=marking||editing?teams:[...teams].sort((a,b)=>total(b)-total(a))
-  const title=editing?'Name your teams':marking?'Round scores':final?'Final standings':'Leaderboard'
-  const subtitle=marking?'Enter points out of '+maxPoints():editing?'Team setup':final&&total(ranked[0])===total(ranked[1])?'It’s a tie!':'Total points'
+  const ranked=marking?teams:[...teams].sort((a,b)=>total(b)-total(a))
+  const title=marking?'Round scores':final?'Final standings':'Leaderboard'
+  const subtitle=marking?'Enter points out of '+maxPoints():final&&total(ranked[0])===total(ranked[1])?'It’s a tie!':'Total points'
   let buttons=overlay?go('Back to quiz'):marking?back('Review answers','review(0)')+go('Show standings'):back('Edit scores',"mode='mark';render()")+go(final?'Play again':'Next round')
   main.innerHTML='<section><div class="label">'+subtitle+'</div><h2>'+title+'</h2><div class="panel"><form id="marks"></form><nav>'+buttons+'</nav></div></section>'
   $('#marks').onsubmit=e=>{e.preventDefault();next()}
@@ -200,12 +263,7 @@ function scoreboard(){
     const row=document.createElement('div')
     row.className='team row'
     const name='<span>'+escapeText(t.name)+'</span>'
-    if(editing){
-      row.innerHTML='<b>'+(j+1)+'</b><input maxlength="32" aria-label="Team '+(j+1)+'">'
-      const input=row.querySelector('input')
-      input.value=t.name
-      input.oninput=()=>t.name=input.value.trim()||'Team '+(j+1)
-    }else if(marking){
+    if(marking){
       row.innerHTML=name+'<input type="number" min="0" max="'+maxPoints()+'" required value="'+t.points[r]+'"> / '+maxPoints()
       const input=row.querySelector('input')
       input.setAttribute('aria-label',t.name)
@@ -231,7 +289,7 @@ function render(){
   let html='<div class="label">'+escapeText(title)+'</div>'
   switch(mode){
     case 'welcome':
-      html='<div class="star">✦</div><h1>The Christmas<br>Quiz</h1><div class="year"><div class="gold">2026</div></div>'+go('Start quiz')+'<p>Open Scores to name your teams</p>'
+      html='<div class="star">✦</div><h1>The Christmas<br>Quiz</h1><div class="year"><div class="gold">2026</div></div>'+go('Start quiz')+'<p><button onclick="setupTeams()">Set up teams</button></p>'
       break
     case 'intro':
       html='<div class="label">'+label+'</div><h2>'+escapeText(title)+'</h2><p>'+questions.length+' questions　•　'+maxPoints()+' points</p>'+go('Begin round')
@@ -249,7 +307,7 @@ function render(){
   if(mode==='question')runClock()
 }
 document.addEventListener('keydown',e=>{
-if(e.repeat||$('#resetBox').open||e.ctrlKey||e.altKey||e.metaKey)return
+if(setup.open||e.repeat||$('#resetBox').open||e.ctrlKey||e.altKey||e.metaKey)return
 if(e.target.tagName==='INPUT'){if(e.key==='Enter')e.target.blur();return}
 if(e.key==='ArrowLeft'){e.preventDefault();previous()}
 if(e.code==='Space'){e.preventDefault();next()}
@@ -258,5 +316,3 @@ if(e.key.toLowerCase()==='f')fullscreen()
 if(e.key==='Escape'&&overlay)board()})
 paintSound();render()
 </script></html>
-
-
