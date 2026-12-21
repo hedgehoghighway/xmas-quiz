@@ -172,6 +172,24 @@ flakes.forEach(([x,y,r],i)=>{ctx.fillStyle=t<party?['#ffce69','#fa495d','#70e7c1
 if(!still)requestAnimationFrame(snow)}
 snow(0)
 const config=JSON.parse($('#quiz-data').textContent)
+// The optional rehearsal uses its own save history.
+const rehearsal=location.hash==='#test'
+if(rehearsal){
+  const illustration=body=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340"><rect width="480" height="340" rx="26" fill="#fff1d2"/>'+body+'</svg>')
+  config.images.parcel=illustration('<ellipse cx="240" cy="295" rx="145" ry="12" fill="#ead2ad"/><rect x="121" y="130" width="238" height="164" rx="8" fill="#b3263c"/><rect x="110" y="110" width="260" height="55" rx="6" fill="#e44848"/><path d="M240 110C70 90 170 -35 240 110C310 -35 410 90 240 110" fill="none" stroke="#dd972f" stroke-width="19"/><path d="M240 110V294" stroke="#ffcd5c" stroke-width="43"/><path d="M140 200h58m-29-29v58m115 30h58m-29-29v58" stroke="#fff4df" stroke-width="5"/>')
+  function tree(points){
+    const ornaments=points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="13" fill="#e43d49" stroke="#fff0bc" stroke-width="2"/><circle cx="'+(x-4)+'" cy="'+(y-4)+'" r="3" fill="white"/>').join('')
+    return illustration('<ellipse cx="240" cy="309" rx="138" ry="10" fill="#ead2ad"/><path stroke="#794837" stroke-width="34" d="M240 250v59"/><path fill="#095248" d="M240 80L98 278H382Z"/><path fill="#107565" d="M240 56L125 211H355Z"/><path fill="#219277" d="M240 35L151 151H329Z"/><path fill="#efa92a" d="M240 10l10 21 24 3-17 17 4 24-21-12-21 12 4-24-17-17 24-3Z"/>'+ornaments)
+  }
+  config.images.treeA=tree([[220,102],[270,129],[191,173],[251,186],[159,248],[224,231],[302,252]])
+  config.images.treeB=tree([[255,99],[209,130],[182,189],[246,163],[301,189],[175,248],[259,239],[326,256]])
+  config.rounds=[{title:'Christmas Crackers',questions:[
+    {question:'In Home Alone, which city is the family flying to when Kevin is left behind?',options:['London','Rome','Paris','New York'],correctOption:'C'},
+    {question:'Which Christmas song features a one-horse open sleigh?',answer:'Jingle Bells'},
+    {question:'How many white plus signs are on this present?',answer:'Two',images:[{asset:'parcel',alt:'A wrapped present with a gold bow'}]},
+    {question:'Which tree has more red baubles?',images:[{asset:'treeA',alt:'Decorated Christmas tree on the left'},{asset:'treeB',alt:'Decorated Christmas tree on the right'}],correctImage:'B',answer:'B · Eight baubles',note:'Tree A has seven.'}
+  ]}]
+}
 const rounds=config.rounds
 rounds.forEach((round,index)=>round.questions.forEach((q,j)=>{
   if(q.options!==undefined&&(!Array.isArray(q.options)||q.options.length<2||q.options.length>4||
@@ -492,4 +510,5 @@ if(e.key.toLowerCase()==='s')board()
 if(e.key.toLowerCase()==='f')fullscreen()
 if(e.key==='Escape'&&overlay)board()})
 paintSound();render()
+if(rehearsal&&!sessions.length)next()
 </script></html>

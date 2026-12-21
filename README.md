@@ -37,3 +37,4 @@ Use two, three or four options instead of an answer string. Set correctOption to
   "correctOption": "B"
 }
 ~~~
+Open Quiz2026.html with #test appended to the file URL for the four-question Christmas Crackers rehearsal. Its saves are separate from regular games.
