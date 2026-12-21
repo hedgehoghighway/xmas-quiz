@@ -49,3 +49,9 @@ The last round can use tieBreak set to true with an empty questions array and ma
 Append #classic to the file URL to access the previous four-round quiz and its saves. The nine-round game and #test rehearsal have separate histories.
 
 The opening sample questions use [FIFA’s host announcement](https://inside.fifa.com/tournaments/mens/worldcup/canadamexicousa2026/media-releases/canada-mexico-and-usa-selected-as-hosts-of-the-2026-fifa-world-cuptm) and [TASS coverage of Milano Cortina](https://tass.gov.uk/ten-tass-supported-athletes-selected-for-milano-cortina2026-winter-olympics/).
+
+## 2026 edition
+
+Use Quiz2026.html on the 2026 branch. Open HOST-2026.md privately or print it before play. The host sheet includes all 90 prompts, answers, marking notes and selected references. Rounds 3, 7 and 9 store ten hostQuestions each alongside an empty questions array, so the public screen stays on the instructions until score entry. Mastermind is a mixed-subject sample. The picture round includes photo briefs and spoken alternatives, without edited photos. Tie-breakers are reserves, used one at a time.
+
+Use #prototype to reopen the previous nine-round sample and its local saves.
