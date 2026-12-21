@@ -15,7 +15,7 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 @keyframes enter{from{opacity:0;transform:translateY(22px) scale(.98)}}@keyframes glow{to{filter:drop-shadow(0 0 10px gold)}}
 @media(max-width:700px){footer .keys{display:none}header{font-size:.85em}h1{font-size:13vw}h2{font-size:8vw}.panel{padding:.8em}#brand{letter-spacing:.05em}.team{gap:.3em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-height:800px){body{font-size:min(1.45vw,2.1vh)}header,footer{padding-block:1em}main{padding-block:.4em}}@media(max-width:700px){body{font-size:14px}}</style>
+@media(max-height:800px){body{font-size:min(1.45vw,2.1vh)}header,footer{padding-block:1em}main{padding-block:.4em}}@media(max-width:700px){body{font-size:14px}}.prompt{font:1.75em Georgia,serif;text-wrap:balance}.team input[type=number]{flex:0 0 5em;width:5em;background:#ffffff16;border-radius:.4em;text-align:center}.team small{color:#abd5cc}.team span{overflow-wrap:anywhere}</style>
 <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="night" cy=".59" r=".72"><stop stop-color="#17736b"/><stop offset=".58" stop-color="#074249"/><stop offset="1" stop-color="#021a26"/></radialGradient>
 <path id="spark" d="M0 -16 Q1 -1 11 0 Q1 1 0 16 Q-1 1 -11 0 Q-1 -1 0 -16" fill="#ffdf97"/></defs>
@@ -24,6 +24,39 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 <header><button id="brand" onclick="if(mode!==&quot;welcome&quot;)resetBox.showModal();else home()">Quiz 2026</button><div class="row"><button onclick="board()" id="scores">Scores</button><button id="audio" onclick="sound()" aria-label="Toggle sound"></button><button id="full" onclick="fullscreen()" title="Full screen (F11)" aria-label="Full screen"></button></div></header>
 <main></main><footer><div id="status"></div><div class="keys"><kbd>Space</kbd> Continue　<kbd>S</kbd> Scores　<kbd>F</kbd> Full screen</div><button onclick="resetBox.showModal()">Restart</button></footer>
 <dialog id="resetBox"><p>Clear scores and restart the quiz?</p><nav><button onclick="resetBox.close()">Cancel</button><button class="primary" onclick="restart()">Restart</button></nav></dialog>
+<script type="application/json" id="quiz-data">
+{
+  "teams": ["The Mince Spies", "Sleigh My Name", "The Noel-it-alls", "Quiz Kringle"],
+  "seconds": 20,
+  "rounds": [
+    {
+      "title": "Father Ted",
+      "questions": [
+        {"question":"On which island do Ted, Dougal and Jack live?", "answer":"Craggy Island"},
+        {"question":"What is Mrs Doyle always trying to get people to drink?", "answer":"Tea"},
+        {"question":"Which song do Ted and Dougal enter in Eurosong?", "answer":"My Lovely Horse"}
+      ]
+    },
+    {
+      "title": "Sport & Fashion",
+      "questions": [
+        {"question":"Which fashion brand uses a crocodile as its logo?", "answer":"Lacoste"},
+        {"question":"What colour jersey does the overall leader of the Tour de France wear?", "answer":"Yellow"},
+        {"question":"Which Irish county plays Gaelic games in the famous green and red of the west?", "answer":"Mayo"}
+      ]
+    },
+    {
+      "title": "General Knowledge",
+      "seconds": 25,
+      "questions": [
+        {"question":"In what year did Titanic leave Queenstown, now Cobh?", "answer":"1912"},
+        {"question":"Who is older, Beyoncé or Britney Spears?", "answer":"Beyoncé", "note":"4 September 1981, just under three months before Britney."},
+        {"question":"In The Twelve Days of Christmas, how many gifts arrive on Christmas Day alone?", "answer":"One", "note":"A partridge in a pear tree."}
+      ]
+    }
+  ]
+}
+</script>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
 $('#brand').insertAdjacentHTML('afterbegin',icon('M12 1v22M2 6l20 12M2 18L22 6M9 4l3 3 3-3M9 20l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1'))
@@ -58,13 +91,15 @@ ctx.clearRect(0,0,innerWidth,innerHeight)
 flakes.forEach(([x,y,r],i)=>{ctx.fillStyle=t<party?['#ffce69','#fa495d','#70e7c1'][i%3]:'#ffffff66';ctx.beginPath();ctx.arc(x*innerWidth+12*Math.sin(t/3000+i),(y*innerHeight+t*r/(t<party?5:55))%innerHeight,t<party?4:r,0,7);ctx.fill()})
 if(!still)requestAnimationFrame(snow)}
 snow(0)
-const quiz=[
-['Father Ted','What is the name of the island where Ted, Dougal and Jack live?','Craggy Island','One point for the island name.'],
-['Sport & Fashion','Which fashion brand uses a crocodile as its logo?','Lacoste','The brand takes its name from tennis player René Lacoste.'],
-['History','In what year did the Titanic leave Queenstown, now Cobh?','1912','Queenstown was its final port of call.'],
-['Younger or Older','Who is older, Beyoncé or Britney Spears?','Beyoncé','Beyoncé was born on 4 September 1981. Britney was born on 2 December 1981.'],
-['General Knowledge','In The Twelve Days of Christmas, how many birds arrive on day one?','One','A partridge in a pear tree.']]
-let teams=['The Mince Spies','Sleigh My Name','The Noel-it-alls','Quiz Kringle'].map(name=>({name,score:0})),i=0,mode='welcome',overlay=false,remaining=20000,end=0,frame,enabled=false,ac
+const config=JSON.parse($('#quiz-data').textContent)
+const rounds=config.rounds
+const teams=config.teams.map(name=>({name,points:rounds.map(()=>0)}))
+const total=t=>t.points.reduce((sum,n)=>sum+n,0)
+const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let r=0,i=0,mode='welcome',overlay=false,remaining=0,end=0,frame,enabled=false,ac
+const round=()=>rounds[r]
+const duration=()=>1000*(round().seconds??config.seconds)
+const maxPoints=()=>round().maxPoints??round().questions.length
 function sound(){enabled=!enabled;paintSound();tone(660)}
 function paintSound(){$('#audio').innerHTML=icon('M3 9h4l5-4v14l-5-4H3z'+(enabled?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6'));$('#audio').title=enabled?'Mute':'Enable sound'}
 function tone(freq){if(!enabled)return;try{ac??=new AudioContext();ac.resume();let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=freq;o.connect(g).connect(ac.destination);g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.start();o.stop(ac.currentTime+.36)}catch{}}
@@ -73,49 +108,127 @@ function tick(){
 let old=Math.ceil(remaining/1000);remaining=Math.max(0,end-performance.now())
 let s=Math.ceil(remaining/1000)
 if(old!==s&&s<=5)tone(s?540:220)
-$('.clock').style.cssText='--progress:'+remaining/200+'%;--ink:'+(s<=5?'#ff6464':'#ffda8b')
+$('.clock').style.cssText='--progress:'+100*remaining/duration()+'%;--ink:'+(s<=5?'#ff6464':'#ffda8b')
 $('.clock b').textContent=s
 if(remaining)frame=requestAnimationFrame(tick);else{end=0;render()}}
 function toggle(){if(end){pause();render()}else{end=performance.now()+remaining;render();tick()}}
 function home(){pause();overlay=false;mode='welcome';render()}
-function restart(){$('#resetBox').close();teams.forEach(t=>t.score=0);i=0;home()}
-function board(){pause();overlay=!overlay;render()}
-function next(){ if(mode==="final" && !overlay)return restart()
-if(overlay)return board()
-if(mode==='welcome'||mode==='final'){i=0;remaining=20000;mode='question'}
-else if(mode==='question'&&remaining)return toggle()
-else if(mode==='question')return reveal()
-else if(mode==='answer')mode='mark'
-else if(++i===quiz.length){mode='final';party=performance.now()+4500;tone(880)}
-else{mode='question';remaining=20000}
-render()}
-function reveal(){pause();mode='answer';tone(784);render()}
-const go=title=>'<button class="primary" onclick="next()">'+title+'　→</button>'
-function render(){
-let html='',q=quiz[i],rank=[...teams].sort((a,b)=>b.score-a.score)
-$('#status').textContent=mode==='welcome'?'5 questions　•　4 teams　•　20 seconds each':mode==='final'?'Quiz complete':'Question '+(i+1)+' of '+quiz.length
-if(overlay||mode==='mark'||mode==='final'){
-let final=mode==='final'&&!overlay,mark=mode==='mark'&&!overlay
-html='<div class="label">'+(final?'Final standings':mark?'Award one point per correct team':'Team names & points')+'</div><h2>'+(final?(rank[0].score===rank[1].score?'It’s a tie!':'We have a winner!'):mark?q[2]:'Scoreboard')+'</h2><div class="panel"><div id="rows"></div><nav>'+go(overlay?'Back to quiz':final?'Play again':i===quiz.length-1?'Final standings':'Next question')+'</nav></div>'
-if(final)html=html.replace('next()','restart()')
-main.innerHTML='<section>'+html+'</section>'
-for(let t of final?rank:teams){
-let el=document.createElement('div');el.className='team row'
-el.innerHTML=final?'<b>'+ (rank.findIndex(a=>a.score===t.score)+1)+'</b><span></span><strong></strong>':'<input maxlength="26" aria-label="Team name"><button aria-label="Subtract point">−</button><strong></strong><button aria-label="Add point">+</button>'
-let n=el.querySelector('strong');n.textContent=t.score
-if(final)el.querySelector('span').textContent=t.name
-else{let input=el.querySelector('input');input.value=t.name;input.oninput=()=>t.name=input.value.trim()||'Team '+(teams.indexOf(t)+1)
-el.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{n.textContent=t.score=Math.max(0,t.score+(j?1:-1));tone(j?740:330);if(!still)n.animate([{transform:'scale(1.5)'},{}],250)})}
-$('#rows').append(el)}
-return}
-if(mode==='welcome')html='<div class="star">✦</div><h1>The Christmas<br>Quiz</h1><div class="year"><div class="gold">2026</div></div>'+go('Start quiz')+'<p>Open Scores to name your teams</p>'
-else{
-html='<div class="label">'+q[0]+'　 /　 '+(mode==='answer'?'Answer':remaining?'Question 0'+(i+1):'Time’s up!')+'</div>'
-if(mode==='answer')html+='<h2 style="color:#ffda8b">'+q[2]+'</h2><p>'+q[3]+'</p><nav><button onclick="mode=\'question\';render()">Question</button>'+go('Award points')+'</nav>'
-else html+='<h2>'+q[1]+'</h2><div class="clock" style="--progress:'+remaining/200+'%"><b>'+Math.ceil(remaining/1000)+'</b></div><nav>'+(remaining?go(end?'Pause':remaining===20000?'Start timer':'Resume'):'')+'<button class="'+(remaining?'':'primary')+'" onclick="reveal()">Reveal answer</button></nav>'
+function restart(){
+  $('#resetBox').close()
+  teams.forEach(t=>t.points.fill(0))
+  r=i=0
+  home()
 }
-main.innerHTML='<section>'+html+'</section>'
-if(end)main.firstChild.style.animation='none'}
+function board(){pause();overlay=!overlay;render()}
+function showQuestion(index){
+  pause()
+  i=index
+  remaining=duration()
+  mode='question'
+  render()
+}
+function advanceQuestion(){
+  pause()
+  if(i+1<round().questions.length)return showQuestion(i+1)
+  mode='collect'
+  render()
+}
+function review(index){
+  i=index
+  mode='review'
+  tone(784)
+  render()
+}
+function next(){
+  if(overlay)return board()
+  switch(mode){
+    case 'welcome': mode='intro';break
+    case 'intro': return showQuestion(0)
+    case 'question': return remaining?toggle():advanceQuestion()
+    case 'collect': return review(0)
+    case 'review':
+      if(i+1<round().questions.length)return review(i+1)
+      mode='mark';break
+    case 'mark':{
+      const form=$('#marks')
+      if(!form.reportValidity())return
+      teams.forEach((t,j)=>t.points[r]=form.elements[j].valueAsNumber)
+      mode='standings'
+      if(r===rounds.length-1){party=performance.now()+4500;tone(880)}
+      break
+    }
+    case 'standings':
+      if(r===rounds.length-1)return $('#resetBox').showModal()
+      r++;i=0;mode='intro';break
+  }
+  render()
+}
+const go=title=>'<button class="primary" onclick="next()">'+title+'　→</button>'
+const back=(title,action)=>'<button onclick="'+action+'">'+title+'</button>'
+function scoreboard(){
+  const marking=!overlay&&mode==='mark'
+  const final=mode==='standings'&&r===rounds.length-1
+  const editing=overlay&&mode==='welcome'
+  const ranked=marking||editing?teams:[...teams].sort((a,b)=>total(b)-total(a))
+  const title=editing?'Name your teams':marking?'Round scores':final?'Final standings':'Leaderboard'
+  const subtitle=marking?'Enter points out of '+maxPoints():editing?'Team setup':final&&total(ranked[0])===total(ranked[1])?'It’s a tie!':'Total points'
+  let buttons=overlay?go('Back to quiz'):marking?back('Review answers','review(0)')+go('Show standings'):back('Edit scores',"mode='mark';render()")+go(final?'Play again':'Next round')
+  main.innerHTML='<section><div class="label">'+subtitle+'</div><h2>'+title+'</h2><div class="panel"><form id="marks"></form><nav>'+buttons+'</nav></div></section>'
+  $('#marks').onsubmit=e=>{e.preventDefault();next()}
+  ranked.forEach((t,j)=>{
+    const row=document.createElement('div')
+    row.className='team row'
+    const name='<span>'+escapeText(t.name)+'</span>'
+    if(editing){
+      row.innerHTML='<b>'+(j+1)+'</b><input maxlength="32" aria-label="Team '+(j+1)+'">'
+      const input=row.querySelector('input')
+      input.value=t.name
+      input.oninput=()=>t.name=input.value.trim()||'Team '+(j+1)
+    }else if(marking){
+      row.innerHTML=name+'<input type="number" min="0" max="'+maxPoints()+'" required value="'+t.points[r]+'"> / '+maxPoints()
+      const input=row.querySelector('input')
+      input.setAttribute('aria-label',t.name)
+      input.onfocus=()=>input.select()
+      input.oninput=()=>{if(input.validity.valid)t.points[r]=input.valueAsNumber}
+    }else{
+      const position=ranked.findIndex(a=>total(a)===total(t))+1
+      row.innerHTML='<b>'+position+'</b>'+name+(mode==='standings'?'<small>+'+t.points[r]+' this round</small>':'')+'<strong>'+total(t)+'</strong>'
+      if(!still)row.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,delay:j*90,fill:'both'})
+    }
+    $('#marks').append(row)
+  })
+}
+function render(){
+  const {title,questions}=round()
+  const label='Round '+(r+1)+' of '+rounds.length
+  const last=i===questions.length-1
+  const q=questions[i]
+  const count=(i+1)+' of '+questions.length
+  $('#status').textContent=mode==='welcome'?rounds.length+' rounds　•　'+teams.length+' teams':label+'　•　'+title
+  if(overlay||mode==='mark'||mode==='standings')return scoreboard()
+  let html='<div class="label">'+escapeText(title)+'</div>'
+  switch(mode){
+    case 'welcome':
+      html='<div class="star">✦</div><h1>The Christmas<br>Quiz</h1><div class="year"><div class="gold">2026</div></div>'+go('Start quiz')+'<p>Open Scores to name your teams</p>'
+      break
+    case 'intro':
+      html='<div class="label">'+label+'</div><h2>'+escapeText(title)+'</h2><p>'+questions.length+' questions　•　'+duration()/1000+' seconds each　•　'+maxPoints()+' points</p>'+go('Begin round')
+      break
+    case 'question':
+      html+='<p>'+(remaining?'Question '+count:'Time’s up!')+'</p><h2>'+escapeText(q.question)+'</h2><div class="clock" style="--progress:'+100*remaining/duration()+'%"><b>'+Math.ceil(remaining/1000)+'</b></div><nav>'
+      if(i)html+=back('Previous','showQuestion(i-1)')
+      if(remaining)html+=go(end?'Pause':remaining===duration()?'Start timer':'Resume')
+      html+=back(last?'Finish questions':'Next question','advanceQuestion()')+'</nav>'
+      break
+    case 'collect':
+      html+='<h2>Pens down!</h2><p>Swap answer sheets before the first reveal.</p><nav>'+back('Last question','showQuestion(i)')+go('Reveal answers')+'</nav>'
+      break
+    case 'review':
+      html+='<p>Answer '+count+'</p><div class="prompt">'+escapeText(q.question)+'</div><h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2><p>'+escapeText(q.note||'')+'</p><nav>'+(i?back('Previous answer','review(i-1)'):'')+go(last?'Enter scores':'Next answer')+'</nav>'
+  }
+  main.innerHTML='<section>'+html+'</section>'
+  if(end)main.firstChild.style.animation='none'
+}
 document.addEventListener('keydown',e=>{
 if(e.repeat||$('#resetBox').open||e.ctrlKey||e.altKey||e.metaKey)return
 if(e.target.tagName==='INPUT'){if(e.key==='Enter')e.target.blur();return}
@@ -125,4 +238,5 @@ if(e.key.toLowerCase()==='f')fullscreen()
 if(e.key==='Escape'&&overlay)board()})
 paintSound();render()
 </script></html>
+
 
