@@ -1,0 +1,57 @@
+[
+  {
+    "question": "What building on O’Connell Street served as headquarters for the leaders of the 1916 Rising?",
+    "answer": "The GPO",
+    "note": "General Post Office."
+  },
+  {
+    "question": "Which Cork town was called Queenstown when Titanic made its final port of call there?",
+    "answer": "Cobh",
+    "note": "County Cork."
+  },
+  {
+    "question": "Who was the first woman elected to the UK House of Commons?",
+    "answer": "Constance Markievicz",
+    "note": "Accept Countess Markievicz."
+  },
+  {
+    "question": "Which treaty, signed in December 1921, split Sinn Féin and helped precipitate the Civil War?",
+    "answer": "The Anglo-Irish Treaty",
+    "note": "Accept the Treaty."
+  },
+  {
+    "question": "Which came first in Ireland?",
+    "options": [
+      "Decimal Day",
+      "Joining the EEC",
+      "First Late Late Show",
+      "First National Lottery Lotto draw"
+    ],
+    "correctOption": "C",
+    "note": "The Late Late Show began in 1962. The others were 1971, 1973 and 1988."
+  },
+  {
+    "question": "Which Irish patriot was executed in 1803 after asking that no man write his epitaph?",
+    "answer": "Robert Emmet"
+  },
+  {
+    "question": "Under what name did the German arms ship Libau attempt to deliver weapons for the Easter Rising?",
+    "answer": "The Aud",
+    "note": "Accept Aud or Aud Norge."
+  },
+  {
+    "question": "Which President of Ireland resigned in 1976 after a public insult from Defence Minister Paddy Donegan?",
+    "answer": "Cearbhall Ó Dálaigh",
+    "note": "Accept Ó Dálaigh."
+  },
+  {
+    "question": "Which former Taoiseach was known as the Long Fellow?",
+    "answer": "Éamon de Valera",
+    "note": "Accept Dev."
+  },
+  {
+    "question": "What name was given to the period of the Second World War in neutral Ireland?",
+    "answer": "The Emergency",
+    "note": "Accept An Éigeandáil."
+  }
+]

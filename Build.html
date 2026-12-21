@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Build the Christmas quiz</title>
+<style>
+body{background:#053139;color:ivory;font:18px/1.6 system-ui;max-width:35em;margin:10vh auto;padding:2em}
+h1{font: bold 2.4em Georgia;color:#ffda8b}a,input::file-selector-button{background:#cc303c;border:none;border-radius:2em;padding:.8em 1.4em;color:white;font:inherit;cursor:pointer;text-decoration:none}
+code{color:#ffda8b}p{overflow-wrap:anywhere}
+</style>
+<h1>Build the Christmas quiz</h1>
+<p>Choose the <code>source</code> folder next to this page. Your browser may call this an upload. The files are read locally and stay on this computer.</p>
+<input aria-label="Choose source folder" type="file" webkitdirectory multiple>
+<p role="status"></p><a hidden download="Quiz2026.html">Download quiz</a>
+<script src="build.js"></script>
+<script>
+const statusLine=document.querySelector('p[role]'),link=document.querySelector('a')
+document.querySelector('input').onchange=async event=>{
+  link.hidden=true
+  if(link.href)URL.revokeObjectURL(link.href)
+  const files=new Map(Array.from(event.target.files,f=>[f.webkitRelativePath.split('/').slice(1).join('/'),f]))
+  event.target.value=''
+  try{
+    const html=await buildQuiz(file=>{
+      if(!files.has(file))throw Error('Missing '+file+'. Select the source folder.')
+      return files.get(file).text()
+    })
+    link.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
+    statusLine.textContent='Ready. Download and open the new file to play.'
+    link.hidden=false
+  }catch(error){statusLine.textContent=error.message}
+}
+</script></html>
