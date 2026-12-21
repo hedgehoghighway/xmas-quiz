@@ -2,7 +2,9 @@
 
 Open Quiz2026.html in Edge or Chrome offline. Choose Teams before starting to add, remove or rename teams. Save teams applies changes for this session. During play you can rename teams without changing scores. Cancel or Escape discards edits. Press F for full screen or S for scores.
 
-Space activates the primary action. An unlimited stopwatch starts automatically for each question. Space advances. Use ← Back or Left Arrow to revisit the previous screen. Revisiting a question resets its clock. Scores pauses timing until closed. After Pens down, advance through the answers individually, enter whole points for each team and show standings. Edit scores corrects the current round before proceeding. Refreshing clears the game.
+Space activates the primary action. An unlimited stopwatch starts automatically for each question. Space advances. Use ← Back or Left Arrow to revisit the previous screen. Revisiting a question resets its clock. Scores pauses timing until closed. After Pens down, advance through the answers individually, enter whole points for each team and show standings. Edit scores corrects the current round before proceeding. After refresh, choose Resume last quiz below Set up teams. Restart returns to the welcome screen and keeps the current game. Start quiz creates a separate game. Earlier quizzes lists previous games.
+
+The five most recently used games are saved in local browser storage for this round configuration. Use the same file path, browser and profile in a normal window. Avoid playing in multiple tabs. Clearing browser data, moving the file or changing the rounds can make saves unavailable. A warning appears if storage fails. Valid scores save as you type. The timer resumes from saved elapsed time, excluding time away. Team setup becomes part of a save when you start the quiz.
 
 ## Configure a quiz
 

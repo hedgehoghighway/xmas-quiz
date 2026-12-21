@@ -22,6 +22,13 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 #roster input{background:#ffffff10;border-radius:.4em;padding:.6em}
 #roster button:disabled{opacity:.3;cursor:default}
 @media(max-width:540px){header button{padding:.6em}#teamsMenu svg,#scores svg{display:none}header .row{gap:.3em}}
+
+#resume{display:flex;flex-direction:column;align-items:center;gap:.45em;margin-top:.7em}
+#resume button{color:#ffda8b;border-color:#ffda8b88}
+#resume small{color:#c6ddd9}
+#resume select{background:#06363c;color:ivory;padding:.4em;border-radius:.5em;max-width:80vw}
+#warning{text-align:center;background:#812c35;padding:.4em}
+@media(min-width:701px){.saved h1{font-size:min(9vw,12vh)}.saved .year{margin:.5em 0 1em}.saved p{margin:.8em 0}}
 </style>
 <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="night" cy=".59" r=".72"><stop stop-color="#17736b"/><stop offset=".58" stop-color="#074249"/><stop offset="1" stop-color="#021a26"/></radialGradient>
@@ -37,8 +44,8 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 <button type="button" onclick="closeSetup()">Cancel</button>
 <button class="primary">Save teams</button></nav>
 </form></dialog>
-<main></main><footer><button id="back" onclick="previous()">← Back</button><div id="status"></div><div class="keys"><kbd>Space</kbd> Continue　<kbd>S</kbd> Scores　<kbd>F</kbd> Full screen</div><button onclick="resetBox.showModal()">Restart</button></footer>
-<dialog id="resetBox"><p>Clear scores and restart the quiz?</p><nav><button onclick="resetBox.close()">Cancel</button><button class="primary" onclick="restart()">Restart</button></nav></dialog>
+<div hidden id="warning" role="alert">Browser storage unavailable. Progress may be lost on refresh.</div><main></main><footer><button id="back" onclick="previous()">← Back</button><div id="status"></div><div class="keys"><kbd>Space</kbd> Continue　<kbd>S</kbd> Scores　<kbd>F</kbd> Full screen</div><button onclick="resetBox.showModal()">Restart</button></footer>
+<dialog id="resetBox"><p>Return to the welcome screen? You can resume this quiz or start another.</p><nav><button onclick="resetBox.close()">Cancel</button><button class="primary" onclick="restart()">Restart</button></nav></dialog>
 <script type="application/json" id="quiz-data">
 {
   "teams": ["The Mince Spies", "Sleigh My Name", "The Noel-it-alls", "Quiz Kringle"],
@@ -148,11 +155,60 @@ function previous(){
   }
   render()
 }
-function home(){pause();overlay=false;mode='welcome';render()}
+const saveKey='christmas-quiz-2026-v1:'+JSON.stringify(rounds)
+let activeId=null, sessions=[]
+function storageError(){ $('#warning').hidden=false }
+try{
+  const saved=JSON.parse(localStorage.getItem(saveKey)||'[]')
+  sessions=saved.filter(g=>g && typeof g.id==='string' && Number.isInteger(g.r) &&
+    Number.isInteger(g.i) && rounds[g.r]?.questions[g.i] &&
+    ['intro','question','collect','review','mark','standings'].includes(g.mode) &&
+    Number.isFinite(g.elapsed) && Number.isFinite(g.updated) &&
+    Array.isArray(g.teams) && g.teams.length>=2 && g.teams.every(t=>
+      typeof t?.name==='string' && Array.isArray(t.points) && t.points.length===rounds.length &&
+      t.points.every((n,j)=>Number.isInteger(n)&&n>=0&&n<=(rounds[j].maxPoints??rounds[j].questions.length))))
+  localStorage.setItem(saveKey,JSON.stringify(sessions))
+}catch{storageError()}
+function saveQuiz(){
+  if(!activeId||mode==='welcome')return
+  const time=elapsed+(started===null?0:performance.now()-started)
+  const game={id:activeId,updated:Date.now(),r,i,mode,elapsed:time,teams:structuredClone(teams)}
+  sessions=[game,...sessions.filter(g=>g.id!==activeId)].slice(0,5)
+  try{localStorage.setItem(saveKey,JSON.stringify(sessions))}catch{storageError()}
+}
+function resumeQuiz(index){
+  const game=sessions[index]
+  activeId=game.id
+  r=game.r;i=game.i;mode=game.mode;elapsed=game.elapsed
+  teams.splice(0,teams.length,...structuredClone(game.teams))
+  render()
+}
+function resumeMenu(){
+  const box=$('#resume')
+  const stage=g=>({intro:'Introduction',question:'Question '+(g.i+1),collect:'Pens down',review:'Answer '+(g.i+1),mark:'Scoring',standings:'Standings'})[g.mode]
+  const description=g=>'Round '+(g.r+1)+' · '+rounds[g.r].title+' · '+stage(g)+' · '+g.teams.length+' teams · '+new Date(g.updated).toLocaleString('en-IE')
+  box.innerHTML='<button onclick="resumeQuiz(0)">↻ Resume last quiz</button><small></small>'
+  box.querySelector('small').textContent=description(sessions[0])
+  if(sessions.length>1){
+    const select=document.createElement('select')
+    select.setAttribute('aria-label','Earlier quizzes')
+    select.add(new Option('Earlier quizzes…',''))
+    sessions.slice(1).forEach((g,j)=>select.add(new Option(description(g),j+1)))
+    select.onchange=()=>{if(select.value)resumeQuiz(Number(select.value))}
+    box.append(select)
+  }
+}
+setInterval(()=>{if(started!==null)saveQuiz()},1000)
+window.addEventListener('pagehide',saveQuiz)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveQuiz()})
+function home(){
+  pause();saveQuiz();activeId=null;overlay=false;mode='welcome'
+  teams.forEach(t=>t.points.fill(0))
+  r=i=elapsed=0
+  render()
+}
 function restart(){
   $('#resetBox').close()
-  teams.forEach(t=>t.points.fill(0))
-  r=i=0
   home()
 }
 const setup=$('#setup'), roster=$('#roster')
@@ -227,7 +283,7 @@ function review(index){
 function next(){
   if(overlay)return board()
   switch(mode){
-    case 'welcome': mode='intro';break
+    case 'welcome': activeId=crypto.randomUUID();mode='intro';break
     case 'intro': return showQuestion(0)
     case 'question': return advanceQuestion()
     case 'collect': return review(0)
@@ -268,7 +324,7 @@ function scoreboard(){
       const input=row.querySelector('input')
       input.setAttribute('aria-label',t.name)
       input.onfocus=()=>input.select()
-      input.oninput=()=>{if(input.validity.valid)t.points[r]=input.valueAsNumber}
+      input.oninput=()=>{if(input.validity.valid){t.points[r]=input.valueAsNumber;saveQuiz()}}
     }else{
       const position=ranked.findIndex(a=>total(a)===total(t))+1
       row.innerHTML='<b>'+position+'</b>'+name+(mode==='standings'?'<small>+'+t.points[r]+' this round</small>':'')+'<strong>'+total(t)+'</strong>'
@@ -278,6 +334,7 @@ function scoreboard(){
   })
 }
 function render(){
+  saveQuiz()
   $('#back').style.display=mode==='welcome'&&!overlay?'none':'inline-flex'
   const {title,questions}=round()
   const label='Round '+(r+1)+' of '+rounds.length
@@ -304,10 +361,16 @@ function render(){
       html+='<p>Answer '+count+'</p><div class="prompt">'+escapeText(q.question)+'</div><h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2><p>'+escapeText(q.note||'')+'</p><nav>'+go(last?'Enter scores':'Next answer')+'</nav>'
   }
   main.innerHTML='<section>'+html+'</section>'
+  if(mode==='welcome'&&sessions.length){
+    main.firstChild.classList.add('saved')
+    main.firstChild.insertAdjacentHTML('beforeend','<div id="resume"></div>')
+    resumeMenu()
+  }
   if(mode==='question')runClock()
 }
 document.addEventListener('keydown',e=>{
 if(setup.open||e.repeat||$('#resetBox').open||e.ctrlKey||e.altKey||e.metaKey)return
+if(e.target.tagName==='SELECT')return
 if(e.target.tagName==='INPUT'){if(e.key==='Enter')e.target.blur();return}
 if(e.key==='ArrowLeft'){e.preventDefault();previous()}
 if(e.code==='Space'){e.preventDefault();next()}
