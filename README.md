@@ -8,7 +8,7 @@ The five most recently used games are saved in local browser storage for this ro
 
 ## Configure a quiz
 
-Edit the JSON inside the script with id="quiz-data" near the top of Quiz2026.html in a text editor. Save as UTF-8. Keep at least two team names, one round and one question per round. The rounds array sets play order. Each round requires a title and questions. Optional maxPoints overrides the default of one point per question. Each question needs question and answer strings, with optional note shown during review.
+Edit the JSON inside the script with id="quiz-data" near the top of Quiz2026.html in a text editor. Save as UTF-8. Keep at least two team names, one round and one question per round. The rounds array sets play order. Each round requires a title and questions. Optional maxPoints overrides the default of one point per question. Text and picture questions need question and answer strings. All four formats accept an optional note during review.
 
 Example round
 
@@ -25,3 +25,15 @@ Example round
 ## Picture questions
 
 Add one or two entries to a question's images array. Each entry has an asset key and descriptive alt text. The top-level images object maps each key to an embedded image data URL (for example a base64 JPEG). This keeps the quiz offline. For paired images, optional correctImage ("A" or "B") highlights the corresponding letter only during answer review. Omit it for open-ended comparisons. See Flags of the World for both formats.
+
+## Multiple choice
+
+Use two, three or four options instead of an answer string. Set correctOption to the corresponding uppercase letter. Teams write down their choice. The screen highlights the correct option when reviewing answers. Scores are entered at the end of the round.
+
+~~~json
+{
+  "question": "Which colour is in the middle of the Irish flag?",
+  "options": ["Green", "White", "Orange"],
+  "correctOption": "B"
+}
+~~~

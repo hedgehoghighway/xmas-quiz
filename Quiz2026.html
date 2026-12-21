@@ -45,6 +45,15 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 .visual nav{margin-top:2em}
 .visual p{margin:.5em auto}
 @media(max-width:700px){.visual h2{font-size:6vw}.visual .prompt{font-size:1.25em}}
+
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em;margin:2em auto;max-width:52em}
+.choice{display:flex;align-items:center;gap:.8em;text-align:left;background:#062c33ed;border:1px solid #ffda8b66;border-radius:.75em;padding:.85em;font-size:1.4em;font-weight:600;overflow-wrap:anywhere}
+.choice b{background:#ffda8b;color:#062c33;flex:none;width:2em;line-height:2em;text-align:center;border-radius:50%}
+.choice.correct{background:#ffda8b;color:#062c33;animation:enter .4s both}
+.choice.correct b{color:#ffda8b;background:#062c33}
+.choice.correct:after{content:"✓";margin-left:auto}
+.choice:nth-child(3):last-child{grid-column:1/-1;width:calc(50% - .3em);justify-self:center}
+@media(max-width:700px){.choices{grid-template-columns:1fr;margin:1em auto}.choice{font-size:1.1em;padding:.5em}.choice:nth-child(3):last-child{width:100%}}
 </style>
 <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="night" cy=".59" r=".72"><stop stop-color="#17736b"/><stop offset=".58" stop-color="#074249"/><stop offset="1" stop-color="#021a26"/></radialGradient>
@@ -88,6 +97,16 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
           "correctImage": "A",
           "answer": "A · Bangladesh",
           "note": "The disc sits slightly to the left. Japan’s disc is centred."
+        },
+        {
+          "question": "Which country has a maple leaf on its flag?",
+          "answer": "Canada"
+        },
+        {
+          "question": "Which country has the world’s only non-rectangular national flag?",
+          "options": ["Bhutan", "Nepal", "Switzerland", "Sri Lanka"],
+          "correctOption": "B",
+          "note": "Nepal’s flag is made up of two stacked pennants."
         }
       ]
     },
@@ -154,6 +173,15 @@ if(!still)requestAnimationFrame(snow)}
 snow(0)
 const config=JSON.parse($('#quiz-data').textContent)
 const rounds=config.rounds
+rounds.forEach((round,index)=>round.questions.forEach((q,j)=>{
+  if(q.options!==undefined&&(!Array.isArray(q.options)||q.options.length<2||q.options.length>4||
+    !q.options.every(text=>typeof text==='string'&&text.trim())||
+    !Array.from('ABCD'.slice(0,q.options.length)).includes(q.correctOption)||q.images)){
+    const message='Round '+(index+1)+', question '+(j+1)+': use 2–4 text options and a matching correctOption letter.'
+    main.textContent=message
+    throw new Error(message)
+  }
+}))
 const teams=config.teams.map(name=>({name,points:rounds.map(()=>0)}))
 const total=t=>t.points.reduce((sum,n)=>sum+n,0)
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -201,6 +229,11 @@ let activeId=null, sessions=[]
 function storageError(){ $('#warning').hidden=false }
 try{
   let saved=JSON.parse(localStorage.getItem(saveKey)||'null')
+  // Match the exact earlier two-question opening round.
+  if(saved===null&&rounds[0].title==='Flags of the World'&&rounds[0].questions.length===4){
+    const previous=[{...rounds[0],questions:rounds[0].questions.slice(0,2)},...rounds.slice(1)]
+    saved=JSON.parse(localStorage.getItem('christmas-quiz-2026-v1:'+JSON.stringify(previous))||'null')
+  }
   // Carry over games from before the sample picture round was added.
   if(saved===null&&rounds[0].title==='Flags of the World'){
     saved=JSON.parse(localStorage.getItem('christmas-quiz-2026-v1:'+JSON.stringify(rounds.slice(1)))||'[]')
@@ -383,6 +416,15 @@ function scoreboard(){
     $('#marks').append(row)
   })
 }
+function choiceSlide(q,count,last){
+  const review=mode==='review'
+  const options=q.options.map((text,index)=>{
+    const letter='ABCD'[index]
+    const highlight=review&&letter===q.correctOption?' correct':''
+    return '<div class="choice'+highlight+'"><b>'+letter+'</b>'+escapeText(text)+'</div>'
+  }).join('')
+  return visualSlide(q,count,last,'<div class="choices">'+options+'</div>')
+}
 function pictureSlide(q,count,last){
   const review=mode==='review'
   const pictures=q.images.map(({asset,alt},index)=>{
@@ -392,10 +434,14 @@ function pictureSlide(q,count,last){
     const src=config.images[asset]
     return '<figure class="'+result+'"><img src="'+escapeText(src)+'" alt="'+escapeText(alt)+'">'+badge+'</figure>'
   }).join('')
+  return visualSlide(q,count,last,'<div class="gallery">'+pictures+'</div>')
+}
+function visualSlide(q,count,last,gallery){
+  const review=mode==='review'
   const prompt='<h2>'+escapeText(q.question)+'</h2>'
-  const gallery='<div class="gallery">'+pictures+'</div>'
+  const answer=q.options?'':'<h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2>'
   const controls=review
-    ? '<h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2>'+(q.note?'<p>'+escapeText(q.note)+'</p>':'')+'<nav>'+go(last?'Enter scores':'Next answer')+'</nav>'
+    ? answer+(q.note?'<p>'+escapeText(q.note)+'</p>':'')+'<nav>'+go(last?'Enter scores':'Next answer')+'</nav>'
     : '<nav><div class="clock"><b>0:00</b></div>'+go(last?'Finish questions':'Next question')+'</nav>'
   return '<div class="visual"><div class="label">'+escapeText(round().title)+' · '+(review?'Answer ':'Question ')+count+'</div>'+prompt+gallery+controls+'</div>'
 }
@@ -411,6 +457,7 @@ function render(){
   if(overlay||mode==='mark'||mode==='standings')return scoreboard()
   let html='<div class="label">'+escapeText(title)+'</div>'
   if((mode==='question'||mode==='review')&&q.images?.length)html=pictureSlide(q,count,last)
+  else if((mode==='question'||mode==='review')&&q.options)html=choiceSlide(q,count,last)
   else switch(mode){
     case 'welcome':
       html='<div class="star">✦</div><h1>The Christmas<br>Quiz</h1><div class="year"><div class="gold">2026</div></div>'+go('Start quiz')+'<p><button onclick="setupTeams()">Set up teams</button></p>'
