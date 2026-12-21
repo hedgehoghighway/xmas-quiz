@@ -62,7 +62,7 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 .lineup small{color:#ffda8b;font-weight:400}
 .instructions{max-width:38em;font-size:1.24em}
 @media(max-width:700px){.lineup{grid-template-columns:1fr;gap:.25em}.lineup li{padding:.4em;min-height:0}}
-</style>
+ .playerFields{display:grid;flex:1;min-width:0;gap:.3em}.playerFields input{width:100%}.playerFields input+input,.players{display:block;font-size:.82em;font-weight:400;color:#c6ddd9;margin-top:.2em}</style>
 <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="night" cy=".59" r=".72"><stop stop-color="#17736b"/><stop offset=".58" stop-color="#074249"/><stop offset="1" stop-color="#021a26"/></radialGradient>
 <path id="spark" d="M0 -16 Q1 -1 11 0 Q1 1 0 16 Q-1 1 -11 0 Q-1 -1 0 -16" fill="#ffdf97"/></defs>
@@ -81,7 +81,7 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 <dialog id="resetBox"><p>Return to the welcome screen? You can resume this quiz or start another.</p><nav><button onclick="resetBox.close()">Cancel</button><button class="primary" onclick="restart()">Restart</button></nav></dialog>
 <script type="application/json" id="quiz-data">
 {
-  "teams": ["The Mince Spies", "Sleigh My Name", "The Noel-it-alls", "Quiz Kringle"],
+  "teams": [{"name":"Girls","players":"Bridie, Fiona, Helen"},{"name":"Boys","players":"Paul, Ian"}],
   "images": {
     "rays": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSIjMDAzZjg3IiBkPSJNMCAwSDYwMFYzMDBIMHoiLz48cGF0aCBmaWxsPSIjZmNkODU2IiBkPSJNMCAzMDBMMjAwIDBINjAwVjMwMFoiLz48cGF0aCBmaWxsPSIjZDYyODI4IiBkPSJNMCAzMDBMNDAwIDBINjAwVjMwMFoiLz48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMzAwTDYwMCAxMDBWMzAwWiIvPjxwYXRoIGZpbGw9IiMwMDdhM2QiIGQ9Ik0wIDMwMEw2MDAgMjAwVjMwMFoiLz48L3N2Zz4=",
     "green": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSIjMDA2YTRlIiBkPSJNMCAwSDUwMFYzMDBIMHoiLz48Y2lyY2xlIGZpbGw9IiNmNDJhNDEiIGN4PSIyMjUiIGN5PSIxNTAiIHI9IjEwMCIvPjwvc3ZnPg==",
@@ -713,7 +713,7 @@ rounds.forEach((round,index)=>round.questions.forEach((q,j)=>{
     throw new Error(message)
   }
 }))
-const teams=config.teams.map(name=>({name,points:rounds.map(()=>0)}))
+const teams=config.teams.map(team=>({...(typeof team==='string'?{name:team}:team),points:rounds.map(()=>0)}))
 const total=t=>t.points.reduce((sum,n)=>sum+n,0)
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let r=0,i=0,mode='welcome',overlay=false,elapsed=0,started=null,frame,enabled=false,ac
@@ -847,11 +847,12 @@ function updateRoster(){
     button.setAttribute('aria-label','Remove team '+(j+1))
   })
 }
-function addTeamRow(name){
+function addTeamRow(name,players=''){
   const row=document.createElement('div')
   row.className='team row'
-  row.innerHTML='<b></b><input required maxlength="32" placeholder="Team name"><button type="button">−</button>'
+  row.innerHTML='<b></b><div class="playerFields"><input required maxlength="32" placeholder="Team name"><input maxlength="150" placeholder="Players" aria-label="Players"></div><button type="button">−</button>'
   const input=row.querySelector('input')
+  row.querySelector('input+input').value=players
   input.value=name
   const remove=row.querySelector('button')
   remove.hidden=mode!=='welcome'
@@ -863,7 +864,7 @@ function addTeamRow(name){
 function setupTeams(){
   pause()
   roster.replaceChildren()
-  teams.forEach(t=>addTeamRow(t.name))
+  teams.forEach(t=>addTeamRow(t.name,t.players))
   updateRoster()
   $('#addTeam').style.display=mode==='welcome'?'':'none'
   $('#teamHint').textContent=mode==='welcome'?'Add at least two teams. Give each a unique name.':'Rename teams here. Scores stay with each team.'
@@ -873,9 +874,12 @@ roster.oninput=updateRoster
 $('#addTeam').onclick=()=>{const input=addTeamRow('');updateRoster();input.focus()}
 $('#teamForm').onsubmit=e=>{
   e.preventDefault()
-  const names=Array.from(roster.querySelectorAll('input'),input=>input.value.trim())
-  if(mode==='welcome')teams.splice(0,teams.length,...names.map(name=>({name,points:rounds.map(()=>0)})))
-  else teams.forEach((t,j)=>t.name=names[j])
+  const entries=Array.from(roster.children,row=>({
+    name:row.querySelector('input').value.trim(),
+    players:row.querySelector('input+input').value.trim()
+  }))
+  if(mode==='welcome')teams.splice(0,teams.length,...entries.map(t=>({...t,points:rounds.map(()=>0)})))
+  else teams.forEach((t,j)=>Object.assign(t,entries[j]))
   closeSetup()
 }
 function closeSetup(){setup.close();render()}
@@ -947,7 +951,7 @@ function scoreboard(){
   ranked.forEach((t,j)=>{
     const row=document.createElement('div')
     row.className='team row'
-    const name='<span>'+escapeText(t.name)+'</span>'
+    const name='<span>'+escapeText(t.name)+(t.players?'<small class="players">'+escapeText(t.players)+'</small>':'')+'</span>'
     if(marking){
       row.innerHTML=name+'<input type="number" min="0" max="'+maxPoints()+'" required value="'+t.points[r]+'"> / '+maxPoints()
       const input=row.querySelector('input')
