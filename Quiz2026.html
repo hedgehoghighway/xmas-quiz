@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Christmas Quiz • 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#03232b;color:#fff7e2;font:clamp(14px,1.3vw,23px) "Segoe UI",sans-serif;min-height:100svh;display:flex;flex-direction:column;isolation:isolate}
+#sky,canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}canvas{z-index:-1}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:.7em}header,footer{padding:1.55em 3.6vw}footer{color:#c6ddd9;font-size:.82em}button,input{font:inherit;color:inherit}button{border:1px solid #fff4;background:#052831aa;border-radius:3em;padding:.72em 1.15em;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:.55em;transition:.18s}button:hover{background:#21535a;transform:translateY(-2px)}button:focus-visible,input:focus{outline:3px solid #ffc966}button svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.primary{background:#d5393f;border:1px solid #ff7b71;box-shadow:0 4px #911e30,0 10px 30px #001c2380;padding:.93em 2em;color:white;font-size:1.1em}.primary:hover{background:#f04548}
+.label,#brand{font-size:.77em;font-weight:700;letter-spacing:.21em;text-transform:uppercase;color:#ffda8b}#brand{border:none;background:none;padding:0;color:ivory}#brand svg{color:#ffda8b;width:2.4em;height:2.4em}
+main{flex:1;display:grid;place-items:center;text-align:center;padding:1em 4vw}section{width:min(96%,62em);animation:enter .55s both}h1,h2,.gold{font-family:Georgia,serif;font-weight:bold;margin:0;letter-spacing:-.055em;line-height:1.04;text-shadow:0 5px 18px #00252b80;text-wrap:balance}
+h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin:.42em auto .6em}.gold{color:#ffda8b;font-size:min(7vw,10vh);font-variant-numeric:lining-nums;letter-spacing:.015em}
+.year{display:flex;justify-content:center;align-items:center;gap:1em;margin:1em 0 1.65em}.year:before,.year:after{content:"";width:8vw;height:1px;background:#ffda8b}
+.star{font-size:2em;color:#ffda8b;animation:glow 2s infinite alternate}p{color:#cee5df;margin:1.3em auto;line-height:1.5}nav{justify-content:center;flex-wrap:wrap}kbd{border:1px solid #fff4;border-radius:5px;padding:.2em .5em;font:inherit;margin:0 .4em}
+.clock{margin:1.3em auto;width:5.8em;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ink,#ffda8b) var(--progress,100%),#ffffff30 0);display:grid;place-items:center}.clock b{width:90%;height:90%;background:#06363c;display:grid;place-items:center;border-radius:50%;font-size:2em;font-variant-numeric:tabular-nums}
+.panel{max-width:38em;margin:auto;background:#062c33ed;border:1px solid #96c4b655;border-radius:1.4em;padding:1.4em;box-shadow:0 20px 60px #00171c70}.team{padding:.52em 0;border-bottom:1px solid #fff2}.team button{padding:0;width:2.2em;height:2.2em}.team strong{font-size:1.4em;min-width:2ch}.team input,.team span{min-width:0;flex:1;text-align:left;background:none;border:none;padding:.35em;font-weight:600}.team:first-child{color:#ffda8b}.panel nav{margin-top:1.4em}dialog{color:inherit;background:#09343b;border:1px solid #ffda8b;border-radius:1em;text-align:center}dialog::backdrop{background:#00191fce}
+@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.98)}}@keyframes glow{to{filter:drop-shadow(0 0 10px gold)}}
+@media(max-width:700px){footer .keys{display:none}header{font-size:.85em}h1{font-size:13vw}h2{font-size:8vw}.panel{padding:.8em}#brand{letter-spacing:.05em}.team{gap:.3em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-height:800px){body{font-size:min(1.45vw,2.1vh)}header,footer{padding-block:1em}main{padding-block:.4em}}@media(max-width:700px){body{font-size:14px}}</style>
+<svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="night" cy=".59" r=".72"><stop stop-color="#17736b"/><stop offset=".58" stop-color="#074249"/><stop offset="1" stop-color="#021a26"/></radialGradient>
+<path id="spark" d="M0 -16 Q1 -1 11 0 Q1 1 0 16 Q-1 1 -11 0 Q-1 -1 0 -16" fill="#ffdf97"/></defs>
+<rect width="1600" height="900" fill="url(#night)"/><g id="scene"/></svg>
+<canvas></canvas>
+<header><button id="brand" onclick="if(mode!==&quot;welcome&quot;)resetBox.showModal();else home()">Quiz 2026</button><div class="row"><button onclick="board()" id="scores">Scores</button><button id="audio" onclick="sound()" aria-label="Toggle sound"></button><button id="full" onclick="fullscreen()" title="Full screen (F11)" aria-label="Full screen"></button></div></header>
+<main></main><footer><div id="status"></div><div class="keys"><kbd>Space</kbd> Continue　<kbd>S</kbd> Scores　<kbd>F</kbd> Full screen</div><button onclick="resetBox.showModal()">Restart</button></footer>
+<dialog id="resetBox"><p>Clear scores and restart the quiz?</p><nav><button onclick="resetBox.close()">Cancel</button><button class="primary" onclick="restart()">Restart</button></nav></dialog>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
+$('#brand').insertAdjacentHTML('afterbegin',icon('M12 1v22M2 6l20 12M2 18L22 6M9 4l3 3 3-3M9 20l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1'))
+$('#scores').insertAdjacentHTML('afterbegin',icon('M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7M12 14v6m-5 1h10'))
+$('#full').innerHTML=icon('M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6')
+async function fullscreen(){try{await(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())}catch{$('#status').textContent='Try F11 for full screen'}}
+let seed=2026
+function rand(){return(seed=seed*16807%2147483647)/2147483647}
+let art=''
+for(let i=0;i<180;i++)art+='<use href="#spark" transform="translate('+rand()*1600+' '+rand()*750+') scale('+(i%13?.08+rand()*.16:.55+rand()*.65)+')"/>'
+for(let [x,y] of [[225,205],[1375,205],[315,117],[1285,117]]){
+art+='<path stroke="#ffdc8688" d="M'+x+' 0V'+y+'"/><use href="#spark" transform="translate('+x+' '+y+') scale(1.7)"/>'}
+for(let [layer,color] of ['#22615e','#10494b','#083338','#021f29'].entries()){
+let ground=''
+for(let x=-60;x<=1680;x+=16){
+let edge=Math.pow(Math.abs(x-800)/800,3),y=716+layer*42-edge*(265-layer*48)+12*Math.sin(x/110+layer)
+ground+=x===-60?'M-60 '+y:'L'+x+' '+y
+let h=(30+rand()*65)*(1+edge*2),d='M0 0'
+for(let side of [1,-1]){
+d+='M0 0'
+for(let j=1;j<=9;j++)d+='L'+side*j*2.7+' '+j*11+'l'+(-side*j*1.35)+' -4'
+d+='L0 110Z'}
+art+='<path fill="'+color+'" transform="translate('+x+' '+(y-h*.92)+') scale('+h/100+')" d="'+d+'"/>'
+}
+art+='<path fill="'+color+'" d="'+ground+'V950H-60Z"/>'}
+$('#scene').innerHTML=art
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),flakes=Array.from({length:105},()=>[rand(),rand(),rand()*2+.5]),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+let party=0
+function snow(t){
+if(canvas.width!==innerWidth||canvas.height!==innerHeight){canvas.width=innerWidth;canvas.height=innerHeight}
+ctx.clearRect(0,0,innerWidth,innerHeight)
+flakes.forEach(([x,y,r],i)=>{ctx.fillStyle=t<party?['#ffce69','#fa495d','#70e7c1'][i%3]:'#ffffff66';ctx.beginPath();ctx.arc(x*innerWidth+12*Math.sin(t/3000+i),(y*innerHeight+t*r/(t<party?5:55))%innerHeight,t<party?4:r,0,7);ctx.fill()})
+if(!still)requestAnimationFrame(snow)}
+snow(0)
+const quiz=[
+['Father Ted','What is the name of the island where Ted, Dougal and Jack live?','Craggy Island','One point for the island name.'],
+['Sport & Fashion','Which fashion brand uses a crocodile as its logo?','Lacoste','The brand takes its name from tennis player René Lacoste.'],
+['History','In what year did the Titanic leave Queenstown, now Cobh?','1912','Queenstown was its final port of call.'],
+['Younger or Older','Who is older, Beyoncé or Britney Spears?','Beyoncé','Beyoncé was born on 4 September 1981. Britney was born on 2 December 1981.'],
+['General Knowledge','In The Twelve Days of Christmas, how many birds arrive on day one?','One','A partridge in a pear tree.']]
+let teams=['The Mince Spies','Sleigh My Name','The Noel-it-alls','Quiz Kringle'].map(name=>({name,score:0})),i=0,mode='welcome',overlay=false,remaining=20000,end=0,frame,enabled=false,ac
+function sound(){enabled=!enabled;paintSound();tone(660)}
+function paintSound(){$('#audio').innerHTML=icon('M3 9h4l5-4v14l-5-4H3z'+(enabled?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6'));$('#audio').title=enabled?'Mute':'Enable sound'}
+function tone(freq){if(!enabled)return;try{ac??=new AudioContext();ac.resume();let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=freq;o.connect(g).connect(ac.destination);g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.start();o.stop(ac.currentTime+.36)}catch{}}
+function pause(){if(end){remaining=Math.max(0,end-performance.now());end=0;cancelAnimationFrame(frame)}}
+function tick(){
+let old=Math.ceil(remaining/1000);remaining=Math.max(0,end-performance.now())
+let s=Math.ceil(remaining/1000)
+if(old!==s&&s<=5)tone(s?540:220)
+$('.clock').style.cssText='--progress:'+remaining/200+'%;--ink:'+(s<=5?'#ff6464':'#ffda8b')
+$('.clock b').textContent=s
+if(remaining)frame=requestAnimationFrame(tick);else{end=0;render()}}
+function toggle(){if(end){pause();render()}else{end=performance.now()+remaining;render();tick()}}
+function home(){pause();overlay=false;mode='welcome';render()}
+function restart(){$('#resetBox').close();teams.forEach(t=>t.score=0);i=0;home()}
+function board(){pause();overlay=!overlay;render()}
+function next(){ if(mode==="final" && !overlay)return restart()
+if(overlay)return board()
+if(mode==='welcome'||mode==='final'){i=0;remaining=20000;mode='question'}
+else if(mode==='question'&&remaining)return toggle()
+else if(mode==='question')return reveal()
+else if(mode==='answer')mode='mark'
+else if(++i===quiz.length){mode='final';party=performance.now()+4500;tone(880)}
+else{mode='question';remaining=20000}
+render()}
+function reveal(){pause();mode='answer';tone(784);render()}
+const go=title=>'<button class="primary" onclick="next()">'+title+'　→</button>'
+function render(){
+let html='',q=quiz[i],rank=[...teams].sort((a,b)=>b.score-a.score)
+$('#status').textContent=mode==='welcome'?'5 questions　•　4 teams　•　20 seconds each':mode==='final'?'Quiz complete':'Question '+(i+1)+' of '+quiz.length
+if(overlay||mode==='mark'||mode==='final'){
+let final=mode==='final'&&!overlay,mark=mode==='mark'&&!overlay
+html='<div class="label">'+(final?'Final standings':mark?'Award one point per correct team':'Team names & points')+'</div><h2>'+(final?(rank[0].score===rank[1].score?'It’s a tie!':'We have a winner!'):mark?q[2]:'Scoreboard')+'</h2><div class="panel"><div id="rows"></div><nav>'+go(overlay?'Back to quiz':final?'Play again':i===quiz.length-1?'Final standings':'Next question')+'</nav></div>'
+if(final)html=html.replace('next()','restart()')
+main.innerHTML='<section>'+html+'</section>'
+for(let t of final?rank:teams){
+let el=document.createElement('div');el.className='team row'
+el.innerHTML=final?'<b>'+ (rank.findIndex(a=>a.score===t.score)+1)+'</b><span></span><strong></strong>':'<input maxlength="26" aria-label="Team name"><button aria-label="Subtract point">−</button><strong></strong><button aria-label="Add point">+</button>'
+let n=el.querySelector('strong');n.textContent=t.score
+if(final)el.querySelector('span').textContent=t.name
+else{let input=el.querySelector('input');input.value=t.name;input.oninput=()=>t.name=input.value.trim()||'Team '+(teams.indexOf(t)+1)
+el.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{n.textContent=t.score=Math.max(0,t.score+(j?1:-1));tone(j?740:330);if(!still)n.animate([{transform:'scale(1.5)'},{}],250)})}
+$('#rows').append(el)}
+return}
+if(mode==='welcome')html='<div class="star">✦</div><h1>The Christmas<br>Quiz</h1><div class="year"><div class="gold">2026</div></div>'+go('Start quiz')+'<p>Open Scores to name your teams</p>'
+else{
+html='<div class="label">'+q[0]+'　 /　 '+(mode==='answer'?'Answer':remaining?'Question 0'+(i+1):'Time’s up!')+'</div>'
+if(mode==='answer')html+='<h2 style="color:#ffda8b">'+q[2]+'</h2><p>'+q[3]+'</p><nav><button onclick="mode=\'question\';render()">Question</button>'+go('Award points')+'</nav>'
+else html+='<h2>'+q[1]+'</h2><div class="clock" style="--progress:'+remaining/200+'%"><b>'+Math.ceil(remaining/1000)+'</b></div><nav>'+(remaining?go(end?'Pause':remaining===20000?'Start timer':'Resume'):'')+'<button class="'+(remaining?'':'primary')+'" onclick="reveal()">Reveal answer</button></nav>'
+}
+main.innerHTML='<section>'+html+'</section>'
+if(end)main.firstChild.style.animation='none'}
+document.addEventListener('keydown',e=>{
+if(e.repeat||$('#resetBox').open||e.ctrlKey||e.altKey||e.metaKey)return
+if(e.target.tagName==='INPUT'){if(e.key==='Enter')e.target.blur();return}
+if(e.code==='Space'){e.preventDefault();next()}
+if(e.key.toLowerCase()==='s')board()
+if(e.key.toLowerCase()==='f')fullscreen()
+if(e.key==='Escape'&&overlay)board()})
+paintSound();render()
+</script></html>
+
