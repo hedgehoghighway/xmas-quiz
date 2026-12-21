@@ -29,6 +29,22 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 #resume select{background:#06363c;color:ivory;padding:.4em;border-radius:.5em;max-width:80vw}
 #warning{text-align:center;background:#812c35;padding:.4em}
 @media(min-width:701px){.saved h1{font-size:min(9vw,12vh)}.saved .year{margin:.5em 0 1em}.saved p{margin:.8em 0}}
+
+.visual .label{margin-bottom:.8em}
+.visual h2{font-size:min(4vw,6vh);margin:.35em auto}
+.gallery{display:flex;justify-content:center;align-items:center;gap:2vw;margin:1.5em auto}
+.gallery figure{position:relative;margin:0;max-width:48%}
+.gallery figure:only-child{max-width:95%}
+.gallery img{display:block;max-width:100%;height:min(32vh,23vw);width:auto;object-fit:contain;filter:drop-shadow(0 10px 14px #001c2380)}
+.gallery figure:only-child img{height:min(35vh,41vw)}
+.gallery figcaption{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);background:#062c33;border:2px solid #ffda8b;border-radius:50%;width:2.4em;line-height:2.2em;font-weight:700}
+.gallery .correct figcaption{background:#ffda8b;color:#062c33}
+.gallery .incorrect{opacity:.52}
+.visual .clock{margin:0;width:4.3em;background:#ffffff33}
+.visual .clock b{font-size:1em}
+.visual nav{margin-top:2em}
+.visual p{margin:.5em auto}
+@media(max-width:700px){.visual h2{font-size:6vw}.visual .prompt{font-size:1.25em}}
 </style>
 <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="night" cy=".59" r=".72"><stop stop-color="#17736b"/><stop offset=".58" stop-color="#074249"/><stop offset="1" stop-color="#021a26"/></radialGradient>
@@ -49,7 +65,32 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 <script type="application/json" id="quiz-data">
 {
   "teams": ["The Mince Spies", "Sleigh My Name", "The Noel-it-alls", "Quiz Kringle"],
+  "images": {
+    "rays": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSIjMDAzZjg3IiBkPSJNMCAwSDYwMFYzMDBIMHoiLz48cGF0aCBmaWxsPSIjZmNkODU2IiBkPSJNMCAzMDBMMjAwIDBINjAwVjMwMFoiLz48cGF0aCBmaWxsPSIjZDYyODI4IiBkPSJNMCAzMDBMNDAwIDBINjAwVjMwMFoiLz48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMzAwTDYwMCAxMDBWMzAwWiIvPjxwYXRoIGZpbGw9IiMwMDdhM2QiIGQ9Ik0wIDMwMEw2MDAgMjAwVjMwMFoiLz48L3N2Zz4=",
+    "green": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSIjMDA2YTRlIiBkPSJNMCAwSDUwMFYzMDBIMHoiLz48Y2lyY2xlIGZpbGw9IiNmNDJhNDEiIGN4PSIyMjUiIGN5PSIxNTAiIHI9IjEwMCIvPjwvc3ZnPg==",
+    "white": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NTAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMEg0NTBWMzAwSDB6Ii8+PGNpcmNsZSBmaWxsPSIjYmMwMDJkIiBjeD0iMjI1IiBjeT0iMTUwIiByPSI5MCIvPjwvc3ZnPg=="
+},
   "rounds": [
+    {
+      "title": "Flags of the World",
+      "questions": [
+        {
+          "question": "Which island nation flies this flag?",
+          "images": [{"asset":"rays","alt":"Blue, yellow, red, white and green rays spreading from the lower left"}],
+          "answer": "Seychelles"
+        },
+        {
+          "question": "Which flag has its red disc slightly off centre?",
+          "images": [
+            {"asset":"green","alt":"Red disc on a green background"},
+            {"asset":"white","alt":"Red disc on a white background"}
+          ],
+          "correctImage": "A",
+          "answer": "A · Bangladesh",
+          "note": "The disc sits slightly to the left. Japan’s disc is centred."
+        }
+      ]
+    },
     {
       "title": "Father Ted",
       "questions": [
@@ -159,7 +200,16 @@ const saveKey='christmas-quiz-2026-v1:'+JSON.stringify(rounds)
 let activeId=null, sessions=[]
 function storageError(){ $('#warning').hidden=false }
 try{
-  const saved=JSON.parse(localStorage.getItem(saveKey)||'[]')
+  let saved=JSON.parse(localStorage.getItem(saveKey)||'null')
+  // Carry over games from before the sample picture round was added.
+  if(saved===null&&rounds[0].title==='Flags of the World'){
+    saved=JSON.parse(localStorage.getItem('christmas-quiz-2026-v1:'+JSON.stringify(rounds.slice(1)))||'[]')
+    for(const game of saved){
+      game.r++
+      for(const team of game.teams)team.points.unshift(0)
+    }
+  }
+  saved??=[]
   sessions=saved.filter(g=>g && typeof g.id==='string' && Number.isInteger(g.r) &&
     Number.isInteger(g.i) && rounds[g.r]?.questions[g.i] &&
     ['intro','question','collect','review','mark','standings'].includes(g.mode) &&
@@ -333,6 +383,22 @@ function scoreboard(){
     $('#marks').append(row)
   })
 }
+function pictureSlide(q,count,last){
+  const review=mode==='review'
+  const pictures=q.images.map(({asset,alt},index)=>{
+    const letter=String.fromCharCode(65+index)
+    const result=review&&q.correctImage?(letter===q.correctImage?'correct':'incorrect'):''
+    const badge=q.images.length>1?'<figcaption>'+letter+'</figcaption>':''
+    const src=config.images[asset]
+    return '<figure class="'+result+'"><img src="'+escapeText(src)+'" alt="'+escapeText(alt)+'">'+badge+'</figure>'
+  }).join('')
+  const prompt='<h2>'+escapeText(q.question)+'</h2>'
+  const gallery='<div class="gallery">'+pictures+'</div>'
+  const controls=review
+    ? '<h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2>'+(q.note?'<p>'+escapeText(q.note)+'</p>':'')+'<nav>'+go(last?'Enter scores':'Next answer')+'</nav>'
+    : '<nav><div class="clock"><b>0:00</b></div>'+go(last?'Finish questions':'Next question')+'</nav>'
+  return '<div class="visual"><div class="label">'+escapeText(round().title)+' · '+(review?'Answer ':'Question ')+count+'</div>'+prompt+gallery+controls+'</div>'
+}
 function render(){
   saveQuiz()
   $('#back').style.display=mode==='welcome'&&!overlay?'none':'inline-flex'
@@ -344,7 +410,8 @@ function render(){
   $('#status').textContent=mode==='welcome'?rounds.length+' rounds　•　'+teams.length+' teams':label+'　•　'+title
   if(overlay||mode==='mark'||mode==='standings')return scoreboard()
   let html='<div class="label">'+escapeText(title)+'</div>'
-  switch(mode){
+  if((mode==='question'||mode==='review')&&q.images?.length)html=pictureSlide(q,count,last)
+  else switch(mode){
     case 'welcome':
       html='<div class="star">✦</div><h1>The Christmas<br>Quiz</h1><div class="year"><div class="gold">2026</div></div>'+go('Start quiz')+'<p><button onclick="setupTeams()">Set up teams</button></p>'
       break

@@ -21,3 +21,7 @@ Example round
   ]
 }
 ```
+
+## Picture questions
+
+Add one or two entries to a question's images array. Each entry has an asset key and descriptive alt text. The top-level images object maps each key to an embedded image data URL (for example a base64 JPEG). This keeps the quiz offline. For paired images, optional correctImage ("A" or "B") highlights the corresponding letter only during answer review. Omit it for open-ended comparisons. See Flags of the World for both formats.
