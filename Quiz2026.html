@@ -10,7 +10,7 @@ main{flex:1;display:grid;place-items:center;text-align:center;padding:1em 4vw}se
 h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin:.42em auto .6em}.gold{color:#ffda8b;font-size:min(7vw,10vh);font-variant-numeric:lining-nums;letter-spacing:.015em}
 .year{display:flex;justify-content:center;align-items:center;gap:1em;margin:1em 0 1.65em}.year:before,.year:after{content:"";width:8vw;height:1px;background:#ffda8b}
 .star{font-size:2em;color:#ffda8b;animation:glow 2s infinite alternate}p{color:#cee5df;margin:1.3em auto;line-height:1.5}nav{justify-content:center;flex-wrap:wrap}kbd{border:1px solid #fff4;border-radius:5px;padding:.2em .5em;font:inherit;margin:0 .4em}
-.clock{margin:1.3em auto;width:5.8em;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ink,#ffda8b) var(--progress,100%),#ffffff30 0);display:grid;place-items:center}.clock b{width:90%;height:90%;background:#06363c;display:grid;place-items:center;border-radius:50%;font-size:2em;font-variant-numeric:tabular-nums}
+.clock{margin:1.3em auto;width:5.8em;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ink,#ffda8b) var(--progress,100%),#ffffff30 0);display:grid;place-items:center}.clock b{width:90%;height:90%;background:#06363c;display:grid;place-items:center;border-radius:50%;font-size:1.28em;font-variant-numeric:tabular-nums}
 .panel{max-width:38em;margin:auto;background:#062c33ed;border:1px solid #96c4b655;border-radius:1.4em;padding:1.4em;box-shadow:0 20px 60px #00171c70}.team{padding:.52em 0;border-bottom:1px solid #fff2}.team button{padding:0;width:2.2em;height:2.2em}.team strong{font-size:1.4em;min-width:2ch}.team input,.team span{min-width:0;flex:1;text-align:left;background:none;border:none;padding:.35em;font-weight:600}.team:first-child{color:#ffda8b}.panel nav{margin-top:1.4em}dialog{color:inherit;background:#09343b;border:1px solid #ffda8b;border-radius:1em;text-align:center}dialog::backdrop{background:#00191fce}
 @keyframes enter{from{opacity:0;transform:translateY(22px) scale(.98)}}@keyframes glow{to{filter:drop-shadow(0 0 10px gold)}}
 @media(max-width:700px){footer .keys{display:none}header{font-size:.85em}h1{font-size:13vw}h2{font-size:8vw}.panel{padding:.8em}#brand{letter-spacing:.05em}.team{gap:.3em}}
@@ -22,12 +22,11 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 <rect width="1600" height="900" fill="url(#night)"/><g id="scene"/></svg>
 <canvas></canvas>
 <header><button id="brand" onclick="if(mode!==&quot;welcome&quot;)resetBox.showModal();else home()">Quiz 2026</button><div class="row"><button onclick="board()" id="scores">Scores</button><button id="audio" onclick="sound()" aria-label="Toggle sound"></button><button id="full" onclick="fullscreen()" title="Full screen (F11)" aria-label="Full screen"></button></div></header>
-<main></main><footer><div id="status"></div><div class="keys"><kbd>Space</kbd> Continue　<kbd>S</kbd> Scores　<kbd>F</kbd> Full screen</div><button onclick="resetBox.showModal()">Restart</button></footer>
+<main></main><footer><button id="back" onclick="previous()">← Back</button><div id="status"></div><div class="keys"><kbd>Space</kbd> Continue　<kbd>S</kbd> Scores　<kbd>F</kbd> Full screen</div><button onclick="resetBox.showModal()">Restart</button></footer>
 <dialog id="resetBox"><p>Clear scores and restart the quiz?</p><nav><button onclick="resetBox.close()">Cancel</button><button class="primary" onclick="restart()">Restart</button></nav></dialog>
 <script type="application/json" id="quiz-data">
 {
   "teams": ["The Mince Spies", "Sleigh My Name", "The Noel-it-alls", "Quiz Kringle"],
-  "seconds": 20,
   "rounds": [
     {
       "title": "Father Ted",
@@ -47,7 +46,6 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
     },
     {
       "title": "General Knowledge",
-      "seconds": 25,
       "questions": [
         {"question":"In what year did Titanic leave Queenstown, now Cobh?", "answer":"1912"},
         {"question":"Who is older, Beyoncé or Britney Spears?", "answer":"Beyoncé", "note":"4 September 1981, just under three months before Britney."},
@@ -96,22 +94,45 @@ const rounds=config.rounds
 const teams=config.teams.map(name=>({name,points:rounds.map(()=>0)}))
 const total=t=>t.points.reduce((sum,n)=>sum+n,0)
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-let r=0,i=0,mode='welcome',overlay=false,remaining=0,end=0,frame,enabled=false,ac
+let r=0,i=0,mode='welcome',overlay=false,elapsed=0,started=null,frame,enabled=false,ac
 const round=()=>rounds[r]
-const duration=()=>1000*(round().seconds??config.seconds)
 const maxPoints=()=>round().maxPoints??round().questions.length
 function sound(){enabled=!enabled;paintSound();tone(660)}
 function paintSound(){$('#audio').innerHTML=icon('M3 9h4l5-4v14l-5-4H3z'+(enabled?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6'));$('#audio').title=enabled?'Mute':'Enable sound'}
 function tone(freq){if(!enabled)return;try{ac??=new AudioContext();ac.resume();let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=freq;o.connect(g).connect(ac.destination);g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.start();o.stop(ac.currentTime+.36)}catch{}}
-function pause(){if(end){remaining=Math.max(0,end-performance.now());end=0;cancelAnimationFrame(frame)}}
+function pause(){
+  if(started!==null)elapsed+=performance.now()-started
+  started=null
+  clearInterval(frame)
+}
 function tick(){
-let old=Math.ceil(remaining/1000);remaining=Math.max(0,end-performance.now())
-let s=Math.ceil(remaining/1000)
-if(old!==s&&s<=5)tone(s?540:220)
-$('.clock').style.cssText='--progress:'+100*remaining/duration()+'%;--ink:'+(s<=5?'#ff6464':'#ffda8b')
-$('.clock b').textContent=s
-if(remaining)frame=requestAnimationFrame(tick);else{end=0;render()}}
-function toggle(){if(end){pause();render()}else{end=performance.now()+remaining;render();tick()}}
+  const seconds=Math.floor((elapsed+(started===null?0:performance.now()-started))/1000)
+  $('.clock b').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+}
+function runClock(){
+  started=performance.now()
+  tick()
+  frame=setInterval(tick,200)
+}
+function previous(){
+  if(overlay)return board()
+  pause()
+  switch(mode){
+    case 'intro':
+      if(!r)return home()
+      r--;i=round().questions.length-1;mode='standings';break
+    case 'question':
+      if(i)return showQuestion(i-1)
+      mode='intro';break
+    case 'collect':return showQuestion(i)
+    case 'review':
+      if(i)return review(i-1)
+      i=round().questions.length-1;mode='collect';break
+    case 'mark':return review(round().questions.length-1)
+    case 'standings':mode='mark';break
+  }
+  render()
+}
 function home(){pause();overlay=false;mode='welcome';render()}
 function restart(){
   $('#resetBox').close()
@@ -123,7 +144,7 @@ function board(){pause();overlay=!overlay;render()}
 function showQuestion(index){
   pause()
   i=index
-  remaining=duration()
+  elapsed=0
   mode='question'
   render()
 }
@@ -144,7 +165,7 @@ function next(){
   switch(mode){
     case 'welcome': mode='intro';break
     case 'intro': return showQuestion(0)
-    case 'question': return remaining?toggle():advanceQuestion()
+    case 'question': return advanceQuestion()
     case 'collect': return review(0)
     case 'review':
       if(i+1<round().questions.length)return review(i+1)
@@ -199,6 +220,7 @@ function scoreboard(){
   })
 }
 function render(){
+  $('#back').style.display=mode==='welcome'&&!overlay?'none':'inline-flex'
   const {title,questions}=round()
   const label='Round '+(r+1)+' of '+rounds.length
   const last=i===questions.length-1
@@ -212,26 +234,24 @@ function render(){
       html='<div class="star">✦</div><h1>The Christmas<br>Quiz</h1><div class="year"><div class="gold">2026</div></div>'+go('Start quiz')+'<p>Open Scores to name your teams</p>'
       break
     case 'intro':
-      html='<div class="label">'+label+'</div><h2>'+escapeText(title)+'</h2><p>'+questions.length+' questions　•　'+duration()/1000+' seconds each　•　'+maxPoints()+' points</p>'+go('Begin round')
+      html='<div class="label">'+label+'</div><h2>'+escapeText(title)+'</h2><p>'+questions.length+' questions　•　'+maxPoints()+' points</p>'+go('Begin round')
       break
     case 'question':
-      html+='<p>'+(remaining?'Question '+count:'Time’s up!')+'</p><h2>'+escapeText(q.question)+'</h2><div class="clock" style="--progress:'+100*remaining/duration()+'%"><b>'+Math.ceil(remaining/1000)+'</b></div><nav>'
-      if(i)html+=back('Previous','showQuestion(i-1)')
-      if(remaining)html+=go(end?'Pause':remaining===duration()?'Start timer':'Resume')
-      html+=back(last?'Finish questions':'Next question','advanceQuestion()')+'</nav>'
+      html+='<p>Question '+count+'</p><h2>'+escapeText(q.question)+'</h2><div class="clock"><b>0:00</b></div><nav>'+go(last?'Finish questions':'Next question')+'</nav>'
       break
     case 'collect':
-      html+='<h2>Pens down!</h2><p>Swap answer sheets before the first reveal.</p><nav>'+back('Last question','showQuestion(i)')+go('Reveal answers')+'</nav>'
+      html+='<h2>Pens down!</h2><p>Swap answer sheets before the first reveal.</p><nav>'+go('Reveal answers')+'</nav>'
       break
     case 'review':
-      html+='<p>Answer '+count+'</p><div class="prompt">'+escapeText(q.question)+'</div><h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2><p>'+escapeText(q.note||'')+'</p><nav>'+(i?back('Previous answer','review(i-1)'):'')+go(last?'Enter scores':'Next answer')+'</nav>'
+      html+='<p>Answer '+count+'</p><div class="prompt">'+escapeText(q.question)+'</div><h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2><p>'+escapeText(q.note||'')+'</p><nav>'+go(last?'Enter scores':'Next answer')+'</nav>'
   }
   main.innerHTML='<section>'+html+'</section>'
-  if(end)main.firstChild.style.animation='none'
+  if(mode==='question')runClock()
 }
 document.addEventListener('keydown',e=>{
 if(e.repeat||$('#resetBox').open||e.ctrlKey||e.altKey||e.metaKey)return
 if(e.target.tagName==='INPUT'){if(e.key==='Enter')e.target.blur();return}
+if(e.key==='ArrowLeft'){e.preventDefault();previous()}
 if(e.code==='Space'){e.preventDefault();next()}
 if(e.key.toLowerCase()==='s')board()
 if(e.key.toLowerCase()==='f')fullscreen()
