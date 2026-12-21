@@ -54,6 +54,14 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 .choice.correct:after{content:"✓";margin-left:auto}
 .choice:nth-child(3):last-child{grid-column:1/-1;width:calc(50% - .3em);justify-self:center}
 @media(max-width:700px){.choices{grid-template-columns:1fr;margin:1em auto}.choice{font-size:1.1em;padding:.5em}.choice:nth-child(3):last-child{width:100%}}
+
+.lineTitle{font-size:min(6vh,6vw);margin:.35em auto .55em}
+.lineup{display:grid;grid-template-columns:repeat(3,1fr);padding:0;gap:.7em;margin:0 auto 1.5em}
+.lineup li{display:flex;align-items:center;text-align:left;gap:.7em;position:relative;background:#052831e8;border:1px solid #ffda8b50;padding:.85em;border-radius:.9em;min-height:12vh;animation:enter .4s both;font-weight:600}
+.lineup b{color:#ffda8b;font: bold 1.65em Georgia,serif}
+.lineup small{color:#ffda8b;font-weight:400}
+.instructions{max-width:38em;font-size:1.24em}
+@media(max-width:700px){.lineup{grid-template-columns:1fr;gap:.25em}.lineup li{padding:.4em;min-height:0}}
 </style>
 <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="night" cy=".59" r=".72"><stop stop-color="#17736b"/><stop offset=".58" stop-color="#074249"/><stop offset="1" stop-color="#021a26"/></radialGradient>
@@ -80,61 +88,138 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
     "white": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NTAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMEg0NTBWMzAwSDB6Ii8+PGNpcmNsZSBmaWxsPSIjYmMwMDJkIiBjeD0iMjI1IiBjeT0iMTUwIiByPSI5MCIvPjwvc3ZnPg=="
 },
   "rounds": [
-    {
-      "title": "Flags of the World",
-      "questions": [
-        {
-          "question": "Which island nation flies this flag?",
-          "images": [{"asset":"rays","alt":"Blue, yellow, red, white and green rays spreading from the lower left"}],
-          "answer": "Seychelles"
-        },
-        {
-          "question": "Which flag has its red disc slightly off centre?",
-          "images": [
-            {"asset":"green","alt":"Red disc on a green background"},
-            {"asset":"white","alt":"Red disc on a white background"}
-          ],
-          "correctImage": "A",
-          "answer": "A · Bangladesh",
-          "note": "The disc sits slightly to the left. Japan’s disc is centred."
-        },
-        {
-          "question": "Which country has a maple leaf on its flag?",
-          "answer": "Canada"
-        },
-        {
-          "question": "Which country has the world’s only non-rectangular national flag?",
-          "options": ["Bhutan", "Nepal", "Switzerland", "Sri Lanka"],
-          "correctOption": "B",
-          "note": "Nepal’s flag is made up of two stacked pennants."
-        }
-      ]
-    },
-    {
-      "title": "Father Ted",
-      "questions": [
-        {"question":"On which island do Ted, Dougal and Jack live?", "answer":"Craggy Island"},
-        {"question":"What is Mrs Doyle always trying to get people to drink?", "answer":"Tea"},
-        {"question":"Which song do Ted and Dougal enter in Eurosong?", "answer":"My Lovely Horse"}
-      ]
-    },
-    {
-      "title": "Sport & Fashion",
-      "questions": [
-        {"question":"Which fashion brand uses a crocodile as its logo?", "answer":"Lacoste"},
-        {"question":"What colour jersey does the overall leader of the Tour de France wear?", "answer":"Yellow"},
-        {"question":"Which Irish county plays Gaelic games in the famous green and red of the west?", "answer":"Mayo"}
-      ]
-    },
-    {
-      "title": "General Knowledge",
-      "questions": [
-        {"question":"In what year did Titanic leave Queenstown, now Cobh?", "answer":"1912"},
-        {"question":"Who is older, Beyoncé or Britney Spears?", "answer":"Beyoncé", "note":"4 September 1981, just under three months before Britney."},
-        {"question":"In The Twelve Days of Christmas, how many gifts arrive on Christmas Day alone?", "answer":"One", "note":"A partridge in a pear tree."}
-      ]
-    }
-  ]
+  {
+    "title": "2026 in Review",
+    "questions": [
+      {
+        "question": "Which three countries hosted the 2026 men’s FIFA World Cup?",
+        "answer": "Canada, Mexico and the United States"
+      },
+      {
+        "question": "Which country hosted the 2026 Winter Olympics?",
+        "options": [
+          "France",
+          "Italy",
+          "Switzerland",
+          "Norway"
+        ],
+        "correctOption": "B"
+      }
+    ]
+  },
+  {
+    "title": "Sport & Fashion",
+    "questions": [
+      {
+        "question": "Which fashion brand uses a crocodile as its logo?",
+        "answer": "Lacoste"
+      },
+      {
+        "question": "What colour jersey does the overall leader of the Tour de France wear?",
+        "answer": "Yellow"
+      },
+      {
+        "question": "Which Irish county plays Gaelic games in the famous green and red of the west?",
+        "answer": "Mayo"
+      }
+    ]
+  },
+  {
+    "title": "Specialist Subject: Mastermind with rebounds",
+    "instructions": "One specialist per team. Missed questions go to another team for a rebound. Keep a tally of both.",
+    "maxPoints": 20,
+    "questions": []
+  },
+  {
+    "title": "Father Ted",
+    "questions": [
+      {
+        "question": "On which island do Ted, Dougal and Jack live?",
+        "answer": "Craggy Island"
+      },
+      {
+        "question": "What is Mrs Doyle always trying to get people to drink?",
+        "answer": "Tea"
+      },
+      {
+        "question": "Which song do Ted and Dougal enter in Eurosong?",
+        "answer": "My Lovely Horse"
+      }
+    ]
+  },
+  {
+    "title": "History",
+    "questions": [
+      {
+        "question": "In what year did Titanic leave Queenstown, now Cobh?",
+        "answer": "1912"
+      },
+      {
+        "question": "In which year did the Berlin Wall fall?",
+        "answer": "1989"
+      }
+    ]
+  },
+  {
+    "title": "Taller or Smaller / Younger or Older",
+    "questions": [
+      {
+        "question": "Who is older, Beyoncé or Britney Spears?",
+        "answer": "Beyoncé",
+        "note": "4 September 1981, just under three months before Britney."
+      },
+      {
+        "question": "Which is taller, the Eiffel Tower or the Statue of Liberty?",
+        "answer": "The Eiffel Tower"
+      }
+    ]
+  },
+  {
+    "title": "2026 in Pictures",
+    "instructions": "Look at each edited photo and write down the missing person or object. Swap sheets for the original photo reveals.",
+    "maxPoints": 10,
+    "questions": []
+  },
+  {
+    "title": "General Knowledge",
+    "questions": [
+      {
+        "question": "In The Twelve Days of Christmas, how many gifts arrive on Christmas Day alone?",
+        "answer": "One",
+        "note": "A partridge in a pear tree."
+      },
+      {
+        "question": "Which island nation flies this flag?",
+        "images": [
+          {
+            "asset": "rays",
+            "alt": "Blue, yellow, red, white and green rays spreading from the lower left"
+          }
+        ],
+        "answer": "Seychelles"
+      },
+      {
+        "question": "Which country has the world’s only non-rectangular national flag?",
+        "options": [
+          "Bhutan",
+          "Nepal",
+          "Switzerland",
+          "Sri Lanka"
+        ],
+        "correctOption": "B",
+        "note": "Nepal’s flag is made up of two stacked pennants."
+      }
+    ]
+  },
+  {
+    "title": "Tie-breaker",
+    "tieBreak": true,
+    "maxPoints": 1,
+    "instructions": "Only the teams tied for first play. Ask a numerical question and award one point to the closest team. Repeat if needed.",
+    "questions": []
+  }
+],
+  "classicRounds": [{"title":"Flags of the World","questions":[{"question":"Which island nation flies this flag?","images":[{"asset":"rays","alt":"Blue, yellow, red, white and green rays spreading from the lower left"}],"answer":"Seychelles"},{"question":"Which flag has its red disc slightly off centre?","images":[{"asset":"green","alt":"Red disc on a green background"},{"asset":"white","alt":"Red disc on a white background"}],"correctImage":"A","answer":"A · Bangladesh","note":"The disc sits slightly to the left. Japan’s disc is centred."},{"question":"Which country has a maple leaf on its flag?","answer":"Canada"},{"question":"Which country has the world’s only non-rectangular national flag?","options":["Bhutan","Nepal","Switzerland","Sri Lanka"],"correctOption":"B","note":"Nepal’s flag is made up of two stacked pennants."}]},{"title":"Father Ted","questions":[{"question":"On which island do Ted, Dougal and Jack live?","answer":"Craggy Island"},{"question":"What is Mrs Doyle always trying to get people to drink?","answer":"Tea"},{"question":"Which song do Ted and Dougal enter in Eurosong?","answer":"My Lovely Horse"}]},{"title":"Sport & Fashion","questions":[{"question":"Which fashion brand uses a crocodile as its logo?","answer":"Lacoste"},{"question":"What colour jersey does the overall leader of the Tour de France wear?","answer":"Yellow"},{"question":"Which Irish county plays Gaelic games in the famous green and red of the west?","answer":"Mayo"}]},{"title":"General Knowledge","questions":[{"question":"In what year did Titanic leave Queenstown, now Cobh?","answer":"1912"},{"question":"Who is older, Beyoncé or Britney Spears?","answer":"Beyoncé","note":"4 September 1981, just under three months before Britney."},{"question":"In The Twelve Days of Christmas, how many gifts arrive on Christmas Day alone?","answer":"One","note":"A partridge in a pear tree."}]}]
 }
 </script>
 <script>
@@ -190,7 +275,12 @@ if(rehearsal){
     {question:'Which tree has more red baubles?',images:[{asset:'treeA',alt:'Decorated Christmas tree on the left'},{asset:'treeB',alt:'Decorated Christmas tree on the right'}],correctImage:'B',answer:'B · Eight baubles',note:'Tree A has seven.'}
   ]}]
 }
-const rounds=config.rounds
+const classic=location.hash==='#classic'
+const rounds=classic?config.classicRounds:config.rounds
+const lineup=!classic&&!rehearsal
+const inRoom=()=>round().questions.length===0
+const needsTieBreak=()=>rounds.at(-1).tieBreak&&teams.filter(t=>total(t)===Math.max(...teams.map(total))).length>1
+const finalRound=()=>r===rounds.length-1||(r===rounds.length-2&&rounds.at(-1).tieBreak&&!needsTieBreak())
 rounds.forEach((round,index)=>round.questions.forEach((q,j)=>{
   if(q.options!==undefined&&(!Array.isArray(q.options)||q.options.length<2||q.options.length>4||
     !q.options.every(text=>typeof text==='string'&&text.trim())||
@@ -227,17 +317,22 @@ function previous(){
   if(overlay)return board()
   pause()
   switch(mode){
+    case 'lineup':return home()
     case 'intro':
-      if(!r)return home()
-      r--;i=round().questions.length-1;mode='standings';break
+      if(!r){
+        if(!lineup)return home()
+        mode='lineup';break
+      }
+      if(round().tieBreak)teams.forEach(t=>t.points[r]=0)
+      r--;i=Math.max(0,round().questions.length-1);mode='standings';break
     case 'question':
       if(i)return showQuestion(i-1)
-      mode='intro';break
+      mode=lineup&&!r?'lineup':'intro';break
     case 'collect':return showQuestion(i)
     case 'review':
       if(i)return review(i-1)
       i=round().questions.length-1;mode='collect';break
-    case 'mark':return review(round().questions.length-1)
+    case 'mark':if(inRoom()){mode='intro';break}return review(round().questions.length-1)
     case 'standings':mode='mark';break
   }
   render()
@@ -262,8 +357,9 @@ try{
   }
   saved??=[]
   sessions=saved.filter(g=>g && typeof g.id==='string' && Number.isInteger(g.r) &&
-    Number.isInteger(g.i) && rounds[g.r]?.questions[g.i] &&
-    ['intro','question','collect','review','mark','standings'].includes(g.mode) &&
+    Number.isInteger(g.i) && rounds[g.r] &&
+    (rounds[g.r].questions[g.i] || (g.i===0&&['intro','mark','standings'].includes(g.mode))) &&
+    ['lineup','intro','question','collect','review','mark','standings'].includes(g.mode) &&
     Number.isFinite(g.elapsed) && Number.isFinite(g.updated) &&
     Array.isArray(g.teams) && g.teams.length>=2 && g.teams.every(t=>
       typeof t?.name==='string' && Array.isArray(t.points) && t.points.length===rounds.length &&
@@ -286,7 +382,7 @@ function resumeQuiz(index){
 }
 function resumeMenu(){
   const box=$('#resume')
-  const stage=g=>({intro:'Introduction',question:'Question '+(g.i+1),collect:'Pens down',review:'Answer '+(g.i+1),mark:'Scoring',standings:'Standings'})[g.mode]
+  const stage=g=>({lineup:'Round lineup',intro:'Introduction',question:'Question '+(g.i+1),collect:'Pens down',review:'Answer '+(g.i+1),mark:'Scoring',standings:'Standings'})[g.mode]
   const description=g=>'Round '+(g.r+1)+' · '+rounds[g.r].title+' · '+stage(g)+' · '+g.teams.length+' teams · '+new Date(g.updated).toLocaleString('en-IE')
   box.innerHTML='<button onclick="resumeQuiz(0)">↻ Resume last quiz</button><small></small>'
   box.querySelector('small').textContent=description(sessions[0])
@@ -384,8 +480,12 @@ function review(index){
 function next(){
   if(overlay)return board()
   switch(mode){
-    case 'welcome': activeId=crypto.randomUUID();mode='intro';break
-    case 'intro': return showQuestion(0)
+    case 'welcome': activeId=crypto.randomUUID();mode=lineup?'lineup':'intro';break
+    case 'lineup':
+      if(!inRoom())return showQuestion(0)
+      mode='intro';break
+    case 'intro': if(!inRoom())return showQuestion(0)
+      mode='mark';break
     case 'question': return advanceQuestion()
     case 'collect': return review(0)
     case 'review':
@@ -394,13 +494,17 @@ function next(){
     case 'mark':{
       const form=$('#marks')
       if(!form.reportValidity())return
+      if(round().tieBreak&&teams.reduce((n,t)=>n+t.points[r],0)!==1){
+        $('#tieHint').textContent='Award exactly one point to the winner before continuing.'
+        return
+      }
       teams.forEach((t,j)=>t.points[r]=form.elements[j].valueAsNumber)
       mode='standings'
-      if(r===rounds.length-1){party=performance.now()+4500;tone(880)}
+      if(finalRound()){party=performance.now()+4500;tone(880)}
       break
     }
     case 'standings':
-      if(r===rounds.length-1)return $('#resetBox').showModal()
+      if(finalRound())return $('#resetBox').showModal()
       r++;i=0;mode='intro';break
   }
   render()
@@ -409,12 +513,13 @@ const go=title=>'<button class="primary" onclick="next()">'+title+'　→</butto
 const back=(title,action)=>'<button onclick="'+action+'">'+title+'</button>'
 function scoreboard(){
   const marking=!overlay&&mode==='mark'
-  const final=mode==='standings'&&r===rounds.length-1
+  const final=mode==='standings'&&finalRound()
   const ranked=marking?teams:[...teams].sort((a,b)=>total(b)-total(a))
   const title=marking?'Round scores':final?'Final standings':'Leaderboard'
   const subtitle=marking?'Enter points out of '+maxPoints():final&&total(ranked[0])===total(ranked[1])?'It’s a tie!':'Total points'
-  let buttons=overlay?go('Back to quiz'):marking?back('Review answers','review(0)')+go('Show standings'):back('Edit scores',"mode='mark';render()")+go(final?'Play again':'Next round')
+  let buttons=overlay?go('Back to quiz'):marking?(inRoom()?'':back('Review answers','review(0)'))+go('Show standings'):back('Edit scores',"mode='mark';render()")+go(final?'Play again':rounds[r+1]?.tieBreak?'Tie-breaker':'Next round')
   main.innerHTML='<section><div class="label">'+subtitle+'</div><h2>'+title+'</h2><div class="panel"><form id="marks"></form><nav>'+buttons+'</nav></div></section>'
+  if(marking&&round().tieBreak)$('#marks').insertAdjacentHTML('beforebegin','<p id="tieHint" role="status">Give the winning team 1 point.</p>')
   $('#marks').onsubmit=e=>{e.preventDefault();next()}
   ranked.forEach((t,j)=>{
     const row=document.createElement('div')
@@ -423,6 +528,10 @@ function scoreboard(){
     if(marking){
       row.innerHTML=name+'<input type="number" min="0" max="'+maxPoints()+'" required value="'+t.points[r]+'"> / '+maxPoints()
       const input=row.querySelector('input')
+      if(round().tieBreak){
+        const prior=t=>total(t)-t.points[r]
+        input.disabled=prior(t)<Math.max(...teams.map(prior))
+      }
       input.setAttribute('aria-label',t.name)
       input.onfocus=()=>input.select()
       input.oninput=()=>{if(input.validity.valid){t.points[r]=input.valueAsNumber;saveQuiz()}}
@@ -471,7 +580,7 @@ function render(){
   const last=i===questions.length-1
   const q=questions[i]
   const count=(i+1)+' of '+questions.length
-  $('#status').textContent=mode==='welcome'?rounds.length+' rounds　•　'+teams.length+' teams':label+'　•　'+title
+  $('#status').textContent=mode==='welcome'||mode==='lineup'?rounds.length+' rounds　•　'+teams.length+' teams':label+'　•　'+title
   if(overlay||mode==='mark'||mode==='standings')return scoreboard()
   let html='<div class="label">'+escapeText(title)+'</div>'
   if((mode==='question'||mode==='review')&&q.images?.length)html=pictureSlide(q,count,last)
@@ -480,7 +589,15 @@ function render(){
     case 'welcome':
       html='<div class="star">✦</div><h1>The Christmas<br>Quiz</h1><div class="year"><div class="gold">2026</div></div>'+go('Start quiz')+'<p><button onclick="setupTeams()">Set up teams</button></p>'
       break
+    case 'lineup':
+      html='<div class="label">The Christmas Quiz · 2026</div><h2 class="lineTitle">Tonight’s rounds</h2><ol class="lineup">'+rounds.map((item,j)=>
+        '<li style="animation-delay:'+j*45+'ms"><b>'+String(j+1).padStart(2,'0')+'</b><span>'+escapeText(item.title)+'</span>'+(item.tieBreak?'<small>If needed</small>':'')+'</li>').join('')+'</ol>'+go('Start round 1')
+      break
     case 'intro':
+      if(inRoom()){
+        html='<div class="label">'+label+' · In the room</div><h2>'+escapeText(title)+'</h2><p class="instructions">'+escapeText(round().instructions||'')+'</p>'+go('Enter scores')
+        break
+      }
       html='<div class="label">'+label+'</div><h2>'+escapeText(title)+'</h2><p>'+questions.length+' questions　•　'+maxPoints()+' points</p>'+go('Begin round')
       break
     case 'question':
