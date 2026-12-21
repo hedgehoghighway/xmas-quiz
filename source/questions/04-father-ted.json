@@ -1,0 +1,55 @@
+[
+  {
+    "question": "What are Ted and Dougal trying to win with My Lovely Horse?",
+    "answer": "Eurosong",
+    "note": "Accept the Irish Eurovision selection contest or Eurovision."
+  },
+  {
+    "question": "The money was only resting in Ted’s account. Which French pilgrimage town was it meant to fund a trip to?",
+    "answer": "Lourdes"
+  },
+  {
+    "question": "What is the full name of the milkman who brings more than milk to Craggy Island?",
+    "answer": "Pat Mustard"
+  },
+  {
+    "question": "Who is Ted’s rival in the annual over-75s football match?",
+    "answer": "Father Dick Byrne",
+    "note": "Accept Dick Byrne of Rugged Island."
+  },
+  {
+    "question": "Which band released My Lovely Horse as a B-side to Gin Soaked Boy in 1999?",
+    "answer": "The Divine Comedy",
+    "note": "Accept Neil Hannon."
+  },
+  {
+    "question": "What does Ted win for leading the priests out of the lingerie department?",
+    "options": [
+      "The Silver Mitre",
+      "The Golden Cleric",
+      "The Papal Medal",
+      "The Golden Cassock"
+    ],
+    "correctOption": "B"
+  },
+  {
+    "question": "What is the name of Dougal’s pet rabbit?",
+    "answer": "Sampras",
+    "note": "Named after tennis player Pete Sampras."
+  },
+  {
+    "question": "Which priest turns up to DJ the raffle with just one record, Ghost Town by The Specials?",
+    "answer": "Father Billy O’Dwyer",
+    "note": "Accept the Spinmaster."
+  },
+  {
+    "question": "What type of music does Father Fintan Stack blast through the night?",
+    "answer": "Jungle",
+    "note": "Accept jungle music."
+  },
+  {
+    "question": "Mrs Doyle eventually gets it. What is the full name of the mysterious Christmas visitor?",
+    "answer": "Father Todd Unctious",
+    "note": "Accept phonetic spellings."
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "question": "Who is older?",
+    "options": [
+      "Saoirse Ronan",
+      "Paul Mescal"
+    ],
+    "correctOption": "A",
+    "note": "Ronan was born in 1994, Mescal in 1996."
+  },
+  {
+    "question": "Which is taller?",
+    "options": [
+      "Dublin’s Spire",
+      "The Statue of Liberty, including its pedestal"
+    ],
+    "correctOption": "A",
+    "note": "120 metres versus about 93 metres."
+  },
+  {
+    "question": "Who is younger?",
+    "options": [
+      "Bono",
+      "Enya"
+    ],
+    "correctOption": "B",
+    "note": "Bono was born in 1960, Enya in 1961."
+  },
+  {
+    "question": "Which county is smaller by area?",
+    "options": [
+      "Louth",
+      "Carlow"
+    ],
+    "correctOption": "A",
+    "note": "Louth is the smallest county in Ireland."
+  },
+  {
+    "question": "Which opened first?",
+    "options": [
+      "Dublin’s DART",
+      "The original Point Depot concert venue"
+    ],
+    "correctOption": "A",
+    "note": "The DART opened in 1984, the Point in 1988."
+  },
+  {
+    "question": "Which is taller?",
+    "options": [
+      "Liberty Hall in Dublin",
+      "The Elysian in Cork"
+    ],
+    "correctOption": "B",
+    "note": "About 59 metres versus 68 metres, by architectural height."
+  },
+  {
+    "question": "Who is older?",
+    "options": [
+      "Cillian Murphy",
+      "Colin Farrell"
+    ],
+    "correctOption": "A",
+    "note": "Murphy was born on 25 May 1976, Farrell on 31 May. Six days!"
+  },
+  {
+    "question": "Which is older?",
+    "options": [
+      "The Abbey Theatre",
+      "The GAA"
+    ],
+    "correctOption": "B",
+    "note": "The Abbey opened in 1904. The GAA was founded in 1884."
+  },
+  {
+    "question": "Which Irish mountain is lower?",
+    "options": [
+      "Croagh Patrick",
+      "Errigal"
+    ],
+    "correctOption": "B",
+    "note": "Errigal is about 751 metres high, Croagh Patrick about 764."
+  },
+  {
+    "question": "Who is younger?",
+    "options": [
+      "Katie Taylor",
+      "Shane Lowry"
+    ],
+    "correctOption": "B",
+    "note": "Taylor was born in July 1986, Lowry in April 1987."
+  }
+]

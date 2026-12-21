@@ -1,0 +1,48 @@
+[
+  {
+    "title": "2026 in Review",
+    "file": "questions/01-review.json"
+  },
+  {
+    "title": "Sport & Fashion",
+    "file": "questions/02-sport-fashion.json"
+  },
+  {
+    "title": "Specialist Subject: Mastermind with rebounds",
+    "instructions": "Choose a specialist for each subject. Two points for a correct answer. On a miss, the next team clockwise gets one chance for one point.",
+    "maxPoints": 20,
+    "inRoom": true,
+    "file": "questions/03-mastermind.json"
+  },
+  {
+    "title": "Father Ted",
+    "file": "questions/04-father-ted.json"
+  },
+  {
+    "title": "History",
+    "file": "questions/05-history.json"
+  },
+  {
+    "title": "Taller or Smaller / Younger or Older",
+    "file": "questions/06-comparisons.json"
+  },
+  {
+    "title": "2026 in Pictures",
+    "instructions": "Name the missing person or object. If there are no photo sheets, listen for ten clues from the quizmaster.",
+    "maxPoints": 10,
+    "inRoom": true,
+    "file": "questions/07-pictures.json"
+  },
+  {
+    "title": "General Knowledge",
+    "file": "questions/08-general-knowledge.json"
+  },
+  {
+    "title": "Tie-breaker",
+    "tieBreak": true,
+    "maxPoints": 1,
+    "instructions": "Only the teams tied for first play. Ask a numerical question and award one point to the closest team. Repeat if needed.",
+    "inRoom": true,
+    "file": "questions/09-tie-breaker.json"
+  }
+]
