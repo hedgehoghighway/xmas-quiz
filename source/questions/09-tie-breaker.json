@@ -1,15 +1,18 @@
 [
   {
     "question": "How many people were present in the State on census night in 2022, according to the final CSO figure?",
-    "answer": "5,149,139"
+    "answer": "5,149,139",
+    "note": "That was an increase of 387,274 people since the 2016 census."
   },
   {
     "question": "What annual rent, in pounds, did Arthur Guinness agree to for the original St James’s Gate lease?",
-    "answer": "£45"
+    "answer": "£45",
+    "note": "He signed the 9,000-year lease in 1759."
   },
   {
     "question": "What is Croke Park’s official stadium capacity for Gaelic games?",
-    "answer": "82,300"
+    "answer": "82,300",
+    "note": "The stadium takes its name from Archbishop Thomas Croke."
   },
   {
     "question": "How many days elapsed between Ireland joining the EEC on 1 January 1973 and euro cash arriving on 1 January 2002?",
@@ -18,20 +21,23 @@
   },
   {
     "question": "How many TDs were elected to the 34th Dáil?",
-    "answer": "174"
+    "answer": "174",
+    "note": "That’s 14 more seats than the previous Dáil."
   },
   {
     "question": "How many minutes are there in the 12 days of Christmas?",
-    "answer": "17,280"
+    "answer": "17,280",
+    "note": "Each day has 1,440 minutes. Multiply by 12."
   },
   {
     "question": "How many possible six-number combinations are there in a Lotto draw using numbers 1 to 47, ignoring the bonus ball?",
     "answer": "10,737,573",
-    "note": "47 choose 6."
+    "note": "The order of the six numbers makes no difference, so it’s 47 choose 6."
   },
   {
     "question": "What is the sum of all the numbers from 1 to 100 inclusive?",
-    "answer": "5,050"
+    "answer": "5,050",
+    "note": "Pair 1 with 100, 2 with 99 and so on. That makes 50 pairs of 101."
   },
   {
     "question": "How many squares of all sizes are on a standard 8 by 8 chessboard?",
@@ -40,6 +46,7 @@
   },
   {
     "question": "On what numbered day of 2026 did Christmas Day fall, counting New Year’s Day as day one?",
-    "answer": "359"
+    "answer": "359",
+    "note": "There are six days left after Christmas in a 365-day year."
   }
 ]

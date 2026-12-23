@@ -1,62 +1,151 @@
 [
   {
-    "question": "What have we taken out of the sky above the lunar horizon?",
-    "answer": "Earth",
-    "spoken": "In the April Artemis II photo called Earthset, which planet was slipping behind the Moon?",
-    "source": "https://images.nasa.gov/details/art002e021219"
+    "question": "Who won Best Actress and posed here with Michael B. Jordan and Amy Madigan?",
+    "answer": "Jessie Buckley",
+    "note": "The Kerry actress won for Hamnet.",
+    "credit": "Oscars • RND",
+    "source": "https://www.rnd.de/kultur/oscar-2026-politische-statements-und-horror-highlights-bei-den-98-academy-awards-FIO34QAVWJC3XAGOYMQDKQUYNI.html",
+    "images": [
+      {
+        "asset": "picture2026_1",
+        "alt": "Who’s missing?",
+        "size": [
+          3512,
+          2341
+        ],
+        "cover": [
+          0,
+          0,
+          38,
+          100
+        ]
+      }
+    ]
   },
   {
-    "question": "Which cup is missing from Jack Coyne’s hands?",
-    "answer": "Sam Maguire Cup",
-    "spoken": "Which trophy did Jack Coyne finally bring back to Mayo after 75 years?",
-    "source": "https://www.gaa.ie/article/all-ireland-sfc-final-mayo-triumph-at-croke-park"
+    "question": "Who’s about to shake Donald Trump’s hand at the Áras?",
+    "answer": "Catherine Connolly",
+    "note": "The Irish President welcomed him to Áras an Uachtaráin in September.",
+    "credit": "RTÉ",
+    "source": "https://www.rte.ie/news/2026/0913/1591298-us-president-donald-trump-ireland-images/",
+    "images": [
+      {
+        "asset": "picture2026_2",
+        "alt": "Who’s missing?",
+        "size": [
+          1280,
+          1712
+        ],
+        "cover": [
+          0,
+          0,
+          42,
+          100
+        ]
+      }
+    ]
   },
   {
-    "question": "Who is missing from the Oscars line-up alongside Jessie Buckley and Amy Madigan?",
-    "answer": "Michael B. Jordan",
-    "spoken": "Who won Best Actor at the 2026 Oscars for playing twins in Sinners?",
-    "source": "https://www.oscars.org/oscars/ceremonies/2026"
+    "question": "Which Irish sports star posed with Westlife here and joined them on the opening night of their 3Arena run?",
+    "answer": "Katie Taylor",
+    "note": "Westlife had performed at her Croke Park farewell fight just days earlier.",
+    "credit": "EVOKE • Westlife",
+    "source": "https://evoke.ie/2026/09/11/entertainment/events/westlife-setlist",
+    "images": [
+      {
+        "asset": "picture2026_3",
+        "alt": "Who’s missing?",
+        "size": [
+          1200,
+          700
+        ],
+        "cover": [
+          33,
+          14,
+          15,
+          86
+        ]
+      }
+    ]
   },
   {
-    "question": "Which visiting president have we removed from this September meeting at the Áras?",
-    "answer": "Donald Trump",
-    "spoken": "Which US president did Catherine Connolly welcome to Áras an Uachtaráin on 12 September?",
-    "source": "https://president.ie/en/media-library/news-releases/president-connolly-receives-president-donald-trump-on-a-courtesy-call-at-aras-an-uachtarain"
+    "question": "Which Limerick hurler planted this flag on Cork turf after the Munster final?",
+    "answer": "Darragh O’Donovan",
+    "note": "Limerick beat Cork by a single point. Look for the number 9 on his back.",
+    "credit": "Limerick Leader • RTÉ",
+    "source": "https://www.limerickleader.ie/sport/hurling/joyful-gesture-by-star-limerick-hurler-goes-viral-8662980",
+    "images": [
+      {
+        "asset": "picture2026_4",
+        "alt": "Zoomed in",
+        "size": [
+          640,
+          426
+        ],
+        "crop": [
+          23,
+          31,
+          43,
+          65
+        ]
+      }
+    ]
   },
   {
-    "question": "Which trophy has vanished from the Irish rugby team’s celebration?",
-    "answer": "Triple Crown trophy",
-    "spoken": "What honour did the Ireland men earn by beating England, Wales and Scotland in 2026?",
-    "source": "https://cdn.irishrugby.ie/sites/default/files/2026-11/IRFU_Financial_Report%2025_26.pdf#page=1"
+    "question": "Which comedian joined this wedding party outside Tigh Neachtain in Galway?",
+    "answer": "Tommy Tiernan",
+    "note": "The wedding party spotted him passing and called him over for a photo.",
+    "credit": "EVOKE • Karl Mac",
+    "source": "https://evoke.ie/2026/03/15/entertainment/tommy-tiernan-wedding",
+    "images": [
+      {
+        "asset": "picture2026_5",
+        "alt": "Zoomed in",
+        "size": [
+          1200,
+          700
+        ],
+        "crop": [
+          65,
+          28,
+          32,
+          55
+        ]
+      }
+    ]
   },
   {
-    "question": "Who has disappeared from the Super Bowl LX half-time stage?",
-    "answer": "Bad Bunny",
-    "spoken": "Which Puerto Rican rapper headlined the Super Bowl LX half-time show?",
-    "source": "https://www.nfl.com/photos/top-10-photos-from-super-bowl-lx"
+    "question": "Which county was this Rose representing when Dáithí Ó Sé gave her a haircut live on air?",
+    "answer": "Kilkenny",
+    "note": "Rachel Walsh donated her hair to charity at the Rose of Tralee.",
+    "credit": "Kilkenny People • RTÉ",
+    "source": "https://www.kilkennypeople.ie/news/video-and-photogallery/watch-kilkennys-rachel-walsh-stuns-rose-of-tralee-crowd-with-live-hair-cut-8929725",
+    "images": [
+      {
+        "asset": "picture2026_6",
+        "alt": "Name the county",
+        "size": [
+          640,
+          427
+        ]
+      }
+    ]
   },
   {
-    "question": "Which Irish alpine skier is missing from the flagbearer pair?",
-    "answer": "Anabelle Zurbay",
-    "spoken": "Who was named alongside Thomas Maloney Westgård to carry the Irish flag at the Winter Games?",
-    "source": "https://olympics.ie/news/allianz-flagbearers-revealed-for-team-ireland-at-the-winter-olympics/"
-  },
-  {
-    "question": "Which singer have we removed from the Marcel Bezençon Artistic Award presentation?",
-    "answer": "DARA",
-    "spoken": "Who performed Bangaranga for Bulgaria at Eurovision in Vienna?",
-    "source": "https://www.eurovision.com/stories/the-2026-marcel-bezencon-award-winners/"
-  },
-  {
-    "question": "What has disappeared from the hands of Spain’s manager, Luis de la Fuente?",
-    "answer": "The FIFA World Cup trophy",
-    "spoken": "Which trophy did Luis de la Fuente lift in New Jersey on 19 July?",
-    "source": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/spain-argentina-final-report-highlights"
-  },
-  {
-    "question": "Which Offaly golfer is missing from the winner’s photo at Doonbeg?",
-    "answer": "Shane Lowry",
-    "spoken": "Who won his second Irish Open by eleven shots in September?",
-    "source": "https://www.europeantour.com/dpworld-tour/article/points-and-prize-money-see-what-every-player-won-at-the-2026-amgen-irish-open"
+    "question": "Which novel inspired this street show at the 2026 Galway International Arts Festival?",
+    "answer": "Moby-Dick",
+    "note": "The Whale Street followed Captain Ahab and his crew. This is the festival’s publicity image, not a photograph of Galway.",
+    "credit": "Galway International Arts Festival",
+    "source": "https://www.giaf.ie/festival/event/the-whale-street",
+    "images": [
+      {
+        "asset": "picture2026_7",
+        "alt": "Name the novel",
+        "size": [
+          964,
+          624
+        ]
+      }
+    ]
   }
 ]

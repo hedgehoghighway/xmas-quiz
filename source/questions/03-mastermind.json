@@ -1,42 +1,52 @@
 [
   {
     "question": "Irish TV · In Derry Girls, what is the name of the school principal played by Siobhán McSweeney?",
-    "answer": "Sister Michael"
+    "answer": "Sister Michael",
+    "note": "She runs Our Lady Immaculate College, where even the wee English fella gets a place."
   },
   {
     "question": "Hurling · Which county won the 1995 All-Ireland senior title, ending an 81-year wait?",
-    "answer": "Clare"
+    "answer": "Clare",
+    "note": "The Banner beat Offaly to win their first title since 1914."
   },
   {
     "question": "Irish music · Which band released the album Everybody Else Is Doing It, So Why Can’t We?",
-    "answer": "The Cranberries"
+    "answer": "The Cranberries",
+    "note": "The Limerick band’s debut included Dreams and Linger."
   },
   {
     "question": "Dublin · Which two stations are the end points of the Luas Red Line’s original 2004 route?",
-    "answer": "Tallaght and Connolly"
+    "answer": "Tallaght and Connolly",
+    "note": "The branches to The Point and Saggart came later."
   },
   {
     "question": "Film · Which Irish actor played the title character in Michael Collins and a Jedi master in The Phantom Menace?",
-    "answer": "Liam Neeson"
+    "answer": "Liam Neeson",
+    "note": "His Jedi character, Qui-Gon Jinn, discovers Anakin Skywalker on Tatooine."
   },
   {
     "question": "Irish geography · Which county provides Donegal’s only land link to the rest of the Republic?",
-    "answer": "Leitrim"
+    "answer": "Leitrim",
+    "note": "The two counties meet near the seaside town of Bundoran."
   },
   {
     "question": "Literature · In Ulysses, who is the advertising canvasser whose Dublin wanderings we celebrate on 16 June?",
-    "answer": "Leopold Bloom"
+    "answer": "Leopold Bloom",
+    "note": "Bloomsday takes its name from him. The novel unfolds on 16 June 1904."
   },
   {
     "question": "Soccer · Who scored the Republic’s goal against Italy at Giants Stadium in 1994?",
-    "answer": "Ray Houghton"
+    "answer": "Ray Houghton",
+    "note": "He also scored the winner against England at Euro ’88."
   },
   {
     "question": "Science · Which Irish scientist gave his name to the law linking gas pressure and volume at constant temperature?",
-    "answer": "Robert Boyle"
+    "answer": "Robert Boyle",
+    "note": "Boyle was born at Lismore Castle in Waterford. Double the pressure and the gas takes up half the volume."
   },
   {
     "question": "Eurovision · Who wrote Linda Martin’s winning song Why Me?",
-    "answer": "Johnny Logan"
+    "answer": "Johnny Logan",
+    "note": "He’d already won twice as a singer, in 1980 and 1987."
   }
 ]

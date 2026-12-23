@@ -2,19 +2,22 @@
   {
     "question": "What is the Irish word for Christmas, as in the greeting “Happy Christmas”?",
     "answer": "Nollaig",
-    "note": "Nollaig Shona!"
+    "note": "Nollaig Shona means Happy Christmas. Add duit when greeting one person."
   },
   {
     "question": "Which river flows through Kilkenny city?",
-    "answer": "The Nore"
+    "answer": "The Nore",
+    "note": "The Nore joins the Barrow just upstream of New Ross."
   },
   {
     "question": "What is the only letter worth five points in English-language Scrabble?",
-    "answer": "K"
+    "answer": "K",
+    "note": "There’s just one K tile in the standard English set."
   },
   {
     "question": "You’re driving behind a car with a 261-MH registration. Which county was it registered in?",
-    "answer": "Meath"
+    "answer": "Meath",
+    "note": "The 261 tells you the car was first registered in the first half of 2026."
   },
   {
     "question": "Which planet has a day longer than its year when a day means one rotation on its axis?",
@@ -28,15 +31,18 @@
   },
   {
     "question": "What is the Irish name for the lower house of the Oireachtas? We need both words.",
-    "answer": "Dáil Éireann"
+    "answer": "Dáil Éireann",
+    "note": "The other house is Seanad Éireann, the Senate."
   },
   {
     "question": "Which European capital stands on the River Tagus, where it meets the Atlantic?",
-    "answer": "Lisbon"
+    "answer": "Lisbon",
+    "note": "The river starts in Spain, where it’s called the Tajo."
   },
   {
     "question": "Which Irish author wrote the novel Small Things Like These?",
-    "answer": "Claire Keegan"
+    "answer": "Claire Keegan",
+    "note": "Cillian Murphy played coal merchant Bill Furlong in the film adaptation."
   },
   {
     "question": "A bottle and its cork cost €1.10 together. The bottle costs €1 more than the cork. How much does the cork cost?",

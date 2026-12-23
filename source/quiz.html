@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Christmas Quiz • 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306343b'/%3E%3Cpath fill='%23ffda8b' d='M16 1l1.5 3 3.5.5-2.5 2.4.6 3.5L16 8.8l-3.1 1.6.6-3.5L11 4.5l3.5-.5zM14 24h4v6h-4z'/%3E%3Cpath fill='%23fff7e2' d='M16 9l8 9h-4l8 8H4l8-8H8z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#03232b;color:#fff7e2;font:clamp(14px,1.3vw,23px) "Segoe UI",sans-serif;min-height:100svh;display:flex;flex-direction:column;isolation:isolate}
 #sky,canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}canvas{z-index:-1}
@@ -16,6 +17,13 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 @media(max-width:700px){footer .keys{display:none}header{font-size:.85em}h1{font-size:13vw}h2{font-size:8vw}.panel{padding:.8em}#brand{letter-spacing:.05em}.team{gap:.3em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-height:800px){body{font-size:min(1.45vw,2.1vh)}header,footer{padding-block:1em}main{padding-block:.4em}}@media(max-width:700px){body{font-size:14px}}.prompt{font:1.75em Georgia,serif;text-wrap:balance}.team input[type=number]{flex:0 0 5em;width:5em;background:#ffffff16;border-radius:.4em;text-align:center}.team small{color:#abd5cc}.team span{overflow-wrap:anywhere}
+#startQuiz[hidden]{display:none}
+section.welcome{animation:none}
+header select{font:inherit;font-weight:600;background:#06363c;color:ivory;border:1px solid #fff4;border-radius:3em;padding:.7em 1em;width:10em;cursor:pointer}
+#answerJump{width:11.5em}
+header select:hover,header select:focus{border-color:#ffda8b}
+header{flex-wrap:wrap}
+@media(max-width:700px){header>.row{flex-wrap:wrap}header select{order:1}}
 #setup{width:min(94vw,34em);padding:1.6em}
 #setup h2{font-size:2.4em}
 #roster{max-height:47vh;overflow:auto;margin-bottom:1.3em}
@@ -37,6 +45,10 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 .gallery figure:only-child{max-width:95%}
 .gallery img{display:block;max-width:100%;height:min(32vh,23vw);width:auto;object-fit:contain;filter:drop-shadow(0 10px 14px #001c2380)}
 .gallery figure:only-child img{height:min(35vh,41vw)}
+.gallery .photo{display:block;overflow:hidden;height:44vh;max-width:100%;margin:auto;border-radius:.6em}
+.visual:has(.photo) .gallery{margin:.65em auto}
+.visual:has(.photo) nav{margin-top:.7em}
+.visual:has(.photo) h2{font-size:min(3.6vw,4.6vh)}
 .gallery figcaption{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);background:#062c33;border:2px solid #ffda8b;border-radius:50%;width:2.4em;line-height:2.2em;font-weight:700}
 .gallery .correct figcaption{background:#ffda8b;color:#062c33}
 .gallery .incorrect{opacity:.52}
@@ -61,6 +73,7 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 .lineup b{color:#ffda8b;font: bold 1.65em Georgia,serif}
 .lineup small{color:#ffda8b;font-weight:400}
 .instructions{max-width:38em;font-size:1.24em}
+@media(min-width:701px){.lineup:has(li:nth-child(11)) li{min-height:9vh;padding:.5em;font-size:.94em}}
 @media(max-width:700px){.lineup{grid-template-columns:1fr;gap:.25em}.lineup li{padding:.4em;min-height:0}}
  .playerFields{display:grid;flex:1;min-width:0;gap:.3em}.playerFields input{width:100%}.playerFields input+input,.players{display:block;font-size:.82em;font-weight:400;color:#c6ddd9;margin-top:.2em}</style>
 <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -68,7 +81,7 @@ h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin
 <path id="spark" d="M0 -16 Q1 -1 11 0 Q1 1 0 16 Q-1 1 -11 0 Q-1 -1 0 -16" fill="#ffdf97"/></defs>
 <rect width="1600" height="900" fill="url(#night)"/><g id="scene"/></svg>
 <canvas></canvas>
-<header><button id="brand" onclick="if(mode!==&quot;welcome&quot;)resetBox.showModal();else home()">Quiz 2026</button><div class="row"><button id="teamsMenu" onclick="setupTeams()">Teams</button><button onclick="board()" id="scores">Scores</button><button id="audio" onclick="sound()" aria-label="Toggle sound"></button><button id="full" onclick="fullscreen()" title="Full screen (F11)" aria-label="Full screen"></button></div></header>
+<header><button id="brand" onclick="if(mode!==&quot;welcome&quot;)resetBox.showModal();else home()">Quiz 2026</button><button class="primary" id="startQuiz" onclick="next()">Start quiz</button><select id="roundJump" aria-label="Jump to round"><option value="" disabled selected>Jump to round</option></select><select id="answerJump" aria-label="Jump to answers"><option value="" disabled selected>Jump to answers</option></select><div class="row"><button id="teamsMenu" onclick="setupTeams()">Teams</button><button onclick="board()" id="scores">Scores</button><button id="audio" onclick="sound()" aria-label="Toggle sound"></button><button id="full" onclick="fullscreen()" title="Full screen (F11)" aria-label="Full screen"></button></div></header>
 <dialog id="setup" aria-labelledby="teamTitle">
 <form id="teamForm">
 <div class="label">Quiz 2026</div><h2 id="teamTitle">Team setup</h2>
@@ -139,6 +152,30 @@ const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&l
 let r=0,i=0,mode='welcome',overlay=false,elapsed=0,started=null,frame,enabled=false,ac
 const round=()=>rounds[r]
 const maxPoints=()=>round().maxPoints??round().questions.length
+const roundJump=$('#roundJump')
+const answerJump=$('#answerJump')
+rounds.forEach((item,index)=>{
+  const label=(index+1)+'. '+item.title
+  roundJump.add(new Option(label,index))
+  if(item.questions.length)answerJump.add(new Option(label,index))
+})
+roundJump.onchange=()=>jumpTo(roundJump,'intro')
+answerJump.onchange=()=>jumpTo(answerJump,'answerIntro')
+function jumpToAnswers(){i=0;mode='answerIntro';render()}
+function jumpTo(menu,destination){
+  const target=menu.value
+  menu.value=''
+  menu.blur()
+  if(target===''||!rounds[Number(target)])return
+  pause()
+  if(mode==='welcome')activeId=newGameId()
+  overlay=false
+  party=0
+  r=Number(target)
+  i=elapsed=0
+  mode=destination
+  render()
+}
 function sound(){enabled=!enabled;paintSound();tone(660)}
 function paintSound(){$('#audio').innerHTML=icon('M3 9h4l5-4v14l-5-4H3z'+(enabled?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6'));$('#audio').title=enabled?'Mute':'Enable sound'}
 function tone(freq){if(!enabled)return;try{ac??=new AudioContext();ac.resume();let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=freq;o.connect(g).connect(ac.destination);g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.start();o.stop(ac.currentTime+.36)}catch{}}
@@ -148,19 +185,29 @@ function pause(){
   clearInterval(frame)
 }
 function tick(){
-  const seconds=Math.floor((elapsed+(started===null?0:performance.now()-started))/1000)
+  let seconds=Math.floor((elapsed+(started===null?0:performance.now()-started))/1000)
+  if(mode==='countdown'){
+    seconds=Math.max(0,round().countdown-seconds)
+    $('.clock').style.setProperty('--progress',100*seconds/round().countdown+'%')
+    if(!seconds){
+      pause()
+      $('#timerTitle').textContent='Time’s up! Pins down.'
+      tone(880)
+    }
+  }
   $('.clock b').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
 }
 function runClock(){
   started=performance.now()
-  tick()
   frame=setInterval(tick,200)
+  tick()
 }
 function previous(){
   if(overlay)return board()
   pause()
   switch(mode){
     case 'lineup':return home()
+    case 'countdown':mode='intro';elapsed=0;break
     case 'intro':
       if(!r){
         if(!lineup)return home()
@@ -172,15 +219,21 @@ function previous(){
       if(i)return showQuestion(i-1)
       mode=lineup&&!r?'lineup':'intro';break
     case 'collect':return showQuestion(i)
-    case 'review':
+    case 'answerIntro':i=round().questions.length-1;mode='collect';break
+    case 'recap':
       if(i)return review(i-1)
-      i=round().questions.length-1;mode='collect';break
+      mode='answerIntro';break
+    case 'review':mode='recap';break
     case 'mark':if(inRoom()){mode='intro';break}return review(round().questions.length-1)
     case 'standings':mode='mark';break
   }
   render()
 }
 const saveKey='christmas-quiz-2026-v1:'+JSON.stringify(rounds)
+// Local save identifiers also work over plain HTTP on the host’s LAN.
+function newGameId(){
+  return crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-")
+}
 let activeId=null, sessions=[]
 function storageError(){ $('#warning').hidden=false }
 try{
@@ -201,8 +254,9 @@ try{
   saved??=[]
   sessions=saved.filter(g=>g && typeof g.id==='string' && Number.isInteger(g.r) &&
     Number.isInteger(g.i) && rounds[g.r] &&
-    (rounds[g.r].questions[g.i] || (g.i===0&&['intro','mark','standings'].includes(g.mode))) &&
-    ['lineup','intro','question','collect','review','mark','standings'].includes(g.mode) &&
+    (g.mode==='countdown' ? g.i===0 && rounds[g.r].countdown :
+      (rounds[g.r].questions[g.i] || (g.i===0&&['intro','mark','standings'].includes(g.mode))) &&
+      ['lineup','intro','question','collect','answerIntro','recap','review','mark','standings'].includes(g.mode)) &&
     Number.isFinite(g.elapsed) && Number.isFinite(g.updated) &&
     Array.isArray(g.teams) && g.teams.length>=2 && g.teams.every(t=>
       typeof t?.name==='string' && Array.isArray(t.points) && t.points.length===rounds.length &&
@@ -225,7 +279,7 @@ function resumeQuiz(index){
 }
 function resumeMenu(){
   const box=$('#resume')
-  const stage=g=>({lineup:'Round lineup',intro:'Introduction',question:'Question '+(g.i+1),collect:'Pens down',review:'Answer '+(g.i+1),mark:'Scoring',standings:'Standings'})[g.mode]
+  const stage=g=>({lineup:'Round lineup',intro:'Introduction',countdown:'Countdown',question:'Question '+(g.i+1),collect:'Pens down',answerIntro:'Answers',recap:'Review question '+(g.i+1),review:'Answer '+(g.i+1),mark:'Scoring',standings:'Standings'})[g.mode]
   const description=g=>'Round '+(g.r+1)+' · '+rounds[g.r].title+' · '+stage(g)+' · '+g.teams.length+' teams · '+new Date(g.updated).toLocaleString('en-IE')
   box.innerHTML='<button onclick="resumeQuiz(0)">↻ Resume last quiz</button><small></small>'
   box.querySelector('small').textContent=description(sessions[0])
@@ -327,20 +381,28 @@ function review(index){
 function next(){
   if(overlay)return board()
   switch(mode){
-    case 'welcome': activeId=crypto.randomUUID();mode=lineup?'lineup':'intro';break
+    case 'welcome': activeId=newGameId();mode=lineup?'lineup':'intro';break
     case 'lineup':
       if(!inRoom())return showQuestion(0)
       mode='intro';break
     case 'intro': if(!inRoom())return showQuestion(0)
+      if(round().countdown){elapsed=0;mode='countdown';break}
       mode='mark';break
+    case 'countdown':pause();mode='mark';break
     case 'question': return advanceQuestion()
-    case 'collect': return review(0)
+    case 'collect': return jumpToAnswers()
+    case 'answerIntro': mode='recap';break
+    case 'recap': return review(i)
     case 'review':
-      if(i+1<round().questions.length)return review(i+1)
+      if(i+1<round().questions.length){i++;mode='recap';break}
       mode='mark';break
     case 'mark':{
       const form=$('#marks')
       if(!form.reportValidity())return
+      if(round().winnerOnly && (teams.filter(t=>t.points[r]===maxPoints()).length!==1 || teams.filter(t=>t.points[r]>0).length!==1)){
+        $('#winnerHint').textContent='Choose exactly one winner. Give all other teams 0.'
+        return
+      }
       if(round().tieBreak&&teams.reduce((n,t)=>n+t.points[r],0)!==1){
         $('#tieHint').textContent='Award exactly one point to the winner before continuing.'
         return
@@ -364,9 +426,10 @@ function scoreboard(){
   const ranked=marking?teams:[...teams].sort((a,b)=>total(b)-total(a))
   const title=marking?'Round scores':final?'Final standings':'Leaderboard'
   const subtitle=marking?'Enter points out of '+maxPoints():final&&total(ranked[0])===total(ranked[1])?'It’s a tie!':'Total points'
-  let buttons=overlay?go('Back to quiz'):marking?(inRoom()?'':back('Review answers','review(0)'))+go('Show standings'):back('Edit scores',"mode='mark';render()")+go(final?'Play again':rounds[r+1]?.tieBreak?'Tie-breaker':'Next round')
+  let buttons=overlay?go('Back to quiz'):marking?(inRoom()?'':back('Review answers',"jumpToAnswers()"))+go('Show standings'):back('Edit scores',"mode='mark';render()")+go(final?'Play again':rounds[r+1]?.tieBreak?'Tie-breaker':'Next round')
   main.innerHTML='<section><div class="label">'+subtitle+'</div><h2>'+title+'</h2><div class="panel"><form id="marks"></form><nav>'+buttons+'</nav></div></section>'
   if(marking&&round().tieBreak)$('#marks').insertAdjacentHTML('beforebegin','<p id="tieHint" role="status">Give the winning team 1 point.</p>')
+  if(marking&&round().winnerOnly)$('#marks').insertAdjacentHTML('beforebegin','<p id="winnerHint" role="status">Give the closest team '+maxPoints()+' points and everyone else 0.</p>')
   $('#marks').onsubmit=e=>{e.preventDefault();next()}
   ranked.forEach((t,j)=>{
     const row=document.createElement('div')
@@ -375,6 +438,7 @@ function scoreboard(){
     if(marking){
       row.innerHTML=name+'<input type="number" min="0" max="'+maxPoints()+'" required value="'+t.points[r]+'"> / '+maxPoints()
       const input=row.querySelector('input')
+      if(round().winnerOnly)input.step=maxPoints()
       if(round().tieBreak){
         const prior=t=>total(t)-t.points[r]
         input.disabled=prior(t)<Math.max(...teams.map(prior))
@@ -401,11 +465,25 @@ function choiceSlide(q,count,last){
 }
 function pictureSlide(q,count,last){
   const review=mode==='review'
-  const pictures=q.images.map(({asset,alt},index)=>{
+  const pictures=q.images.map(({asset,alt,size,crop,cover},index)=>{
     const letter=String.fromCharCode(65+index)
     const result=review&&q.correctImage?(letter===q.correctImage?'correct':'incorrect'):''
     const badge=q.images.length>1?'<figcaption>'+letter+'</figcaption>':''
     const src=config.images[asset]
+    if(size){
+      const [w,h]=size
+      const pixels=box=>box.map((n,j)=>Number(n)*(j%2?h:w)/100)
+      const view=review||!crop?[0,0,w,h]:pixels(crop)
+      let mask=''
+      if(!review&&cover){
+        const [x,y,width,height]=pixels(cover)
+        mask=`<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="#06363c"/>
+          <text x="${x+width/2}" y="${y+height/2}" text-anchor="middle" dominant-baseline="central" fill="#ffda8b" font-size="${Math.min(width,height)*.65}">?</text>`
+      }
+      return `<svg class="photo" role="img" aria-label="${escapeText(review?q.answer:alt).replaceAll('"','&quot;')}"
+        viewBox="${view.join(' ')}" style="width:${44*view[2]/view[3]}vh;max-height:${85*view[3]/view[2]}vw">
+        <image width="${Number(w)}" height="${Number(h)}" href="${escapeText(src).replaceAll('"','&quot;')}"/>${mask}</svg>`
+    }
     return '<figure class="'+result+'"><img src="'+escapeText(src)+'" alt="'+escapeText(alt)+'">'+badge+'</figure>'
   }).join('')
   return visualSlide(q,count,last,'<div class="gallery">'+pictures+'</div>')
@@ -414,13 +492,14 @@ function visualSlide(q,count,last,gallery){
   const review=mode==='review'
   const prompt='<h2>'+escapeText(q.question)+'</h2>'
   const answer=q.options?'':'<h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2>'
-  const controls=review
-    ? answer+(q.note?'<p>'+escapeText(q.note)+'</p>':'')+'<nav>'+go(last?'Enter scores':'Next answer')+'</nav>'
+  const controls=mode==='recap' ? '<nav>'+go('Reveal answer')+'</nav>' : review
+    ? answer+(q.note?'<p>'+escapeText(q.note)+'</p>':'')+'<nav>'+go(last?'Enter scores':'Next question')+'</nav>'
     : '<nav><div class="clock"><b>0:00</b></div>'+go(last?'Finish questions':'Next question')+'</nav>'
   return '<div class="visual"><div class="label">'+escapeText(round().title)+' · '+(review?'Answer ':'Question ')+count+'</div>'+prompt+gallery+controls+'</div>'
 }
 function render(){
   saveQuiz()
+  $('#startQuiz').hidden=mode!=='welcome'||overlay
   $('#back').style.display=mode==='welcome'&&!overlay?'none':'inline-flex'
   const {title,questions}=round()
   const label='Round '+(r+1)+' of '+rounds.length
@@ -430,8 +509,9 @@ function render(){
   $('#status').textContent=mode==='welcome'||mode==='lineup'?rounds.length+' rounds　•　'+teams.length+' teams':label+'　•　'+title
   if(overlay||mode==='mark'||mode==='standings')return scoreboard()
   let html='<div class="label">'+escapeText(title)+'</div>'
-  if((mode==='question'||mode==='review')&&q.images?.length)html=pictureSlide(q,count,last)
-  else if((mode==='question'||mode==='review')&&q.options)html=choiceSlide(q,count,last)
+  const slide=mode==='question'||mode==='recap'||mode==='review'
+  if(slide&&q.images?.length)html=pictureSlide(q,count,last)
+  else if(slide&&q.options)html=choiceSlide(q,count,last)
   else switch(mode){
     case 'welcome':
       html='<div class="star">✦</div><h1>The Christmas<br>Quiz</h1><div class="year"><div class="gold">2026</div></div>'+go('Start quiz')+'<p><button onclick="setupTeams()">Set up teams</button></p>'
@@ -440,9 +520,12 @@ function render(){
       html='<div class="label">The Christmas Quiz · 2026</div><h2 class="lineTitle">Tonight’s rounds</h2><ol class="lineup">'+rounds.map((item,j)=>
         '<li style="animation-delay:'+j*45+'ms"><b>'+String(j+1).padStart(2,'0')+'</b><span>'+escapeText(item.title)+'</span>'+(item.tieBreak?'<small>If needed</small>':'')+'</li>').join('')+'</ol>'+go('Start round 1')
       break
+    case 'countdown':
+      html+='<h2 id="timerTitle">Place your pins</h2><div class="clock" style="font-size:1.6em"><b></b></div>'+go('Enter scores')
+      break
     case 'intro':
       if(inRoom()){
-        html='<div class="label">'+label+' · In the room</div><h2>'+escapeText(title)+'</h2><p class="instructions">'+escapeText(round().instructions||'')+'</p>'+go('Enter scores')
+        html='<div class="label">'+label+' · In the room</div><h2>'+escapeText(title)+'</h2><p class="instructions">'+escapeText(round().instructions||'')+'</p>'+go(round().countdown?'Start countdown':'Enter scores')
         break
       }
       html='<div class="label">'+label+'</div><h2>'+escapeText(title)+'</h2><p>'+questions.length+' questions　•　'+maxPoints()+' points</p>'+go('Begin round')
@@ -451,25 +534,32 @@ function render(){
       html+='<p>Question '+count+'</p><h2>'+escapeText(q.question)+'</h2><div class="clock"><b>0:00</b></div><nav>'+go(last?'Finish questions':'Next question')+'</nav>'
       break
     case 'collect':
-      html+='<h2>Pens down!</h2><p>Swap answer sheets before the first reveal.</p><nav>'+go('Reveal answers')+'</nav>'
+      html+='<h2>Pens down!</h2><p>Swap answer sheets before the first reveal.</p><nav>'+go('Go to answers')+'</nav>'
+      break
+    case 'answerIntro':
+      html='<div class="label">'+label+' · Answers</div><h2>'+escapeText(title)+'</h2><p>'+questions.length+' questions　•　'+maxPoints()+' points</p>'+go('Show first question')
+      break
+    case 'recap':
+      html+='<p>Question '+count+'</p><h2>'+escapeText(q.question)+'</h2><nav>'+go('Reveal answer')+'</nav>'
       break
     case 'review':
-      html+='<p>Answer '+count+'</p><div class="prompt">'+escapeText(q.question)+'</div><h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2><p>'+escapeText(q.note||'')+'</p><nav>'+go(last?'Enter scores':'Next answer')+'</nav>'
+      html+='<p>Answer '+count+'</p><div class="prompt">'+escapeText(q.question)+'</div><h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2><p>'+escapeText(q.note||'')+'</p><nav>'+go(last?'Enter scores':'Next question')+'</nav>'
   }
   main.innerHTML='<section>'+html+'</section>'
+  if(mode==='welcome')main.firstChild.classList.add('welcome')
   if(mode==='welcome'&&sessions.length){
     main.firstChild.classList.add('saved')
     main.firstChild.insertAdjacentHTML('beforeend','<div id="resume"></div>')
     resumeMenu()
   }
-  if(mode==='question')runClock()
+  if(mode==='question'||mode==='countdown')runClock()
 }
 document.addEventListener('keydown',e=>{
 if(setup.open||e.repeat||$('#resetBox').open||e.ctrlKey||e.altKey||e.metaKey)return
 if(e.target.tagName==='SELECT')return
 if(e.target.tagName==='INPUT'){if(e.key==='Enter')e.target.blur();return}
 if(e.key==='ArrowLeft'){e.preventDefault();previous()}
-if(e.code==='Space'){e.preventDefault();next()}
+if(e.key==='ArrowRight'||e.code==='Space'){e.preventDefault();next()}
 if(e.key.toLowerCase()==='s')board()
 if(e.key.toLowerCase()==='f')fullscreen()
 if(e.key==='Escape'&&overlay)board()})

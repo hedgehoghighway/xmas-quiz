@@ -1,12 +1,13 @@
 [
   {
-    "question": "Kerry’s Jessie Buckley won Best Actress at the 2026 Oscars for which film?",
+    "question": "Jessie Buckley won Best Actress at the 2026 Oscars for which film?",
     "answer": "Hamnet",
-    "note": "She played Agnes, Shakespeare’s wife."
+    "note": "She played Agnes, Shakespeare’s wife, in the adaptation of Maggie O’Farrell’s novel."
   },
   {
     "question": "Who led Dublin’s St Patrick’s Day parade as Grand Marshal this year?",
-    "answer": "Vogue Williams"
+    "answer": "Vogue Williams",
+    "note": "The Howth native co-hosts the podcast My Therapist Ghosted Me with Joanne McNally."
   },
   {
     "question": "Which storm brought heavy rain to the east and south of Ireland on 27 January?",
@@ -16,17 +17,18 @@
       "Ophelia",
       "Darwin"
     ],
-    "correctOption": "A"
+    "correctOption": "A",
+    "note": "Chandra was the third name on the season’s list, after Amy and Bram."
   },
   {
-    "question": "Mayo finally did it. Which county did they beat in the 2026 All-Ireland senior football final?",
-    "answer": "Kerry",
-    "note": "Mayo 1–20, Kerry 1–17."
+    "question": "Which animal took over from the Snake at Chinese New Year in February 2026?",
+    "answer": "The Horse",
+    "note": "The Fire Horse comes around just once every 60 years."
   },
   {
-    "question": "Which city welcomed Fleadh Cheoil na hÉireann in August?",
-    "answer": "Belfast",
-    "note": "Accept Béal Feirste."
+    "question": "Which country hosted the 2026 Winter Olympics?",
+    "answer": "Italy",
+    "note": "Milan and Cortina d’Ampezzo were the host cities."
   },
   {
     "question": "On 1 July, Ireland took over the rotating presidency of which EU body?",
@@ -37,16 +39,17 @@
       "European Council"
     ],
     "correctOption": "C",
-    "note": "The Council of the EU is also called the Council of Ministers."
+    "note": "The presidency changes hands every six months. Ireland took over from Cyprus."
   },
   {
     "question": "Which country took its first Eurovision win with DARA’s Bangaranga?",
-    "answer": "Bulgaria"
+    "answer": "Bulgaria",
+    "note": "Bulgaria’s previous best was second place in 2017 with Beautiful Mess."
   },
   {
-    "question": "Which Clare village hosted September’s men’s Irish Open golf tournament?",
-    "answer": "Doonbeg",
-    "note": "Accept Dún Beag."
+    "question": "After one more country adopted the euro on 1 January 2026, how many EU countries now use it? Closest wins!",
+    "answer": "21",
+    "note": "Award one point to each team closest to 21, above or below. Tied teams each get a point."
   },
   {
     "question": "What was the name of the spacecraft that carried the Artemis II crew around the Moon?",
@@ -55,6 +58,7 @@
   },
   {
     "question": "Spain won the men’s World Cup final 1–0. Who were the runners-up?",
-    "answer": "Argentina"
+    "answer": "Argentina",
+    "note": "Argentina went into the tournament as defending champions after beating France on penalties in 2022."
   }
 ]

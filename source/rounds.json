@@ -1,22 +1,38 @@
 [
   {
+    "title": "Kids’ Dance Competition",
+    "instructions": "Time to dance! Each team can earn up to 5 points.",
+    "maxPoints": 5,
+    "inRoom": true,
+    "file": "questions/kids-dance.json"
+  },
+  {
     "title": "2026 in Review",
     "file": "questions/01-review.json"
   },
   {
-    "title": "Sport & Fashion",
-    "file": "questions/02-sport-fashion.json"
+    "title": "Sports & Famous People",
+    "file": "questions/02-sports-celebrities-famous-women.json"
   },
   {
-    "title": "Specialist Subject: Mastermind with rebounds",
-    "instructions": "Choose a specialist for each subject. Two points for a correct answer. On a miss, the next team clockwise gets one chance for one point.",
-    "maxPoints": 20,
+    "title": "GeoGuesser",
+    "instructions": "You have 3 minutes to place one pin per team on the map. The team closest to the mystery location wins 5 points.",
+    "countdown": 180,
+    "winnerOnly": true,
+    "maxPoints": 5,
     "inRoom": true,
-    "file": "questions/03-mastermind.json"
+    "file": "questions/03-geoguesser.json"
   },
   {
     "title": "Father Ted",
     "file": "questions/04-father-ted.json"
+  },
+  {
+    "title": "History in Order",
+    "instructions": "Each team gets five cards. Put them in order from earliest to latest. No phones, looking things up or peeking at other teams! Score one point for each card in the correct position, up to five points.",
+    "maxPoints": 5,
+    "inRoom": true,
+    "file": "questions/history-in-order.json"
   },
   {
     "title": "History",
@@ -28,9 +44,6 @@
   },
   {
     "title": "2026 in Pictures",
-    "instructions": "Name the missing person or object. If there are no photo sheets, listen for ten clues from the quizmaster.",
-    "maxPoints": 10,
-    "inRoom": true,
     "file": "questions/07-pictures.json"
   },
   {

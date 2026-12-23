@@ -2,22 +2,22 @@
   {
     "question": "What building on O’Connell Street served as headquarters for the leaders of the 1916 Rising?",
     "answer": "The GPO",
-    "note": "General Post Office."
+    "note": "Patrick Pearse read the Proclamation outside the General Post Office."
   },
   {
     "question": "Which Cork town was called Queenstown when Titanic made its final port of call there?",
     "answer": "Cobh",
-    "note": "County Cork."
+    "note": "Passengers travelled by tender from the Cork harbour town to the liner."
   },
   {
     "question": "Who was the first woman elected to the UK House of Commons?",
     "answer": "Constance Markievicz",
-    "note": "Accept Countess Markievicz."
+    "note": "Elected in 1918, she never took her seat at Westminster. Accept Countess Markievicz."
   },
   {
     "question": "Which treaty, signed in December 1921, split Sinn Féin and helped precipitate the Civil War?",
     "answer": "The Anglo-Irish Treaty",
-    "note": "Accept the Treaty."
+    "note": "Michael Collins and Arthur Griffith were among the Irish signatories. Accept the Treaty."
   },
   {
     "question": "Which came first in Ireland?",
@@ -32,26 +32,27 @@
   },
   {
     "question": "Which Irish patriot was executed in 1803 after asking that no man write his epitaph?",
-    "answer": "Robert Emmet"
+    "answer": "Robert Emmet",
+    "note": "He led a failed rising in Dublin and was just 25 when he died."
   },
   {
     "question": "Under what name did the German arms ship Libau attempt to deliver weapons for the Easter Rising?",
     "answer": "The Aud",
-    "note": "Accept Aud or Aud Norge."
+    "note": "The ship was disguised as a Norwegian freighter. Accept Aud or Aud Norge."
   },
   {
     "question": "Which President of Ireland resigned in 1976 after a public insult from Defence Minister Paddy Donegan?",
     "answer": "Cearbhall Ó Dálaigh",
-    "note": "Accept Ó Dálaigh."
+    "note": "He had referred an emergency powers bill to the Supreme Court. Accept Ó Dálaigh."
   },
   {
     "question": "Which former Taoiseach was known as the Long Fellow?",
     "answer": "Éamon de Valera",
-    "note": "Accept Dev."
+    "note": "He later served two terms as President of Ireland. Accept Dev."
   },
   {
     "question": "What name was given to the period of the Second World War in neutral Ireland?",
     "answer": "The Emergency",
-    "note": "Accept An Éigeandáil."
+    "note": "Ireland stayed neutral and rationed essentials such as tea and sugar. Accept An Éigeandáil."
   }
 ]
