@@ -1,6 +1,57 @@
 # The Christmas Quiz 2026
 
-Open Quiz2026.html in Edge or Chrome offline. Choose Teams before starting to add, remove or rename teams. Save teams applies changes for this session. During play you can rename teams without changing scores. Cancel or Escape discards edits. Press F for full screen or S for scores.
+## Serve the 11-round quiz on your laptop
+
+Use **`Quiz2026.html` in the top-level folder of the `2026` branch**. The file is ready to play. It contains the answers, so keep it on the quizmaster’s computer.
+
+1. **Open the project folder.** In Windows File Explorer, open the cloned `xmas-quiz` folder containing both `Quiz2026.html` and `build.js`. Click the address bar, type `powershell` and press Enter. On macOS or Linux, open a terminal in that folder.
+
+2. **Get the latest quiz.** With internet access, run these commands one at a time. If any command fails, stop and check the error before continuing.
+
+   ```sh
+   git fetch origin
+   git switch 2026
+   git pull --ff-only origin 2026
+   git status --short --branch
+   ```
+
+   The first line of the status should read `## 2026...origin/2026`. The default `main` branch has an older quiz.
+
+3. **Start the server.** You need [Node.js](https://nodejs.org/) with npm. The first run downloads the server, so do this before you go offline. Run only the command for your system.
+
+   **Windows PowerShell**
+
+   ```powershell
+   npx.cmd --yes http-server@14.1.1 . -a 127.0.0.1 -p 8080 -c-1
+   ```
+
+   **macOS or Linux**
+
+   ```sh
+   npx --yes http-server@14.1.1 . -a 127.0.0.1 -p 8080 -c-1
+   ```
+
+   Keep the terminal open. Wait for **Available on**. The server runs only on this computer and disables caching.
+
+4. **Open [http://127.0.0.1:8080/Quiz2026.html](http://127.0.0.1:8080/Quiz2026.html)** in Edge or Chrome on the same laptop. Include the filename. The address ending in `8080/` alone shows a folder listing.
+
+5. **Check the welcome screen.** It should say **11 rounds** and show **Jump to round** and **Jump to answers**. Open the round menu and check that **Kids’ Dance Competition** is first. You can close the menu without starting a game.
+
+6. **Stop the server** after the quiz by pressing **Ctrl+C** in the terminal.
+
+### If you see the wrong quiz
+
+- **Missing dance round or jump menus?** Close old quiz tabs. Check the branch in step 2 and reopen the exact link in step 4 with no `#` suffix. `Quiz2026-prototype.html` is an older quiz, `Build.html` is the builder and `source/quiz.html` is a template.
+- **Page not found?** Stop the server and repeat step 1. The dot in the command serves the folder where you ran it.
+- **Port already in use?** Change `8080` to `8081` in both the command and the browser address.
+
+### Play offline without a server
+
+Double-click `Quiz2026.html` to open it in Edge or Chrome. This works without Node.js or internet access. To resume a game, use the same browser profile and address you started with. Opening the file directly, changing the port or switching between `localhost` and `127.0.0.1` gives you separate saved games.
+
+## Host the quiz
+
+Choose Teams before starting to add, remove or rename teams. Save teams applies changes for this session. During play you can rename teams without changing scores. Cancel or Escape discards edits. Press F for full screen or S for scores.
 
 Use **Jump to round** to open any round at its introduction. **Jump to answers** opens the selected round’s answer introduction with all answers hidden. Only rounds with on-screen answers appear in this menu. From the welcome screen either jump starts a new game. During play it keeps your scores and resets the question timer.
 
