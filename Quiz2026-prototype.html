@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Christmas Quiz • 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#03232b;color:#fff7e2;font:clamp(14px,1.3vw,23px) "Segoe UI",sans-serif;min-height:100svh;display:flex;flex-direction:column;isolation:isolate}
+#sky,canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}canvas{z-index:-1}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:.7em}header,footer{padding:1.55em 3.6vw}footer{color:#c6ddd9;font-size:.82em}button,input{font:inherit;color:inherit}button{border:1px solid #fff4;background:#052831aa;border-radius:3em;padding:.72em 1.15em;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:.55em;transition:.18s}button:hover{background:#21535a;transform:translateY(-2px)}button:focus-visible,input:focus{outline:3px solid #ffc966}button svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.primary{background:#d5393f;border:1px solid #ff7b71;box-shadow:0 4px #911e30,0 10px 30px #001c2380;padding:.93em 2em;color:white;font-size:1.1em}.primary:hover{background:#f04548}
+.label,#brand{font-size:.77em;font-weight:700;letter-spacing:.21em;text-transform:uppercase;color:#ffda8b}#brand{border:none;background:none;padding:0;color:ivory}#brand svg{color:#ffda8b;width:2.4em;height:2.4em}
+main{flex:1;display:grid;place-items:center;text-align:center;padding:1em 4vw}section{width:min(96%,62em);animation:enter .55s both}h1,h2,.gold{font-family:Georgia,serif;font-weight:bold;margin:0;letter-spacing:-.055em;line-height:1.04;text-shadow:0 5px 18px #00252b80;text-wrap:balance}
+h1{font-size:min(10.2vw,14vh);line-height:.98}h2{font-size:min(5.5vw,9vh);margin:.42em auto .6em}.gold{color:#ffda8b;font-size:min(7vw,10vh);font-variant-numeric:lining-nums;letter-spacing:.015em}
+.year{display:flex;justify-content:center;align-items:center;gap:1em;margin:1em 0 1.65em}.year:before,.year:after{content:"";width:8vw;height:1px;background:#ffda8b}
+.star{font-size:2em;color:#ffda8b;animation:glow 2s infinite alternate}p{color:#cee5df;margin:1.3em auto;line-height:1.5}nav{justify-content:center;flex-wrap:wrap}kbd{border:1px solid #fff4;border-radius:5px;padding:.2em .5em;font:inherit;margin:0 .4em}
+.clock{margin:1.3em auto;width:5.8em;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ink,#ffda8b) var(--progress,100%),#ffffff30 0);display:grid;place-items:center}.clock b{width:90%;height:90%;background:#06363c;display:grid;place-items:center;border-radius:50%;font-size:1.28em;font-variant-numeric:tabular-nums}
+.panel{max-width:38em;margin:auto;background:#062c33ed;border:1px solid #96c4b655;border-radius:1.4em;padding:1.4em;box-shadow:0 20px 60px #00171c70}.team{padding:.52em 0;border-bottom:1px solid #fff2}.team button{padding:0;width:2.2em;height:2.2em}.team strong{font-size:1.4em;min-width:2ch}.team input,.team span{min-width:0;flex:1;text-align:left;background:none;border:none;padding:.35em;font-weight:600}.team:first-child{color:#ffda8b}.panel nav{margin-top:1.4em}dialog{color:inherit;background:#09343b;border:1px solid #ffda8b;border-radius:1em;text-align:center}dialog::backdrop{background:#00191fce}
+@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.98)}}@keyframes glow{to{filter:drop-shadow(0 0 10px gold)}}
+@media(max-width:700px){footer .keys{display:none}header{font-size:.85em}h1{font-size:13vw}h2{font-size:8vw}.panel{padding:.8em}#brand{letter-spacing:.05em}.team{gap:.3em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-height:800px){body{font-size:min(1.45vw,2.1vh)}header,footer{padding-block:1em}main{padding-block:.4em}}@media(max-width:700px){body{font-size:14px}}.prompt{font:1.75em Georgia,serif;text-wrap:balance}.team input[type=number]{flex:0 0 5em;width:5em;background:#ffffff16;border-radius:.4em;text-align:center}.team small{color:#abd5cc}.team span{overflow-wrap:anywhere}
+#setup{width:min(94vw,34em);padding:1.6em}
+#setup h2{font-size:2.4em}
+#roster{max-height:47vh;overflow:auto;margin-bottom:1.3em}
+#roster input{background:#ffffff10;border-radius:.4em;padding:.6em}
+#roster button:disabled{opacity:.3;cursor:default}
+@media(max-width:540px){header button{padding:.6em}#teamsMenu svg,#scores svg{display:none}header .row{gap:.3em}}
+
+#resume{display:flex;flex-direction:column;align-items:center;gap:.45em;margin-top:.7em}
+#resume button{color:#ffda8b;border-color:#ffda8b88}
+#resume small{color:#c6ddd9}
+#resume select{background:#06363c;color:ivory;padding:.4em;border-radius:.5em;max-width:80vw}
+#warning{text-align:center;background:#812c35;padding:.4em}
+@media(min-width:701px){.saved h1{font-size:min(9vw,12vh)}.saved .year{margin:.5em 0 1em}.saved p{margin:.8em 0}}
+
+.visual .label{margin-bottom:.8em}
+.visual h2{font-size:min(4vw,6vh);margin:.35em auto}
+.gallery{display:flex;justify-content:center;align-items:center;gap:2vw;margin:1.5em auto}
+.gallery figure{position:relative;margin:0;max-width:48%}
+.gallery figure:only-child{max-width:95%}
+.gallery img{display:block;max-width:100%;height:min(32vh,23vw);width:auto;object-fit:contain;filter:drop-shadow(0 10px 14px #001c2380)}
+.gallery figure:only-child img{height:min(35vh,41vw)}
+.gallery figcaption{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);background:#062c33;border:2px solid #ffda8b;border-radius:50%;width:2.4em;line-height:2.2em;font-weight:700}
+.gallery .correct figcaption{background:#ffda8b;color:#062c33}
+.gallery .incorrect{opacity:.52}
+.visual .clock{margin:0;width:4.3em;background:#ffffff33}
+.visual .clock b{font-size:1em}
+.visual nav{margin-top:2em}
+.visual p{margin:.5em auto}
+@media(max-width:700px){.visual h2{font-size:6vw}.visual .prompt{font-size:1.25em}}
+
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em;margin:2em auto;max-width:52em}
+.choice{display:flex;align-items:center;gap:.8em;text-align:left;background:#062c33ed;border:1px solid #ffda8b66;border-radius:.75em;padding:.85em;font-size:1.4em;font-weight:600;overflow-wrap:anywhere}
+.choice b{background:#ffda8b;color:#062c33;flex:none;width:2em;line-height:2em;text-align:center;border-radius:50%}
+.choice.correct{background:#ffda8b;color:#062c33;animation:enter .4s both}
+.choice.correct b{color:#ffda8b;background:#062c33}
+.choice.correct:after{content:"✓";margin-left:auto}
+.choice:nth-child(3):last-child{grid-column:1/-1;width:calc(50% - .3em);justify-self:center}
+@media(max-width:700px){.choices{grid-template-columns:1fr;margin:1em auto}.choice{font-size:1.1em;padding:.5em}.choice:nth-child(3):last-child{width:100%}}
+
+.lineTitle{font-size:min(6vh,6vw);margin:.35em auto .55em}
+.lineup{display:grid;grid-template-columns:repeat(3,1fr);padding:0;gap:.7em;margin:0 auto 1.5em}
+.lineup li{display:flex;align-items:center;text-align:left;gap:.7em;position:relative;background:#052831e8;border:1px solid #ffda8b50;padding:.85em;border-radius:.9em;min-height:12vh;animation:enter .4s both;font-weight:600}
+.lineup b{color:#ffda8b;font: bold 1.65em Georgia,serif}
+.lineup small{color:#ffda8b;font-weight:400}
+.instructions{max-width:38em;font-size:1.24em}
+@media(max-width:700px){.lineup{grid-template-columns:1fr;gap:.25em}.lineup li{padding:.4em;min-height:0}}
+</style>
+<svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="night" cy=".59" r=".72"><stop stop-color="#17736b"/><stop offset=".58" stop-color="#074249"/><stop offset="1" stop-color="#021a26"/></radialGradient>
+<path id="spark" d="M0 -16 Q1 -1 11 0 Q1 1 0 16 Q-1 1 -11 0 Q-1 -1 0 -16" fill="#ffdf97"/></defs>
+<rect width="1600" height="900" fill="url(#night)"/><g id="scene"/></svg>
+<canvas></canvas>
+<header><button id="brand" onclick="if(mode!==&quot;welcome&quot;)resetBox.showModal();else home()">Quiz 2026</button><div class="row"><button id="teamsMenu" onclick="setupTeams()">Teams</button><button onclick="board()" id="scores">Scores</button><button id="audio" onclick="sound()" aria-label="Toggle sound"></button><button id="full" onclick="fullscreen()" title="Full screen (F11)" aria-label="Full screen"></button></div></header>
+<dialog id="setup" aria-labelledby="teamTitle">
+<form id="teamForm">
+<div class="label">Quiz 2026</div><h2 id="teamTitle">Team setup</h2>
+<p id="teamHint"></p><div id="roster"></div>
+<nav><button type="button" id="addTeam">+ Add team</button>
+<button type="button" onclick="closeSetup()">Cancel</button>
+<button class="primary">Save teams</button></nav>
+</form></dialog>
+<div hidden id="warning" role="alert">Browser storage unavailable. Progress may be lost on refresh.</div><main></main><footer><button id="back" onclick="previous()">← Back</button><div id="status"></div><div class="keys"><kbd>Space</kbd> Continue　<kbd>S</kbd> Scores　<kbd>F</kbd> Full screen</div><button onclick="resetBox.showModal()">Restart</button></footer>
+<dialog id="resetBox"><p>Return to the welcome screen? You can resume this quiz or start another.</p><nav><button onclick="resetBox.close()">Cancel</button><button class="primary" onclick="restart()">Restart</button></nav></dialog>
+<script type="application/json" id="quiz-data">
+{
+  "teams": ["The Mince Spies", "Sleigh My Name", "The Noel-it-alls", "Quiz Kringle"],
+  "images": {
+    "rays": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSIjMDAzZjg3IiBkPSJNMCAwSDYwMFYzMDBIMHoiLz48cGF0aCBmaWxsPSIjZmNkODU2IiBkPSJNMCAzMDBMMjAwIDBINjAwVjMwMFoiLz48cGF0aCBmaWxsPSIjZDYyODI4IiBkPSJNMCAzMDBMNDAwIDBINjAwVjMwMFoiLz48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMzAwTDYwMCAxMDBWMzAwWiIvPjxwYXRoIGZpbGw9IiMwMDdhM2QiIGQ9Ik0wIDMwMEw2MDAgMjAwVjMwMFoiLz48L3N2Zz4=",
+    "green": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSIjMDA2YTRlIiBkPSJNMCAwSDUwMFYzMDBIMHoiLz48Y2lyY2xlIGZpbGw9IiNmNDJhNDEiIGN4PSIyMjUiIGN5PSIxNTAiIHI9IjEwMCIvPjwvc3ZnPg==",
+    "white": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NTAiIGhlaWdodD0iMzAwIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMEg0NTBWMzAwSDB6Ii8+PGNpcmNsZSBmaWxsPSIjYmMwMDJkIiBjeD0iMjI1IiBjeT0iMTUwIiByPSI5MCIvPjwvc3ZnPg=="
+},
+  "rounds": [
+  {
+    "title": "2026 in Review",
+    "questions": [
+      {
+        "question": "Which three countries hosted the 2026 men’s FIFA World Cup?",
+        "answer": "Canada, Mexico and the United States"
+      },
+      {
+        "question": "Which country hosted the 2026 Winter Olympics?",
+        "options": [
+          "France",
+          "Italy",
+          "Switzerland",
+          "Norway"
+        ],
+        "correctOption": "B"
+      }
+    ]
+  },
+  {
+    "title": "Sport & Fashion",
+    "questions": [
+      {
+        "question": "Which fashion brand uses a crocodile as its logo?",
+        "answer": "Lacoste"
+      },
+      {
+        "question": "What colour jersey does the overall leader of the Tour de France wear?",
+        "answer": "Yellow"
+      },
+      {
+        "question": "Which Irish county plays Gaelic games in the famous green and red of the west?",
+        "answer": "Mayo"
+      }
+    ]
+  },
+  {
+    "title": "Specialist Subject: Mastermind with rebounds",
+    "instructions": "One specialist per team. Missed questions go to another team for a rebound. Keep a tally of both.",
+    "maxPoints": 20,
+    "questions": []
+  },
+  {
+    "title": "Father Ted",
+    "questions": [
+      {
+        "question": "On which island do Ted, Dougal and Jack live?",
+        "answer": "Craggy Island"
+      },
+      {
+        "question": "What is Mrs Doyle always trying to get people to drink?",
+        "answer": "Tea"
+      },
+      {
+        "question": "Which song do Ted and Dougal enter in Eurosong?",
+        "answer": "My Lovely Horse"
+      }
+    ]
+  },
+  {
+    "title": "History",
+    "questions": [
+      {
+        "question": "In what year did Titanic leave Queenstown, now Cobh?",
+        "answer": "1912"
+      },
+      {
+        "question": "In which year did the Berlin Wall fall?",
+        "answer": "1989"
+      }
+    ]
+  },
+  {
+    "title": "Taller or Smaller / Younger or Older",
+    "questions": [
+      {
+        "question": "Who is older, Beyoncé or Britney Spears?",
+        "answer": "Beyoncé",
+        "note": "4 September 1981, just under three months before Britney."
+      },
+      {
+        "question": "Which is taller, the Eiffel Tower or the Statue of Liberty?",
+        "answer": "The Eiffel Tower"
+      }
+    ]
+  },
+  {
+    "title": "2026 in Pictures",
+    "instructions": "Look at each edited photo and write down the missing person or object. Swap sheets for the original photo reveals.",
+    "maxPoints": 10,
+    "questions": []
+  },
+  {
+    "title": "General Knowledge",
+    "questions": [
+      {
+        "question": "In The Twelve Days of Christmas, how many gifts arrive on Christmas Day alone?",
+        "answer": "One",
+        "note": "A partridge in a pear tree."
+      },
+      {
+        "question": "Which island nation flies this flag?",
+        "images": [
+          {
+            "asset": "rays",
+            "alt": "Blue, yellow, red, white and green rays spreading from the lower left"
+          }
+        ],
+        "answer": "Seychelles"
+      },
+      {
+        "question": "Which country has the world’s only non-rectangular national flag?",
+        "options": [
+          "Bhutan",
+          "Nepal",
+          "Switzerland",
+          "Sri Lanka"
+        ],
+        "correctOption": "B",
+        "note": "Nepal’s flag is made up of two stacked pennants."
+      }
+    ]
+  },
+  {
+    "title": "Tie-breaker",
+    "tieBreak": true,
+    "maxPoints": 1,
+    "instructions": "Only the teams tied for first play. Ask a numerical question and award one point to the closest team. Repeat if needed.",
+    "questions": []
+  }
+],
+  "classicRounds": [{"title":"Flags of the World","questions":[{"question":"Which island nation flies this flag?","images":[{"asset":"rays","alt":"Blue, yellow, red, white and green rays spreading from the lower left"}],"answer":"Seychelles"},{"question":"Which flag has its red disc slightly off centre?","images":[{"asset":"green","alt":"Red disc on a green background"},{"asset":"white","alt":"Red disc on a white background"}],"correctImage":"A","answer":"A · Bangladesh","note":"The disc sits slightly to the left. Japan’s disc is centred."},{"question":"Which country has a maple leaf on its flag?","answer":"Canada"},{"question":"Which country has the world’s only non-rectangular national flag?","options":["Bhutan","Nepal","Switzerland","Sri Lanka"],"correctOption":"B","note":"Nepal’s flag is made up of two stacked pennants."}]},{"title":"Father Ted","questions":[{"question":"On which island do Ted, Dougal and Jack live?","answer":"Craggy Island"},{"question":"What is Mrs Doyle always trying to get people to drink?","answer":"Tea"},{"question":"Which song do Ted and Dougal enter in Eurosong?","answer":"My Lovely Horse"}]},{"title":"Sport & Fashion","questions":[{"question":"Which fashion brand uses a crocodile as its logo?","answer":"Lacoste"},{"question":"What colour jersey does the overall leader of the Tour de France wear?","answer":"Yellow"},{"question":"Which Irish county plays Gaelic games in the famous green and red of the west?","answer":"Mayo"}]},{"title":"General Knowledge","questions":[{"question":"In what year did Titanic leave Queenstown, now Cobh?","answer":"1912"},{"question":"Who is older, Beyoncé or Britney Spears?","answer":"Beyoncé","note":"4 September 1981, just under three months before Britney."},{"question":"In The Twelve Days of Christmas, how many gifts arrive on Christmas Day alone?","answer":"One","note":"A partridge in a pear tree."}]}]
+}
+</script>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
+$('#brand').insertAdjacentHTML('afterbegin',icon('M12 1v22M2 6l20 12M2 18L22 6M9 4l3 3 3-3M9 20l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1'))
+$('#scores').insertAdjacentHTML('afterbegin',icon('M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7M12 14v6m-5 1h10'))
+$('#full').innerHTML=icon('M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6')
+async function fullscreen(){try{await(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())}catch{$('#status').textContent='Try F11 for full screen'}}
+let seed=2026
+function rand(){return(seed=seed*16807%2147483647)/2147483647}
+let art=''
+for(let i=0;i<180;i++)art+='<use href="#spark" transform="translate('+rand()*1600+' '+rand()*750+') scale('+(i%13?.08+rand()*.16:.55+rand()*.65)+')"/>'
+for(let [x,y] of [[225,205],[1375,205],[315,117],[1285,117]]){
+art+='<path stroke="#ffdc8688" d="M'+x+' 0V'+y+'"/><use href="#spark" transform="translate('+x+' '+y+') scale(1.7)"/>'}
+for(let [layer,color] of ['#22615e','#10494b','#083338','#021f29'].entries()){
+let ground=''
+for(let x=-60;x<=1680;x+=16){
+let edge=Math.pow(Math.abs(x-800)/800,3),y=716+layer*42-edge*(265-layer*48)+12*Math.sin(x/110+layer)
+ground+=x===-60?'M-60 '+y:'L'+x+' '+y
+let h=(30+rand()*65)*(1+edge*2),d='M0 0'
+for(let side of [1,-1]){
+d+='M0 0'
+for(let j=1;j<=9;j++)d+='L'+side*j*2.7+' '+j*11+'l'+(-side*j*1.35)+' -4'
+d+='L0 110Z'}
+art+='<path fill="'+color+'" transform="translate('+x+' '+(y-h*.92)+') scale('+h/100+')" d="'+d+'"/>'
+}
+art+='<path fill="'+color+'" d="'+ground+'V950H-60Z"/>'}
+$('#scene').innerHTML=art
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),flakes=Array.from({length:105},()=>[rand(),rand(),rand()*2+.5]),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+let party=0
+function snow(t){
+if(canvas.width!==innerWidth||canvas.height!==innerHeight){canvas.width=innerWidth;canvas.height=innerHeight}
+ctx.clearRect(0,0,innerWidth,innerHeight)
+flakes.forEach(([x,y,r],i)=>{ctx.fillStyle=t<party?['#ffce69','#fa495d','#70e7c1'][i%3]:'#ffffff66';ctx.beginPath();ctx.arc(x*innerWidth+12*Math.sin(t/3000+i),(y*innerHeight+t*r/(t<party?5:55))%innerHeight,t<party?4:r,0,7);ctx.fill()})
+if(!still)requestAnimationFrame(snow)}
+snow(0)
+const config=JSON.parse($('#quiz-data').textContent)
+// The optional rehearsal uses its own save history.
+const rehearsal=location.hash==='#test'
+if(rehearsal){
+  const illustration=body=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340"><rect width="480" height="340" rx="26" fill="#fff1d2"/>'+body+'</svg>')
+  config.images.parcel=illustration('<ellipse cx="240" cy="295" rx="145" ry="12" fill="#ead2ad"/><rect x="121" y="130" width="238" height="164" rx="8" fill="#b3263c"/><rect x="110" y="110" width="260" height="55" rx="6" fill="#e44848"/><path d="M240 110C70 90 170 -35 240 110C310 -35 410 90 240 110" fill="none" stroke="#dd972f" stroke-width="19"/><path d="M240 110V294" stroke="#ffcd5c" stroke-width="43"/><path d="M140 200h58m-29-29v58m115 30h58m-29-29v58" stroke="#fff4df" stroke-width="5"/>')
+  function tree(points){
+    const ornaments=points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="13" fill="#e43d49" stroke="#fff0bc" stroke-width="2"/><circle cx="'+(x-4)+'" cy="'+(y-4)+'" r="3" fill="white"/>').join('')
+    return illustration('<ellipse cx="240" cy="309" rx="138" ry="10" fill="#ead2ad"/><path stroke="#794837" stroke-width="34" d="M240 250v59"/><path fill="#095248" d="M240 80L98 278H382Z"/><path fill="#107565" d="M240 56L125 211H355Z"/><path fill="#219277" d="M240 35L151 151H329Z"/><path fill="#efa92a" d="M240 10l10 21 24 3-17 17 4 24-21-12-21 12 4-24-17-17 24-3Z"/>'+ornaments)
+  }
+  config.images.treeA=tree([[220,102],[270,129],[191,173],[251,186],[159,248],[224,231],[302,252]])
+  config.images.treeB=tree([[255,99],[209,130],[182,189],[246,163],[301,189],[175,248],[259,239],[326,256]])
+  config.rounds=[{title:'Christmas Crackers',questions:[
+    {question:'In Home Alone, which city is the family flying to when Kevin is left behind?',options:['London','Rome','Paris','New York'],correctOption:'C'},
+    {question:'Which Christmas song features a one-horse open sleigh?',answer:'Jingle Bells'},
+    {question:'How many white plus signs are on this present?',answer:'Two',images:[{asset:'parcel',alt:'A wrapped present with a gold bow'}]},
+    {question:'Which tree has more red baubles?',images:[{asset:'treeA',alt:'Decorated Christmas tree on the left'},{asset:'treeB',alt:'Decorated Christmas tree on the right'}],correctImage:'B',answer:'B · Eight baubles',note:'Tree A has seven.'}
+  ]}]
+}
+const classic=location.hash==='#classic'
+const rounds=classic?config.classicRounds:config.rounds
+const lineup=!classic&&!rehearsal
+const inRoom=()=>round().questions.length===0
+const needsTieBreak=()=>rounds.at(-1).tieBreak&&teams.filter(t=>total(t)===Math.max(...teams.map(total))).length>1
+const finalRound=()=>r===rounds.length-1||(r===rounds.length-2&&rounds.at(-1).tieBreak&&!needsTieBreak())
+rounds.forEach((round,index)=>round.questions.forEach((q,j)=>{
+  if(q.options!==undefined&&(!Array.isArray(q.options)||q.options.length<2||q.options.length>4||
+    !q.options.every(text=>typeof text==='string'&&text.trim())||
+    !Array.from('ABCD'.slice(0,q.options.length)).includes(q.correctOption)||q.images)){
+    const message='Round '+(index+1)+', question '+(j+1)+': use 2–4 text options and a matching correctOption letter.'
+    main.textContent=message
+    throw new Error(message)
+  }
+}))
+const teams=config.teams.map(name=>({name,points:rounds.map(()=>0)}))
+const total=t=>t.points.reduce((sum,n)=>sum+n,0)
+const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let r=0,i=0,mode='welcome',overlay=false,elapsed=0,started=null,frame,enabled=false,ac
+const round=()=>rounds[r]
+const maxPoints=()=>round().maxPoints??round().questions.length
+function sound(){enabled=!enabled;paintSound();tone(660)}
+function paintSound(){$('#audio').innerHTML=icon('M3 9h4l5-4v14l-5-4H3z'+(enabled?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6'));$('#audio').title=enabled?'Mute':'Enable sound'}
+function tone(freq){if(!enabled)return;try{ac??=new AudioContext();ac.resume();let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=freq;o.connect(g).connect(ac.destination);g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.start();o.stop(ac.currentTime+.36)}catch{}}
+function pause(){
+  if(started!==null)elapsed+=performance.now()-started
+  started=null
+  clearInterval(frame)
+}
+function tick(){
+  const seconds=Math.floor((elapsed+(started===null?0:performance.now()-started))/1000)
+  $('.clock b').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+}
+function runClock(){
+  started=performance.now()
+  tick()
+  frame=setInterval(tick,200)
+}
+function previous(){
+  if(overlay)return board()
+  pause()
+  switch(mode){
+    case 'lineup':return home()
+    case 'intro':
+      if(!r){
+        if(!lineup)return home()
+        mode='lineup';break
+      }
+      if(round().tieBreak)teams.forEach(t=>t.points[r]=0)
+      r--;i=Math.max(0,round().questions.length-1);mode='standings';break
+    case 'question':
+      if(i)return showQuestion(i-1)
+      mode=lineup&&!r?'lineup':'intro';break
+    case 'collect':return showQuestion(i)
+    case 'review':
+      if(i)return review(i-1)
+      i=round().questions.length-1;mode='collect';break
+    case 'mark':if(inRoom()){mode='intro';break}return review(round().questions.length-1)
+    case 'standings':mode='mark';break
+  }
+  render()
+}
+const saveKey='christmas-quiz-2026-v1:'+JSON.stringify(rounds)
+let activeId=null, sessions=[]
+function storageError(){ $('#warning').hidden=false }
+try{
+  let saved=JSON.parse(localStorage.getItem(saveKey)||'null')
+  // Match the exact earlier two-question opening round.
+  if(saved===null&&rounds[0].title==='Flags of the World'&&rounds[0].questions.length===4){
+    const previous=[{...rounds[0],questions:rounds[0].questions.slice(0,2)},...rounds.slice(1)]
+    saved=JSON.parse(localStorage.getItem('christmas-quiz-2026-v1:'+JSON.stringify(previous))||'null')
+  }
+  // Carry over games from before the sample picture round was added.
+  if(saved===null&&rounds[0].title==='Flags of the World'){
+    saved=JSON.parse(localStorage.getItem('christmas-quiz-2026-v1:'+JSON.stringify(rounds.slice(1)))||'[]')
+    for(const game of saved){
+      game.r++
+      for(const team of game.teams)team.points.unshift(0)
+    }
+  }
+  saved??=[]
+  sessions=saved.filter(g=>g && typeof g.id==='string' && Number.isInteger(g.r) &&
+    Number.isInteger(g.i) && rounds[g.r] &&
+    (rounds[g.r].questions[g.i] || (g.i===0&&['intro','mark','standings'].includes(g.mode))) &&
+    ['lineup','intro','question','collect','review','mark','standings'].includes(g.mode) &&
+    Number.isFinite(g.elapsed) && Number.isFinite(g.updated) &&
+    Array.isArray(g.teams) && g.teams.length>=2 && g.teams.every(t=>
+      typeof t?.name==='string' && Array.isArray(t.points) && t.points.length===rounds.length &&
+      t.points.every((n,j)=>Number.isInteger(n)&&n>=0&&n<=(rounds[j].maxPoints??rounds[j].questions.length))))
+  localStorage.setItem(saveKey,JSON.stringify(sessions))
+}catch{storageError()}
+function saveQuiz(){
+  if(!activeId||mode==='welcome')return
+  const time=elapsed+(started===null?0:performance.now()-started)
+  const game={id:activeId,updated:Date.now(),r,i,mode,elapsed:time,teams:structuredClone(teams)}
+  sessions=[game,...sessions.filter(g=>g.id!==activeId)].slice(0,5)
+  try{localStorage.setItem(saveKey,JSON.stringify(sessions))}catch{storageError()}
+}
+function resumeQuiz(index){
+  const game=sessions[index]
+  activeId=game.id
+  r=game.r;i=game.i;mode=game.mode;elapsed=game.elapsed
+  teams.splice(0,teams.length,...structuredClone(game.teams))
+  render()
+}
+function resumeMenu(){
+  const box=$('#resume')
+  const stage=g=>({lineup:'Round lineup',intro:'Introduction',question:'Question '+(g.i+1),collect:'Pens down',review:'Answer '+(g.i+1),mark:'Scoring',standings:'Standings'})[g.mode]
+  const description=g=>'Round '+(g.r+1)+' · '+rounds[g.r].title+' · '+stage(g)+' · '+g.teams.length+' teams · '+new Date(g.updated).toLocaleString('en-IE')
+  box.innerHTML='<button onclick="resumeQuiz(0)">↻ Resume last quiz</button><small></small>'
+  box.querySelector('small').textContent=description(sessions[0])
+  if(sessions.length>1){
+    const select=document.createElement('select')
+    select.setAttribute('aria-label','Earlier quizzes')
+    select.add(new Option('Earlier quizzes…',''))
+    sessions.slice(1).forEach((g,j)=>select.add(new Option(description(g),j+1)))
+    select.onchange=()=>{if(select.value)resumeQuiz(Number(select.value))}
+    box.append(select)
+  }
+}
+setInterval(()=>{if(started!==null)saveQuiz()},1000)
+window.addEventListener('pagehide',saveQuiz)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveQuiz()})
+function home(){
+  pause();saveQuiz();activeId=null;overlay=false;mode='welcome'
+  teams.forEach(t=>t.points.fill(0))
+  r=i=elapsed=0
+  render()
+}
+function restart(){
+  $('#resetBox').close()
+  home()
+}
+const setup=$('#setup'), roster=$('#roster')
+$('#teamsMenu').insertAdjacentHTML('afterbegin',icon('M15 20v-2a6 6 0 0 0-12 0v2M9 4a3 3 0 1 0 .01 0M16 5a3 3 0 0 1 0 6M17 13q5 1 5 7'))
+function updateRoster(){
+  const names=new Set()
+  Array.from(roster.children).forEach((row,j)=>{
+    const input=row.querySelector('input')
+    const name=input.value.trim().toLowerCase()
+    input.setCustomValidity(!name?'Enter a team name.':names.has(name)?'Choose a different team name.':'')
+    names.add(name)
+    row.firstChild.textContent=j+1
+    input.setAttribute('aria-label','Team '+(j+1))
+    const button=row.querySelector('button')
+    button.disabled=roster.children.length<=2
+    button.setAttribute('aria-label','Remove team '+(j+1))
+  })
+}
+function addTeamRow(name){
+  const row=document.createElement('div')
+  row.className='team row'
+  row.innerHTML='<b></b><input required maxlength="32" placeholder="Team name"><button type="button">−</button>'
+  const input=row.querySelector('input')
+  input.value=name
+  const remove=row.querySelector('button')
+  remove.hidden=mode!=='welcome'
+  if(remove.hidden)remove.style.display='none'
+  remove.onclick=()=>{row.remove();updateRoster()}
+  roster.append(row)
+  return input
+}
+function setupTeams(){
+  pause()
+  roster.replaceChildren()
+  teams.forEach(t=>addTeamRow(t.name))
+  updateRoster()
+  $('#addTeam').style.display=mode==='welcome'?'':'none'
+  $('#teamHint').textContent=mode==='welcome'?'Add at least two teams. Give each a unique name.':'Rename teams here. Scores stay with each team.'
+  setup.showModal()
+}
+roster.oninput=updateRoster
+$('#addTeam').onclick=()=>{const input=addTeamRow('');updateRoster();input.focus()}
+$('#teamForm').onsubmit=e=>{
+  e.preventDefault()
+  const names=Array.from(roster.querySelectorAll('input'),input=>input.value.trim())
+  if(mode==='welcome')teams.splice(0,teams.length,...names.map(name=>({name,points:rounds.map(()=>0)})))
+  else teams.forEach((t,j)=>t.name=names[j])
+  closeSetup()
+}
+function closeSetup(){setup.close();render()}
+setup.oncancel=e=>{e.preventDefault();closeSetup()}
+function board(){pause();overlay=!overlay;render()}
+function showQuestion(index){
+  pause()
+  i=index
+  elapsed=0
+  mode='question'
+  render()
+}
+function advanceQuestion(){
+  pause()
+  if(i+1<round().questions.length)return showQuestion(i+1)
+  mode='collect'
+  render()
+}
+function review(index){
+  i=index
+  mode='review'
+  tone(784)
+  render()
+}
+function next(){
+  if(overlay)return board()
+  switch(mode){
+    case 'welcome': activeId=crypto.randomUUID();mode=lineup?'lineup':'intro';break
+    case 'lineup':
+      if(!inRoom())return showQuestion(0)
+      mode='intro';break
+    case 'intro': if(!inRoom())return showQuestion(0)
+      mode='mark';break
+    case 'question': return advanceQuestion()
+    case 'collect': return review(0)
+    case 'review':
+      if(i+1<round().questions.length)return review(i+1)
+      mode='mark';break
+    case 'mark':{
+      const form=$('#marks')
+      if(!form.reportValidity())return
+      if(round().tieBreak&&teams.reduce((n,t)=>n+t.points[r],0)!==1){
+        $('#tieHint').textContent='Award exactly one point to the winner before continuing.'
+        return
+      }
+      teams.forEach((t,j)=>t.points[r]=form.elements[j].valueAsNumber)
+      mode='standings'
+      if(finalRound()){party=performance.now()+4500;tone(880)}
+      break
+    }
+    case 'standings':
+      if(finalRound())return $('#resetBox').showModal()
+      r++;i=0;mode='intro';break
+  }
+  render()
+}
+const go=title=>'<button class="primary" onclick="next()">'+title+'　→</button>'
+const back=(title,action)=>'<button onclick="'+action+'">'+title+'</button>'
+function scoreboard(){
+  const marking=!overlay&&mode==='mark'
+  const final=mode==='standings'&&finalRound()
+  const ranked=marking?teams:[...teams].sort((a,b)=>total(b)-total(a))
+  const title=marking?'Round scores':final?'Final standings':'Leaderboard'
+  const subtitle=marking?'Enter points out of '+maxPoints():final&&total(ranked[0])===total(ranked[1])?'It’s a tie!':'Total points'
+  let buttons=overlay?go('Back to quiz'):marking?(inRoom()?'':back('Review answers','review(0)'))+go('Show standings'):back('Edit scores',"mode='mark';render()")+go(final?'Play again':rounds[r+1]?.tieBreak?'Tie-breaker':'Next round')
+  main.innerHTML='<section><div class="label">'+subtitle+'</div><h2>'+title+'</h2><div class="panel"><form id="marks"></form><nav>'+buttons+'</nav></div></section>'
+  if(marking&&round().tieBreak)$('#marks').insertAdjacentHTML('beforebegin','<p id="tieHint" role="status">Give the winning team 1 point.</p>')
+  $('#marks').onsubmit=e=>{e.preventDefault();next()}
+  ranked.forEach((t,j)=>{
+    const row=document.createElement('div')
+    row.className='team row'
+    const name='<span>'+escapeText(t.name)+'</span>'
+    if(marking){
+      row.innerHTML=name+'<input type="number" min="0" max="'+maxPoints()+'" required value="'+t.points[r]+'"> / '+maxPoints()
+      const input=row.querySelector('input')
+      if(round().tieBreak){
+        const prior=t=>total(t)-t.points[r]
+        input.disabled=prior(t)<Math.max(...teams.map(prior))
+      }
+      input.setAttribute('aria-label',t.name)
+      input.onfocus=()=>input.select()
+      input.oninput=()=>{if(input.validity.valid){t.points[r]=input.valueAsNumber;saveQuiz()}}
+    }else{
+      const position=ranked.findIndex(a=>total(a)===total(t))+1
+      row.innerHTML='<b>'+position+'</b>'+name+(mode==='standings'?'<small>+'+t.points[r]+' this round</small>':'')+'<strong>'+total(t)+'</strong>'
+      if(!still)row.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,delay:j*90,fill:'both'})
+    }
+    $('#marks').append(row)
+  })
+}
+function choiceSlide(q,count,last){
+  const review=mode==='review'
+  const options=q.options.map((text,index)=>{
+    const letter='ABCD'[index]
+    const highlight=review&&letter===q.correctOption?' correct':''
+    return '<div class="choice'+highlight+'"><b>'+letter+'</b>'+escapeText(text)+'</div>'
+  }).join('')
+  return visualSlide(q,count,last,'<div class="choices">'+options+'</div>')
+}
+function pictureSlide(q,count,last){
+  const review=mode==='review'
+  const pictures=q.images.map(({asset,alt},index)=>{
+    const letter=String.fromCharCode(65+index)
+    const result=review&&q.correctImage?(letter===q.correctImage?'correct':'incorrect'):''
+    const badge=q.images.length>1?'<figcaption>'+letter+'</figcaption>':''
+    const src=config.images[asset]
+    return '<figure class="'+result+'"><img src="'+escapeText(src)+'" alt="'+escapeText(alt)+'">'+badge+'</figure>'
+  }).join('')
+  return visualSlide(q,count,last,'<div class="gallery">'+pictures+'</div>')
+}
+function visualSlide(q,count,last,gallery){
+  const review=mode==='review'
+  const prompt='<h2>'+escapeText(q.question)+'</h2>'
+  const answer=q.options?'':'<h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2>'
+  const controls=review
+    ? answer+(q.note?'<p>'+escapeText(q.note)+'</p>':'')+'<nav>'+go(last?'Enter scores':'Next answer')+'</nav>'
+    : '<nav><div class="clock"><b>0:00</b></div>'+go(last?'Finish questions':'Next question')+'</nav>'
+  return '<div class="visual"><div class="label">'+escapeText(round().title)+' · '+(review?'Answer ':'Question ')+count+'</div>'+prompt+gallery+controls+'</div>'
+}
+function render(){
+  saveQuiz()
+  $('#back').style.display=mode==='welcome'&&!overlay?'none':'inline-flex'
+  const {title,questions}=round()
+  const label='Round '+(r+1)+' of '+rounds.length
+  const last=i===questions.length-1
+  const q=questions[i]
+  const count=(i+1)+' of '+questions.length
+  $('#status').textContent=mode==='welcome'||mode==='lineup'?rounds.length+' rounds　•　'+teams.length+' teams':label+'　•　'+title
+  if(overlay||mode==='mark'||mode==='standings')return scoreboard()
+  let html='<div class="label">'+escapeText(title)+'</div>'
+  if((mode==='question'||mode==='review')&&q.images?.length)html=pictureSlide(q,count,last)
+  else if((mode==='question'||mode==='review')&&q.options)html=choiceSlide(q,count,last)
+  else switch(mode){
+    case 'welcome':
+      html='<div class="star">✦</div><h1>The Christmas<br>Quiz</h1><div class="year"><div class="gold">2026</div></div>'+go('Start quiz')+'<p><button onclick="setupTeams()">Set up teams</button></p>'
+      break
+    case 'lineup':
+      html='<div class="label">The Christmas Quiz · 2026</div><h2 class="lineTitle">Tonight’s rounds</h2><ol class="lineup">'+rounds.map((item,j)=>
+        '<li style="animation-delay:'+j*45+'ms"><b>'+String(j+1).padStart(2,'0')+'</b><span>'+escapeText(item.title)+'</span>'+(item.tieBreak?'<small>If needed</small>':'')+'</li>').join('')+'</ol>'+go('Start round 1')
+      break
+    case 'intro':
+      if(inRoom()){
+        html='<div class="label">'+label+' · In the room</div><h2>'+escapeText(title)+'</h2><p class="instructions">'+escapeText(round().instructions||'')+'</p>'+go('Enter scores')
+        break
+      }
+      html='<div class="label">'+label+'</div><h2>'+escapeText(title)+'</h2><p>'+questions.length+' questions　•　'+maxPoints()+' points</p>'+go('Begin round')
+      break
+    case 'question':
+      html+='<p>Question '+count+'</p><h2>'+escapeText(q.question)+'</h2><div class="clock"><b>0:00</b></div><nav>'+go(last?'Finish questions':'Next question')+'</nav>'
+      break
+    case 'collect':
+      html+='<h2>Pens down!</h2><p>Swap answer sheets before the first reveal.</p><nav>'+go('Reveal answers')+'</nav>'
+      break
+    case 'review':
+      html+='<p>Answer '+count+'</p><div class="prompt">'+escapeText(q.question)+'</div><h2 style="color:#ffda8b">'+escapeText(q.answer)+'</h2><p>'+escapeText(q.note||'')+'</p><nav>'+go(last?'Enter scores':'Next answer')+'</nav>'
+  }
+  main.innerHTML='<section>'+html+'</section>'
+  if(mode==='welcome'&&sessions.length){
+    main.firstChild.classList.add('saved')
+    main.firstChild.insertAdjacentHTML('beforeend','<div id="resume"></div>')
+    resumeMenu()
+  }
+  if(mode==='question')runClock()
+}
+document.addEventListener('keydown',e=>{
+if(setup.open||e.repeat||$('#resetBox').open||e.ctrlKey||e.altKey||e.metaKey)return
+if(e.target.tagName==='SELECT')return
+if(e.target.tagName==='INPUT'){if(e.key==='Enter')e.target.blur();return}
+if(e.key==='ArrowLeft'){e.preventDefault();previous()}
+if(e.code==='Space'){e.preventDefault();next()}
+if(e.key.toLowerCase()==='s')board()
+if(e.key.toLowerCase()==='f')fullscreen()
+if(e.key==='Escape'&&overlay)board()})
+paintSound();render()
+if(rehearsal&&!sessions.length)next()
+</script></html>
