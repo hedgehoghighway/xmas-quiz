@@ -9,13 +9,13 @@
     "note": "Ronan was born in 1994, Mescal in 1996."
   },
   {
-    "question": "Which is taller?",
+    "question": "Which is taller from ground level?",
     "options": [
       "Dublin’s Spire",
       "The Statue of Liberty, including its pedestal"
     ],
     "correctOption": "A",
-    "note": "120 metres versus about 93 metres."
+    "note": "Dublin’s Spire is 120 metres tall. The Statue of Liberty reaches about 93 metres to the tip of the torch."
   },
   {
     "question": "Who is younger?",
@@ -45,22 +45,22 @@
     "note": "The DART opened in 1984, the Point in 1988."
   },
   {
-    "question": "Which is taller?",
+    "question": "Which actor does IMDb list as taller?",
     "options": [
-      "Liberty Hall in Dublin",
-      "The Elysian in Cork"
+      "Jamie Dornan",
+      "Pierce Brosnan"
     ],
     "correctOption": "B",
-    "note": "About 59 metres versus 68 metres, by architectural height."
+    "note": "IMDb lists Brosnan at 186 cm and Dornan at 183 cm. Just 3 cm separates them."
   },
   {
     "question": "Who is older?",
     "options": [
       "Cillian Murphy",
-      "Colin Farrell"
+      "Chris O’Dowd"
     ],
     "correctOption": "A",
-    "note": "Murphy was born on 25 May 1976, Farrell on 31 May. Six days!"
+    "note": "Murphy was born in May 1976 and O’Dowd in October 1979."
   },
   {
     "question": "Which is older?",
@@ -72,13 +72,13 @@
     "note": "The Abbey opened in 1904. The GAA was founded in 1884."
   },
   {
-    "question": "Which Irish mountain is lower?",
+    "question": "Which actress does IMDb list as shorter?",
     "options": [
-      "Croagh Patrick",
-      "Errigal"
+      "Sharon Horgan",
+      "Jessie Buckley"
     ],
     "correctOption": "B",
-    "note": "Errigal is about 751 metres high, Croagh Patrick about 764."
+    "note": "IMDb lists Buckley at 170 cm and Horgan at 173 cm, a difference of 3 cm."
   },
   {
     "question": "Who is younger?",
