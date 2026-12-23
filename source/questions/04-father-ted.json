@@ -9,13 +9,14 @@
     "answer": "Lourdes"
   },
   {
-    "question": "What is the full name of the milkman who brings more than milk to Craggy Island?",
-    "answer": "Pat Mustard"
+    "question": "In Speed 3, the bomb on Dougal’s milk float is set to explode if he drops below what speed?",
+    "answer": "4 mph",
+    "note": "Four miles per hour."
   },
   {
-    "question": "Who is Ted’s rival in the annual over-75s football match?",
-    "answer": "Father Dick Byrne",
-    "note": "Accept Dick Byrne of Rugged Island."
+    "question": "Which English football club does Dougal mistakenly believe Father Jack once had a trial with?",
+    "answer": "Liverpool",
+    "note": "Jack was actually on trial in Liverpool."
   },
   {
     "question": "Which band released My Lovely Horse as a B-side to Gin Soaked Boy in 1999?",
@@ -23,14 +24,9 @@
     "note": "Accept Neil Hannon."
   },
   {
-    "question": "What does Ted win for leading the priests out of the lingerie department?",
-    "options": [
-      "The Silver Mitre",
-      "The Golden Cleric",
-      "The Papal Medal",
-      "The Golden Cassock"
-    ],
-    "correctOption": "B"
+    "question": "For Lent, Ted gives up cigarettes and Jack gives up alcohol. What does Dougal give up?",
+    "answer": "Rollerblading",
+    "note": "The episode is called Cigarettes and Alcohol and Rollerblading."
   },
   {
     "question": "What is the name of Dougal’s pet rabbit?",
@@ -48,8 +44,8 @@
     "note": "Accept jungle music."
   },
   {
-    "question": "Mrs Doyle eventually gets it. What is the full name of the mysterious Christmas visitor?",
-    "answer": "Father Todd Unctious",
-    "note": "Accept phonetic spellings."
+    "question": "What is the name of the controversial film that Bishop Brennan orders Ted and Dougal to protest against?",
+    "answer": "The Passion of Saint Tibulus",
+    "note": "The protest draws more people to the cinema."
   }
 ]
